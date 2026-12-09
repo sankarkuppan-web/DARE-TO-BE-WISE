@@ -275,5 +275,61 @@ var toTop = document.getElementById("toTop");
 window.addEventListener("scroll", function(){toTop.style.display = window.scrollY>400 ? "block":"none";});
 toTop.addEventListener("click", function(){window.scrollTo({top:0,behavior:"smooth"});});
 </script>
+  
+<!-- TEACHER PROFILE SECTION -->
+<section class="teacher-profile">
+    <img src="images/sankar.jpeg"
+         alt="K. Sankar - Mathematics Teacher"
+         class="teacher-photo">
+
+    <h2>K. SANKAR</h2>
+    <h3>Mathematics Teacher</h3>
+    <p>GHSS KANIYAMBADI</p>
+    <p>Vellore District, Tamil Nadu</p>
+    <p class="teacher-motto">DARE TO BE WISE</p>
+</section>
+
+<style>
+.teacher-profile {
+    text-align: center;
+    padding: 35px 15px;
+    margin: 30px auto;
+    max-width: 650px;
+    background: linear-gradient(135deg, #e0f2fe, #ede9fe);
+    border-radius: 20px;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.12);
+    font-family: Arial, sans-serif;
+}
+
+.teacher-photo {
+    width: 160px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid white;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.2);
+}
+
+.teacher-profile h2 {
+    color: #173b75;
+    margin-bottom: 8px;
+}
+
+.teacher-profile h3 {
+    color: #7c3aed;
+}
+
+.teacher-profile p {
+    color: #26344a;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.teacher-motto {
+    color: #dc2626 !important;
+    letter-spacing: 2px;
+}
+</style>
+
 </body>
 </html>
