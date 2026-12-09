@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b6b4f">
+<title>வடிவியல் | Geometry - GHSS Kaniyambadi</title>
+<style>
+:root{--g9:#07402f;--g7:#0b6b4f;--g5:#1fa774;--g1:#e3f5ec;--b9:#0a2f57;--b7:#0f5fa8;--b5:#2b8be0;--b1:#e4f0fc;--ink:#10261f;--mut:#4b6359;--sun:#ffd24a;--bad:#c0392b;--ok:#13824f;
+--f:"Noto Sans Tamil","Latha","Nirmala UI","Segoe UI",Roboto,system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--f);color:var(--ink);background:#f4faf7;line-height:1.6;font-size:16px}
+body.lang-ta .en{display:none}body.lang-en .ta{display:none}
+.wrap{max-width:900px;margin:0 auto;padding:0 14px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+header.top{position:sticky;top:0;z-index:50;background:var(--g9);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.bar{display:flex;align-items:center;gap:8px;min-height:56px}
+.home-btn{background:var(--sun);color:var(--g9);font-weight:800;text-decoration:none;padding:8px 14px;border-radius:999px;font-size:.95rem;white-space:nowrap}
+.brand{flex:1;font-weight:800;font-size:.9rem;line-height:1.2;overflow:hidden}
+.brand small{display:block;font-weight:400;opacity:.8;font-size:.72rem}
+.icon-btn{background:transparent;border:2px solid rgba(255,255,255,.5);color:#fff;border-radius:10px;min-width:44px;height:40px;font-size:1.2rem;cursor:pointer;font-family:inherit;font-weight:700}
+.lang-btn{font-size:.78rem;padding:0 8px}
+nav.menu{display:none;background:var(--g7)}nav.menu.open{display:block}
+nav.menu a{display:block;padding:13px 16px;color:#fff;text-decoration:none;font-weight:600;border-bottom:1px solid rgba(255,255,255,.12)}
+nav.menu a.cur{background:var(--b7)}
+.pagehead{background:linear-gradient(135deg,var(--g7),var(--b7));color:#fff;padding:26px 0 30px}
+.pagehead h1{font-size:clamp(1.6rem,6vw,2.3rem);line-height:1.25}
+.pagehead p{opacity:.92;margin-top:6px}
+.pagehead .sym{font-size:2.2rem;float:right;opacity:.35;font-weight:800;margin-left:10px}
+main{padding:18px 0 40px}
+.panel{background:#fff;border:1px solid #d5e8de;border-radius:16px;padding:16px;margin-bottom:16px;box-shadow:0 2px 8px rgba(7,64,47,.07)}
+.panel h2{color:var(--g9);font-size:1.2rem;line-height:1.35;margin-bottom:6px;border-left:6px solid var(--b5);padding-left:10px}
+.hint{color:var(--mut);font-size:.92rem;margin-bottom:10px}
+label{display:block;font-weight:700;font-size:.9rem;margin:8px 0 3px;color:var(--b9)}
+input[type=number],input[type=text],select{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:2px solid #b9d3c7;border-radius:10px;background:#fff;color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--g5);height:34px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.btn{display:inline-block;border:none;cursor:pointer;font:inherit;font-weight:800;padding:11px 18px;border-radius:12px;background:var(--g7);color:#fff;margin:8px 8px 0 0;font-size:.95rem}
+.btn.alt{background:var(--b7)}.btn.light{background:var(--b1);color:var(--b9)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.chip{border:2px solid var(--b7);background:#fff;color:var(--b9);font:inherit;font-weight:700;padding:7px 13px;border-radius:999px;cursor:pointer}
+.chip.on{background:var(--b7);color:#fff}
+.res{background:var(--g1);border-left:6px solid var(--g5);border-radius:12px;padding:12px 14px;margin-top:12px}
+.res.bad{background:#fdecea;border-color:var(--bad)}
+.big{font-size:1.9rem;font-weight:800;color:var(--b7);line-height:1.2}
+.ok{color:var(--ok);font-weight:800}.no{color:var(--bad);font-weight:800}
+svg.fig{width:100%;max-width:420px;display:block;margin:6px auto;background:var(--b1);border-radius:12px}
+.rrow{background:#fff;border:1px solid #c7ddd2;border-radius:10px;padding:10px 12px;margin-top:8px}
+.rrow .fm{color:var(--b7);font-family:"Cambria","Times New Roman",serif;font-size:1.05rem}
+.rrow .val{font-size:1.3rem;font-weight:800;color:var(--g7)}
+ol.steps{padding-left:22px}ol.steps li{margin:4px 0}
+.eq{font-family:"Cambria","Times New Roman",serif;font-size:1.2rem;color:var(--b9);font-weight:700}
+.bar2{height:10px;background:#cfe3d9;border-radius:99px;overflow:hidden;margin:8px 0}
+.bar2 i{display:block;height:100%;background:linear-gradient(90deg,var(--g5),var(--b5));width:0;transition:width .3s}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-weight:600;background:#fff;border:2px solid #b9d3c7;border-radius:12px;padding:12px 14px;margin-top:9px;cursor:pointer;color:var(--ink)}
+.opt.right{background:#dcf5e8;border-color:var(--ok)}.opt.wrong{background:#fdecea;border-color:var(--bad)}
+footer{background:var(--b9);color:#d6e7f7;text-align:center;padding:22px 14px;font-size:.88rem}
+@media(min-width:900px){nav.menu{display:block;background:transparent}.menu-toggle{display:none}
+nav.menu .wrap{display:flex;gap:2px;justify-content:flex-end;padding:0}nav.menu a{border:0;border-radius:8px;padding:7px 11px;font-size:.88rem}
+header.top .wrap.bar{flex-wrap:wrap}}
+@media print{header.top,footer,.noprint,.btn{display:none!important}.panel{box-shadow:none;border:1px solid #999}body{background:#fff}.pagehead{background:#fff;color:#000;padding:6px 0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body class="lang-both">
+<header class="top">
+ <div class="wrap bar">
+  <a class="home-btn" href="index.html">🏠 <span class="ta">முகப்பு</span><span class="en"> Home</span></a>
+  <div class="brand">GHSS Kaniyambadi<small><span class="ta">கணித மின் நூலகம்</span><span class="en"> Mathematics Digital Library</span></small></div>
+  <button class="icon-btn lang-btn" id="langBtn" type="button" aria-label="Language">தமிழ்+EN</button>
+  <button class="icon-btn menu-toggle" id="menuBtn" type="button" aria-expanded="false" aria-label="Menu">☰</button>
+ </div>
+ <nav class="menu" id="menu" aria-label="Menu"><div class="wrap"><a href="index.html"><span class="ta">முகப்பு</span><span class="en"> Home</span></a><a href="geometry.html" class="cur"><span class="ta">வடிவியல்</span><span class="en"> Geometry</span></a><a href="algebra.html"><span class="ta">இயற்கணிதம்</span><span class="en"> Algebra</span></a><a href="mensuration.html"><span class="ta">அளவியல்</span><span class="en"> Mensuration</span></a><a href="quiz.html"><span class="ta">வினாடி வினா</span><span class="en"> Quiz</span></a><a href="worksheets.html"><span class="ta">பயிற்சித் தாள்கள்</span><span class="en"> Worksheets</span></a></div></nav>
+</header>
+<div class="pagehead"><div class="wrap"><span class="sym" aria-hidden="true">∠</span><h1><span class="ta">வடிவியல்</span><span class="en"> Geometry</span></h1><p><span class="ta">கோணங்களையும் முக்கோணங்களையும் செய்து பார்த்துக் கற்போம்.</span><span class="en"> Learn angles and triangles by doing.</span></p></div></div>
+<main><div class="wrap">
+
+<section class="panel"><h2><span class="ta">கோண ஆய்வகம்</span><span class="en"> Angle explorer</span></h2>
+<p class="hint"><span class="ta">ஸ்லைடரை நகர்த்தி கோணத்தின் வகையைப் பாருங்கள்.</span><span class="en"> Move the slider and watch the type of angle change.</span></p>
+<svg class="fig" id="angSvg" viewBox="0 0 240 156" role="img" aria-label="Angle"></svg>
+<input type="range" id="ang" min="0" max="360" value="60" aria-label="Angle in degrees">
+<div class="chips"><button class="chip" onclick="setAng(30)">30°</button><button class="chip" onclick="setAng(90)">90°</button><button class="chip" onclick="setAng(120)">120°</button><button class="chip" onclick="setAng(180)">180°</button><button class="chip" onclick="setAng(270)">270°</button></div>
+<div class="res" id="angOut"></div></section>
+
+<section class="panel"><h2><span class="ta">முக்கோணக் கோணக் கூட்டுத்தொகை</span><span class="en"> Triangle angle sum</span></h2>
+<p class="hint"><span class="ta">இரண்டு கோணங்களைத் தேர்ந்தெடுங்கள்; மூன்றாவது கோணம் தானாகக் கிடைக்கும்.</span><span class="en"> Choose two angles; the third angle is found automatically.</span></p>
+<svg class="fig" id="triSvg" viewBox="0 0 240 156" role="img" aria-label="Triangle"></svg>
+<label><span class="ta">கோணம் A</span><span class="en"> Angle A</span>: <span id="aV"></span>°</label><input type="range" id="tA" min="1" max="178" value="50">
+<label><span class="ta">கோணம் B</span><span class="en"> Angle B</span>: <span id="bV"></span>°</label><input type="range" id="tB" min="1" max="178" value="60">
+<div class="res" id="triOut"></div></section>
+
+<section class="panel"><h2><span class="ta">செங்கோண முக்கோணமா? (பிதாகரஸ் தேற்றம்)</span><span class="en"> Is it a right triangle? (Pythagoras)</span></h2>
+<p class="hint"><span class="ta">மூன்று பக்க அளவுகளை உள்ளிடுங்கள்.</span><span class="en"> Enter the three side lengths.</span></p>
+<div class="grid3"><div><label><span class="ta">பக்கம் 1</span><span class="en"> Side 1</span></label><input type="number" id="p1" value="3" min="0" step="any" inputmode="decimal"></div>
+<div><label><span class="ta">பக்கம் 2</span><span class="en"> Side 2</span></label><input type="number" id="p2" value="4" min="0" step="any" inputmode="decimal"></div>
+<div><label><span class="ta">பக்கம் 3</span><span class="en"> Side 3</span></label><input type="number" id="p3" value="5" min="0" step="any" inputmode="decimal"></div></div>
+<button class="btn" onclick="pyth()"><span class="ta">சரிபார்</span><span class="en"> Check</span></button><button class="btn light" onclick="ex(5,12,13)">5, 12, 13</button><button class="btn light" onclick="ex(6,8,9)">6, 8, 9</button>
+<div class="res" id="pyOut" style="display:none"></div></section>
+
+<section class="panel"><h2><span class="ta">நினைவில் கொள்க</span><span class="en"> Remember</span></h2><ol class="steps">
+<li><span class="ta">நிரப்புக் கோணங்களின் கூடுதல் 90°.</span><span class="en"> Complementary angles add up to 90°.</span></li>
+<li><span class="ta">மிகை நிரப்புக் கோணங்களின் கூடுதல் 180°.</span><span class="en"> Supplementary angles add up to 180°.</span></li>
+<li><span class="ta">முக்கோணத்தின் மூன்று கோணங்களின் கூடுதல் 180°.</span><span class="en"> The three angles of a triangle add up to 180°.</span></li>
+<li><span class="ta">செங்கோண முக்கோணத்தில்: கர்ணம்² = மற்ற இரு பக்கங்களின் வர்க்கங்களின் கூடுதல்.</span><span class="en"> In a right triangle: hypotenuse² = sum of squares of the other two sides.</span></li></ol></section>
+
+</div></main>
+<footer><strong>GHSS Kaniyambadi</strong> - <span class="ta">கணித மின் நூலகம்</span><span class="en"> Mathematics Digital Library</span><br><span class="ta">அரசு மேல்நிலைப்பள்ளி, கணியாம்பாடி</span><span class="en"> Government Higher Secondary School, Kaniyambadi</span></footer>
+<script>
+function $(id){return document.getElementById(id)}
+function T(a,b){return '<span class="ta">'+a+'</span><span class="en"> '+b+'</span>'}
+function num(id){return parseFloat($(id).value)}
+function fmt(x){return String(Math.round(x*100)/100)}
+function rnd(a,b){return Math.floor(Math.random()*(b-a+1))+a}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=rnd(0,i),t=a[i];a[i]=a[j];a[j]=t}return a}
+function sgn(n){return n<0?'− '+(-n):'+ '+n}
+var menu=$('menu'),mb=$('menuBtn');
+mb.onclick=function(){var o=menu.classList.toggle('open');mb.textContent=o?'✕':'☰';mb.setAttribute('aria-expanded',o)};
+var modes=['lang-both','lang-ta','lang-en'],lab={'lang-both':'தமிழ்+EN','lang-ta':'தமிழ்','lang-en':'English'};
+function setMode(m){document.body.className=m;$('langBtn').textContent=lab[m];try{localStorage.setItem('ghssLang',m)}catch(e){}}
+$('langBtn').onclick=function(){setMode(modes[(modes.indexOf(document.body.className)+1)%3])};
+try{var sv=localStorage.getItem('ghssLang');if(sv&&lab[sv])setMode(sv)}catch(e){}
+
+var D=Math.PI/180;
+function setAng(v){$('ang').value=v;drawAng()}
+function drawAng(){
+ var d=+$('ang').value,cx=120,cy=80,R=64,r=28,dd=Math.min(d,359.99);
+ var x2=cx+R*Math.cos(d*D),y2=cy-R*Math.sin(d*D),ax=cx+r*Math.cos(dd*D),ay=cy-r*Math.sin(dd*D);
+ var arc=d==0?'':'M'+(cx+r)+' '+cy+' A'+r+' '+r+' 0 '+(d>180?1:0)+' 0 '+ax+' '+ay+' L'+cx+' '+cy+' Z';
+ $('angSvg').innerHTML='<path d="'+arc+'" fill="rgba(31,167,116,.35)" stroke="#0b6b4f" stroke-width="2"/>'+
+ '<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+R)+'" y2="'+cy+'" stroke="#0a2f57" stroke-width="3" stroke-linecap="round"/>'+
+ '<line x1="'+cx+'" y1="'+cy+'" x2="'+x2+'" y2="'+y2+'" stroke="#0f5fa8" stroke-width="3" stroke-linecap="round"/>'+
+ '<text x="8" y="18" font-size="15" font-weight="800" fill="#0b6b4f">'+d+'°</text>';
+ var k=d==0?['பூச்சியக் கோணம்','Zero angle']:d<90?['குறுங்கோணம்','Acute angle']:d==90?['செங்கோணம்','Right angle']:d<180?['விரிகோணம்','Obtuse angle']:d==180?['நேர்க்கோணம்','Straight angle']:d<360?['பின்வளை கோணம்','Reflex angle']:['முழுக்கோணம்','Full angle'];
+ var h='<div class="big">'+d+'°</div><b>'+T(k[0],k[1])+'</b>';
+ if(d>0&&d<90)h+='<br>'+T('நிரப்புக் கோணம்','Complement')+' = '+(90-d)+'°';
+ if(d>0&&d<180)h+='<br>'+T('மிகை நிரப்புக் கோணம்','Supplement')+' = '+(180-d)+'°';
+ $('angOut').innerHTML=h;
+}
+function drawTri(){
+ var a=+$('tA').value,b=+$('tB').value,c=180-a-b;$('aV').textContent=a;$('bV').textContent=b;
+ if(c<=0){$('triSvg').innerHTML='';$('triOut').className='res bad';
+  $('triOut').innerHTML=T('A + B என்பது 180°-ஐ விடக் குறைவாக இருக்க வேண்டும். ஒரு கோணத்தைக் குறையுங்கள்.','A + B must be less than 180°. Reduce one of the angles.');return}
+ var A=a*D,B=b*D,C=c*D,AC=Math.sin(B)/Math.sin(C);
+ var P=[[0,0],[1,0],[AC*Math.cos(A),-AC*Math.sin(A)]];
+ var xs=P.map(function(p){return p[0]}),ys=P.map(function(p){return p[1]});
+ var mnx=Math.min.apply(0,xs),mxx=Math.max.apply(0,xs),mny=Math.min.apply(0,ys),mxy=Math.max.apply(0,ys);
+ var s=Math.min(190/(mxx-mnx),100/(mxy-mny));
+ var X=function(x){return 25+(x-mnx)*s},Y=function(y){return 24+(y-mny)*s};
+ var q=P.map(function(p){return [X(p[0]),Y(p[1])]});
+ $('triSvg').innerHTML='<polygon points="'+q.map(function(p){return p.join(',')}).join(' ')+'" fill="rgba(43,139,224,.25)" stroke="#0f5fa8" stroke-width="3" stroke-linejoin="round"/>'+
+ '<text x="'+(q[0][0]-8)+'" y="'+(q[0][1]+16)+'" font-size="12" font-weight="800" fill="#0b6b4f">A='+a+'°</text>'+
+ '<text x="'+(q[1][0]+8)+'" y="'+(q[1][1]+16)+'" text-anchor="end" font-size="12" font-weight="800" fill="#0b6b4f">B='+b+'°</text>'+
+ '<text x="'+q[2][0]+'" y="'+(q[2][1]-7)+'" text-anchor="middle" font-size="12" font-weight="800" fill="#0b6b4f">C='+c+'°</text>';
+ var mx=Math.max(a,b,c),t1=mx<90?['குறுங்கோண முக்கோணம்','Acute-angled triangle']:mx==90?['செங்கோண முக்கோணம்','Right-angled triangle']:['விரிகோண முக்கோணம்','Obtuse-angled triangle'];
+ var t2=(a==b&&b==c)?['சமபக்க முக்கோணம்','Equilateral triangle']:(a==b||b==c||a==c)?['இருசமபக்க முக்கோணம்','Isosceles triangle']:['அசமபக்க முக்கோணம்','Scalene triangle'];
+ $('triOut').className='res';
+ $('triOut').innerHTML='<div class="eq">'+a+'° + '+b+'° + C = 180°</div><div class="big">C = '+c+'°</div>'+T(t1[0],t1[1])+'<br>'+T(t2[0],t2[1]);
+}
+function ex(a,b,c){$('p1').value=a;$('p2').value=b;$('p3').value=c;pyth()}
+function pyth(){
+ var s=[num('p1'),num('p2'),num('p3')],o=$('pyOut');o.style.display='block';
+ if(s.some(function(v){return !(v>0)})){o.className='res bad';o.innerHTML=T('மூன்று பக்கங்களுக்கும் 0-ஐ விடப் பெரிய எண்களை உள்ளிடுங்கள்.','Enter numbers greater than 0 for all three sides.');return}
+ s.sort(function(a,b){return a-b});var l=s[0]*s[0]+s[1]*s[1],h=s[2]*s[2],ok=Math.abs(l-h)<1e-9;
+ o.className=ok?'res':'res bad';
+ o.innerHTML='<div class="eq">'+fmt(s[0])+'² + '+fmt(s[1])+'² = '+fmt(l)+'<br>'+fmt(s[2])+'² = '+fmt(h)+'</div>'+
+  (ok?'<span class="ok">✔ '+T('இது செங்கோண முக்கோணம்!','Yes, it is a right triangle!')+'</span>':'<span class="no">✘ '+T('இது செங்கோண முக்கோணம் அல்ல.','No, it is not a right triangle.')+'</span>');
+}
+$('ang').oninput=drawAng;$('tA').oninput=drawTri;$('tB').oninput=drawTri;drawAng();drawTri();
+
+</script>
+</body>
+</html>

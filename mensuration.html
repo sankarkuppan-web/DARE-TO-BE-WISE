@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b6b4f">
+<title>அளவியல் | Mensuration - GHSS Kaniyambadi</title>
+<style>
+:root{--g9:#07402f;--g7:#0b6b4f;--g5:#1fa774;--g1:#e3f5ec;--b9:#0a2f57;--b7:#0f5fa8;--b5:#2b8be0;--b1:#e4f0fc;--ink:#10261f;--mut:#4b6359;--sun:#ffd24a;--bad:#c0392b;--ok:#13824f;
+--f:"Noto Sans Tamil","Latha","Nirmala UI","Segoe UI",Roboto,system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--f);color:var(--ink);background:#f4faf7;line-height:1.6;font-size:16px}
+body.lang-ta .en{display:none}body.lang-en .ta{display:none}
+.wrap{max-width:900px;margin:0 auto;padding:0 14px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+header.top{position:sticky;top:0;z-index:50;background:var(--g9);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.bar{display:flex;align-items:center;gap:8px;min-height:56px}
+.home-btn{background:var(--sun);color:var(--g9);font-weight:800;text-decoration:none;padding:8px 14px;border-radius:999px;font-size:.95rem;white-space:nowrap}
+.brand{flex:1;font-weight:800;font-size:.9rem;line-height:1.2;overflow:hidden}
+.brand small{display:block;font-weight:400;opacity:.8;font-size:.72rem}
+.icon-btn{background:transparent;border:2px solid rgba(255,255,255,.5);color:#fff;border-radius:10px;min-width:44px;height:40px;font-size:1.2rem;cursor:pointer;font-family:inherit;font-weight:700}
+.lang-btn{font-size:.78rem;padding:0 8px}
+nav.menu{display:none;background:var(--g7)}nav.menu.open{display:block}
+nav.menu a{display:block;padding:13px 16px;color:#fff;text-decoration:none;font-weight:600;border-bottom:1px solid rgba(255,255,255,.12)}
+nav.menu a.cur{background:var(--b7)}
+.pagehead{background:linear-gradient(135deg,var(--g7),var(--b7));color:#fff;padding:26px 0 30px}
+.pagehead h1{font-size:clamp(1.6rem,6vw,2.3rem);line-height:1.25}
+.pagehead p{opacity:.92;margin-top:6px}
+.pagehead .sym{font-size:2.2rem;float:right;opacity:.35;font-weight:800;margin-left:10px}
+main{padding:18px 0 40px}
+.panel{background:#fff;border:1px solid #d5e8de;border-radius:16px;padding:16px;margin-bottom:16px;box-shadow:0 2px 8px rgba(7,64,47,.07)}
+.panel h2{color:var(--g9);font-size:1.2rem;line-height:1.35;margin-bottom:6px;border-left:6px solid var(--b5);padding-left:10px}
+.hint{color:var(--mut);font-size:.92rem;margin-bottom:10px}
+label{display:block;font-weight:700;font-size:.9rem;margin:8px 0 3px;color:var(--b9)}
+input[type=number],input[type=text],select{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:2px solid #b9d3c7;border-radius:10px;background:#fff;color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--g5);height:34px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.btn{display:inline-block;border:none;cursor:pointer;font:inherit;font-weight:800;padding:11px 18px;border-radius:12px;background:var(--g7);color:#fff;margin:8px 8px 0 0;font-size:.95rem}
+.btn.alt{background:var(--b7)}.btn.light{background:var(--b1);color:var(--b9)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.chip{border:2px solid var(--b7);background:#fff;color:var(--b9);font:inherit;font-weight:700;padding:7px 13px;border-radius:999px;cursor:pointer}
+.chip.on{background:var(--b7);color:#fff}
+.res{background:var(--g1);border-left:6px solid var(--g5);border-radius:12px;padding:12px 14px;margin-top:12px}
+.res.bad{background:#fdecea;border-color:var(--bad)}
+.big{font-size:1.9rem;font-weight:800;color:var(--b7);line-height:1.2}
+.ok{color:var(--ok);font-weight:800}.no{color:var(--bad);font-weight:800}
+svg.fig{width:100%;max-width:420px;display:block;margin:6px auto;background:var(--b1);border-radius:12px}
+.rrow{background:#fff;border:1px solid #c7ddd2;border-radius:10px;padding:10px 12px;margin-top:8px}
+.rrow .fm{color:var(--b7);font-family:"Cambria","Times New Roman",serif;font-size:1.05rem}
+.rrow .val{font-size:1.3rem;font-weight:800;color:var(--g7)}
+ol.steps{padding-left:22px}ol.steps li{margin:4px 0}
+.eq{font-family:"Cambria","Times New Roman",serif;font-size:1.2rem;color:var(--b9);font-weight:700}
+.bar2{height:10px;background:#cfe3d9;border-radius:99px;overflow:hidden;margin:8px 0}
+.bar2 i{display:block;height:100%;background:linear-gradient(90deg,var(--g5),var(--b5));width:0;transition:width .3s}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-weight:600;background:#fff;border:2px solid #b9d3c7;border-radius:12px;padding:12px 14px;margin-top:9px;cursor:pointer;color:var(--ink)}
+.opt.right{background:#dcf5e8;border-color:var(--ok)}.opt.wrong{background:#fdecea;border-color:var(--bad)}
+footer{background:var(--b9);color:#d6e7f7;text-align:center;padding:22px 14px;font-size:.88rem}
+@media(min-width:900px){nav.menu{display:block;background:transparent}.menu-toggle{display:none}
+nav.menu .wrap{display:flex;gap:2px;justify-content:flex-end;padding:0}nav.menu a{border:0;border-radius:8px;padding:7px 11px;font-size:.88rem}
+header.top .wrap.bar{flex-wrap:wrap}}
+@media print{header.top,footer,.noprint,.btn{display:none!important}.panel{box-shadow:none;border:1px solid #999}body{background:#fff}.pagehead{background:#fff;color:#000;padding:6px 0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body class="lang-both">
+<header class="top">
+ <div class="wrap bar">
+  <a class="home-btn" href="index.html">🏠 <span class="ta">முகப்பு</span><span class="en"> Home</span></a>
+  <div class="brand">GHSS Kaniyambadi<small><span class="ta">கணித மின் நூலகம்</span><span class="en"> Mathematics Digital Library</span></small></div>
+  <button class="icon-btn lang-btn" id="langBtn" type="button" aria-label="Language">தமிழ்+EN</button>
+  <button class="icon-btn menu-toggle" id="menuBtn" type="button" aria-expanded="false" aria-label="Menu">☰</button>
+ </div>
+ <nav class="menu" id="menu" aria-label="Menu"><div class="wrap"><a href="index.html"><span class="ta">முகப்பு</span><span class="en"> Home</span></a><a href="geometry.html"><span class="ta">வடிவியல்</span><span class="en"> Geometry</span></a><a href="algebra.html"><span class="ta">இயற்கணிதம்</span><span class="en"> Algebra</span></a><a href="mensuration.html" class="cur"><span class="ta">அளவியல்</span><span class="en"> Mensuration</span></a><a href="quiz.html"><span class="ta">வினாடி வினா</span><span class="en"> Quiz</span></a><a href="worksheets.html"><span class="ta">பயிற்சித் தாள்கள்</span><span class="en"> Worksheets</span></a></div></nav>
+</header>
+<div class="pagehead"><div class="wrap"><span class="sym" aria-hidden="true">▱</span><h1><span class="ta">அளவியல்</span><span class="en"> Mensuration</span></h1><p><span class="ta">பரப்பளவு, சுற்றளவு, கன அளவு கணக்கிடுவோம்.</span><span class="en"> Calculate area, perimeter and volume.</span></p></div></div>
+<main><div class="wrap">
+
+<section class="panel"><h2><span class="ta">வடிவத்தைத் தேர்ந்தெடுங்கள்</span><span class="en"> Choose a shape</span></h2>
+<div class="chips" id="shChips"></div>
+<label><span class="ta">π மதிப்பு</span><span class="en"> Value of π</span></label>
+<select id="piSel"><option value="0">22/7 (<span class="ta">தமிழ்நாடு பாடநூல்</span><span class="en"> Tamil Nadu textbook</span>)</option><option value="1">3.14</option></select>
+<div id="mFields" class="grid2"></div></section>
+<section class="panel"><h2><span class="ta">விடைகள் (படிகளுடன்)</span><span class="en"> Results (with steps)</span></h2><div id="mOut"></div></section>
+<section class="panel"><h2><span class="ta">அலகுகள்</span><span class="en"> Units</span></h2><p><span class="ta">நீளம் - செ.மீ, மீ; பரப்பளவு - செ.மீ², மீ²; கன அளவு - செ.மீ³, மீ³. எல்லா அளவுகளும் ஒரே அலகில் இருக்க வேண்டும்.</span><span class="en"> Length - cm, m; area - cm², m²; volume - cm³, m³. Use the same unit for every measurement.</span></p></section>
+
+</div></main>
+<footer><strong>GHSS Kaniyambadi</strong> - <span class="ta">கணித மின் நூலகம்</span><span class="en"> Mathematics Digital Library</span><br><span class="ta">அரசு மேல்நிலைப்பள்ளி, கணியாம்பாடி</span><span class="en"> Government Higher Secondary School, Kaniyambadi</span></footer>
+<script>
+function $(id){return document.getElementById(id)}
+function T(a,b){return '<span class="ta">'+a+'</span><span class="en"> '+b+'</span>'}
+function num(id){return parseFloat($(id).value)}
+function fmt(x){return String(Math.round(x*100)/100)}
+function rnd(a,b){return Math.floor(Math.random()*(b-a+1))+a}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=rnd(0,i),t=a[i];a[i]=a[j];a[j]=t}return a}
+function sgn(n){return n<0?'− '+(-n):'+ '+n}
+var menu=$('menu'),mb=$('menuBtn');
+mb.onclick=function(){var o=menu.classList.toggle('open');mb.textContent=o?'✕':'☰';mb.setAttribute('aria-expanded',o)};
+var modes=['lang-both','lang-ta','lang-en'],lab={'lang-both':'தமிழ்+EN','lang-ta':'தமிழ்','lang-en':'English'};
+function setMode(m){document.body.className=m;$('langBtn').textContent=lab[m];try{localStorage.setItem('ghssLang',m)}catch(e){}}
+$('langBtn').onclick=function(){setMode(modes[(modes.indexOf(document.body.className)+1)%3])};
+try{var sv=localStorage.getItem('ghssLang');if(sv&&lab[sv])setMode(sv)}catch(e){}
+
+var UN={1:['அலகு','units'],2:['ச. அலகு','sq. units'],3:['க. அலகு','cu. units']};
+var SH=[
+{ta:'செவ்வகம்',en:'Rectangle',f:[['l','நீளம்','Length'],['b','அகலம்','Breadth']],c:function(v,P){return[
+ ['பரப்பளவு','Area','l × b',v.l+' × '+v.b,v.l*v.b,2],['சுற்றளவு','Perimeter','2 × (l + b)','2 × ('+v.l+' + '+v.b+')',2*(v.l+v.b),1]]}},
+{ta:'சதுரம்',en:'Square',f:[['a','பக்கம்','Side']],c:function(v,P){return[
+ ['பரப்பளவு','Area','a × a',v.a+' × '+v.a,v.a*v.a,2],['சுற்றளவு','Perimeter','4 × a','4 × '+v.a,4*v.a,1]]}},
+{ta:'முக்கோணம்',en:'Triangle',f:[['b','அடிப்பக்கம்','Base'],['h','உயரம்','Height']],c:function(v,P){return[
+ ['பரப்பளவு','Area','½ × b × h','½ × '+v.b+' × '+v.h,.5*v.b*v.h,2]]}},
+{ta:'வட்டம்',en:'Circle',f:[['r','ஆரம்','Radius']],c:function(v,P){return[
+ ['பரப்பளவு','Area','π × r × r',P.s+' × '+v.r+' × '+v.r,P.v*v.r*v.r,2],['சுற்றளவு','Circumference','2 × π × r','2 × '+P.s+' × '+v.r,2*P.v*v.r,1]]}},
+{ta:'கனச்செவ்வகம்',en:'Cuboid',f:[['l','நீளம்','Length'],['b','அகலம்','Breadth'],['h','உயரம்','Height']],c:function(v,P){return[
+ ['கன அளவு','Volume','l × b × h',v.l+' × '+v.b+' × '+v.h,v.l*v.b*v.h,3],
+ ['மொத்தப் புறப்பரப்பு','Total surface area','2 × (lb + bh + hl)','2 × ('+v.l+'×'+v.b+' + '+v.b+'×'+v.h+' + '+v.h+'×'+v.l+')',2*(v.l*v.b+v.b*v.h+v.h*v.l),2]]}},
+{ta:'கனசதுரம்',en:'Cube',f:[['a','பக்கம்','Side']],c:function(v,P){return[
+ ['கன அளவு','Volume','a × a × a',v.a+' × '+v.a+' × '+v.a,v.a*v.a*v.a,3],['மொத்தப் புறப்பரப்பு','Total surface area','6 × a × a','6 × '+v.a+' × '+v.a,6*v.a*v.a,2]]}},
+{ta:'உருளை',en:'Cylinder',f:[['r','ஆரம்','Radius'],['h','உயரம்','Height']],c:function(v,P){return[
+ ['கன அளவு','Volume','π × r × r × h',P.s+' × '+v.r+' × '+v.r+' × '+v.h,P.v*v.r*v.r*v.h,3],
+ ['வளைபரப்பு','Curved surface area','2 × π × r × h','2 × '+P.s+' × '+v.r+' × '+v.h,2*P.v*v.r*v.h,2],
+ ['மொத்தப் புறப்பரப்பு','Total surface area','2 × π × r × (r + h)','2 × '+P.s+' × '+v.r+' × ('+v.r+' + '+v.h+')',2*P.v*v.r*(v.r+v.h),2]]}},
+{ta:'கூம்பு',en:'Cone',f:[['r','ஆரம்','Radius'],['h','உயரம்','Height']],c:function(v,P){var l=Math.sqrt(v.r*v.r+v.h*v.h);return[
+ ['சாய்வு உயரம் (l)','Slant height (l)','√(r² + h²)','√('+v.r*v.r+' + '+v.h*v.h+')',l,1],
+ ['கன அளவு','Volume','⅓ × π × r × r × h','⅓ × '+P.s+' × '+v.r+' × '+v.r+' × '+v.h,P.v*v.r*v.r*v.h/3,3],
+ ['வளைபரப்பு','Curved surface area','π × r × l',P.s+' × '+v.r+' × '+fmt(l),P.v*v.r*l,2],
+ ['மொத்தப் புறப்பரப்பு','Total surface area','π × r × (l + r)',P.s+' × '+v.r+' × ('+fmt(l)+' + '+v.r+')',P.v*v.r*(l+v.r),2]]}},
+{ta:'கோளம்',en:'Sphere',f:[['r','ஆரம்','Radius']],c:function(v,P){return[
+ ['கன அளவு','Volume','4/3 × π × r × r × r','4/3 × '+P.s+' × '+v.r+' × '+v.r+' × '+v.r,4/3*P.v*v.r*v.r*v.r,3],
+ ['புறப்பரப்பு','Surface area','4 × π × r × r','4 × '+P.s+' × '+v.r+' × '+v.r,4*P.v*v.r*v.r,2]]}}
+];
+var cur=0;
+function chips(){$('shChips').innerHTML=SH.map(function(s,i){return '<button class="chip'+(i==cur?' on':'')+'" onclick="pick('+i+')">'+T(s.ta,s.en)+'</button>'}).join('')}
+function pick(i){cur=i;chips();var s=SH[i];
+ $('mFields').innerHTML=s.f.map(function(f){return '<div><label>'+T(f[1],f[2])+' ('+f[0]+')</label><input type="number" id="m_'+f[0]+'" value="'+(f[0]=='h'?10:7)+'" min="0" step="any" inputmode="decimal" oninput="calc()"></div>'}).join('');calc()}
+function calc(){var s=SH[cur],v={},bad=false,P=$('piSel').value=='0'?{v:22/7,s:'22/7'}:{v:3.14,s:'3.14'};
+ s.f.forEach(function(f){var n=num('m_'+f[0]);if(!(n>0))bad=true;v[f[0]]=n});
+ if(bad){$('mOut').innerHTML='<div class="res bad">'+T('எல்லா அளவுகளுக்கும் 0-ஐ விடப் பெரிய எண்ணை உள்ளிடுக.','Enter a number greater than 0 for every measurement.')+'</div>';return}
+ $('mOut').innerHTML=s.c(v,P).map(function(r){var u=UN[r[5]];
+  return '<div class="rrow"><b>'+T(r[0],r[1])+'</b><div class="fm">'+r[2]+'</div><div class="fm">= '+r[3]+'</div><div class="val">'+fmt(r[4])+' '+T(u[0],u[1])+'</div></div>'}).join('')}
+$('piSel').onchange=calc;pick(0);
+
+</script>
+</body>
+</html>
