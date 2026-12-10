@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Volume of a Sphere</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:linear-gradient(135deg,#dcfce7,#e0f2fe 50%,#ede9fe);color:#1e293b;min-height:100vh}
+.mq{background:linear-gradient(90deg,#7c3aed,#ec4899,#f59e0b);color:#fff;font-weight:800;letter-spacing:3px;padding:8px 0;overflow:hidden;white-space:nowrap}
+.mq span{display:inline-block;padding-left:100%;animation:m 14s linear infinite}
+@keyframes m{to{transform:translateX(-100%)}}
+.wrap{max-width:860px;margin:0 auto;padding:14px}
+h1{text-align:center;color:#6d28d9;margin:6px 0;font-size:clamp(20px,4vw,30px)}
+.card{background:#fff;border-radius:18px;box-shadow:0 8px 24px rgba(109,40,217,.18);padding:8px;border:3px solid #c4b5fd}
+svg{width:100%;height:auto;display:block}
+.cap{margin:12px 0;padding:12px 16px;border-radius:14px;background:#f0fdf4;border-left:6px solid #16a34a;font-size:clamp(15px,2.6vw,19px);min-height:60px}
+.btns{text-align:center}
+button{background:linear-gradient(90deg,#8b5cf6,#ec4899);color:#fff;border:0;border-radius:30px;padding:10px 26px;font-size:17px;font-weight:700;cursor:pointer;margin:4px}
+.f{max-width:560px;margin:8px auto;padding:12px;text-align:center;background:#bae6fd;border-radius:14px;font-size:clamp(16px,3.2vw,22px);font-weight:700;color:#be185d;opacity:0;transition:opacity 1s,transform 1s;transform:scale(.8)}
+.f.on{opacity:1;transform:scale(1)}
+#f4{background:#fde68a;font-size:clamp(18px,3.6vw,26px)}
+.ex{max-width:620px;margin:12px auto;padding:14px;text-align:center;background:#dcfce7;border:3px dashed #16a34a;border-radius:14px;font-size:clamp(15px,3vw,20px);font-weight:700;color:#14532d;opacity:0;transition:opacity 1s}
+.ex.on{opacity:1}
+.id{text-align:center;margin-top:14px;padding:10px;border-radius:14px;background:#4c1d95;color:#fff;font-weight:700}
+.id small{display:block;color:#fcd34d;font-size:14px}
+#st{opacity:0;transition:opacity .3s}
+</style>
+</head>
+<body>
+<div class="mq"><span>GHSS KANIYAMBADI &nbsp;★&nbsp; GHSS KANIYAMBADI &nbsp;★&nbsp; GHSS KANIYAMBADI &nbsp;★&nbsp; GHSS KANIYAMBADI</span></div>
+<div class="wrap">
+<h1>7.3.4 Volume of a Sphere</h1>
+<div class="card">
+<svg viewBox="0 -20 700 420" role="img" aria-label="Two cones fill one sphere">
+<defs>
+<clipPath id="k0"><polygon points="-70,0 70,0 0,140"/></clipPath>
+<clipPath id="k1"><polygon points="-70,0 70,0 0,140"/></clipPath>
+<clipPath id="sp"><circle cx="555" cy="270" r="70"/></clipPath>
+</defs>
+<polygon points="30,372 670,372 660,380 40,380" fill="#cbd5e1"/>
+<rect id="st" x="553" y="140" width="4" height="200" fill="#fbbf24"/>
+<g clip-path="url(#sp)">
+<rect class="ly" x="485" y="340" width="140" height="0" fill="#22c55e"/>
+<rect class="ly" x="485" y="340" width="140" height="0" fill="#3b82f6"/>
+</g>
+<circle cx="555" cy="270" r="70" fill="none" stroke="#6d28d9" stroke-width="4"/>
+<g font-weight="800" font-size="18" fill="#fff" text-anchor="middle" id="lt" opacity="0">
+<text x="555" y="322">C1</text><text x="555" y="232">C2</text>
+</g>
+<line x1="555" y1="270" x2="625" y2="270" stroke="#dc2626" stroke-width="3"/>
+<circle cx="555" cy="270" r="4" fill="#dc2626"/>
+<text x="582" y="262" fill="#dc2626" font-size="20" font-weight="800">r</text>
+<line x1="12" y1="40" x2="12" y2="180" stroke="#16a34a" stroke-width="3" stroke-dasharray="6 4"/>
+<text x="20" y="116" fill="#16a34a" font-size="18" font-weight="800">h = 2r</text>
+
+<g class="cone" style="transform:translate(110px,40px)"><g clip-path="url(#k0)"><rect class="lq" x="-70" y="0" width="140" height="140" fill="#22c55e"/></g><polygon points="-70,0 70,0 0,140" fill="none" stroke="#15803d" stroke-width="4"/><ellipse rx="70" ry="10" fill="#bbf7d0" fill-opacity=".6" stroke="#15803d" stroke-width="3"/><line x1="0" y1="0" x2="70" y2="0" stroke="#dc2626" stroke-width="3"/><text x="30" y="-6" fill="#dc2626" font-weight="800">r</text><text y="70" text-anchor="middle" font-weight="800" fill="#14532d">C1</text></g>
+<g class="cone" style="transform:translate(290px,40px)"><g clip-path="url(#k1)"><rect class="lq" x="-70" y="0" width="140" height="140" fill="#3b82f6"/></g><polygon points="-70,0 70,0 0,140" fill="none" stroke="#1d4ed8" stroke-width="4"/><ellipse rx="70" ry="10" fill="#bfdbfe" fill-opacity=".6" stroke="#1d4ed8" stroke-width="3"/><line x1="0" y1="0" x2="70" y2="0" stroke="#dc2626" stroke-width="3"/><text x="30" y="-6" fill="#dc2626" font-weight="800">r</text><text y="70" text-anchor="middle" font-weight="800" fill="#1e3a8a">C2</text></g>
+<text x="200" y="215" text-anchor="middle" fill="#6d28d9" font-weight="700" font-size="16">2 cones: radius r, height h = 2r</text>
+<text x="555" y="398" text-anchor="middle" fill="#6d28d9" font-weight="700" font-size="16">Sphere of radius r</text>
+</svg>
+</div>
+<div class="cap" id="cap">Press Play and watch the demonstration.</div>
+<div class="btns"><button id="go">▶ Play</button><button id="lg" style="background:linear-gradient(90deg,#f59e0b,#16a34a)">தமிழ் / English</button></div>
+<div class="f" id="f1">Volume of a sphere = 2 × (Volume of a cone), where h = 2r</div>
+<div class="f" id="f2">= 2 × (⅓ πr²h)</div>
+<div class="f" id="f3">= ⅔ πr² (2r)  (∵ h = 2r)</div>
+<div class="f" id="f4">Volume of a sphere = 4⁄3 πr³ cu. units</div>
+<div class="ex" id="ex">Example: r = 7 cm → V = 4/3 × 22/7 × 7 × 7 × 7 = 1437⅓ cm³</div>
+<div class="id">K.Sankar BT Assistant<small>GHSS KANIYAMBADI</small></div>
+</div>
+<script>
+var $=function(s){return document.querySelector(s)},A=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var sleep=function(t){return new Promise(function(r){setTimeout(r,t)})};
+var cones=A(".cone"),lq=A(".lq"),ly=A(".ly"),X=[110,290],run=0;
+var lang="en",started=0,last="Press Play and watch the demonstration.";
+var TA={"Press Play and watch the demonstration.":"Play பொத்தானை அழுத்தி செய்முறை விளக்கத்தைப் பாருங்கள்.",
+"Take a sphere of radius r and two right circular cones with the same base radius r and height h = 2r (twice the radius).":"ஆரம் r கொண்ட ஒரு கோளத்தையும், அடிப்பக்க ஆரம் r மற்றும் உயரம் h = 2r (ஆரத்தின் இருமடங்கு) கொண்ட இரண்டு நேர்வட்டக் கூம்புகளையும் எடுத்துக்கொள்வோம்.",
+"The contents of two cones exactly fill the sphere!":"இரண்டு கூம்புகளின் உள்ளடக்கமும் கோளத்தை சரியாக நிரப்புகிறது!",
+"From the demonstration we see that…":"செய்முறையிலிருந்து நாம் காண்பது…",
+"Simplifying, we get the formula. Where r is the radius of the sphere.":"சுருக்கினால் சூத்திரம் கிடைக்கிறது. இங்கு r கோளத்தின் ஆரம்."};
+var FX={f1:["Volume of a sphere = 2 × (Volume of a cone), where h = 2r","கோளத்தின் கனஅளவு = 2 × (கூம்பின் கனஅளவு), இங்கு h = 2r"],
+f2:["= 2 × (⅓ πr²h)","= 2 × (⅓ πr²h)"],f3:["= ⅔ πr² (2r)  (∵ h = 2r)","= ⅔ πr² (2r)  (∵ h = 2r)"],
+f4:["Volume of a sphere = 4⁄3 πr³ cu. units","கோளத்தின் கனஅளவு = 4⁄3 πr³ கன அலகுகள்"],
+ex:["Example: r = 7 cm → V = 4/3 × 22/7 × 7 × 7 × 7 = 1437⅓ cm³","எடுத்துக்காட்டு: r = 7 செ.மீ → V = 4/3 × 22/7 × 7 × 7 × 7 = 1437⅓ செ.மீ³"]};
+function cap(t){last=t;var m=/^Pour the contents of cone C(\d)/.exec(t);
+ $("#cap").textContent=lang==="ta"?(m?"கூம்பு C"+m[1]+" இன் உள்ளடக்கத்தை கோளத்தில் ஊற்றுவோம்…":(TA[t]||t)):t}
+function lab(){$("#go").textContent=started?(lang==="ta"?"↻ மீண்டும்":"↻ Replay"):(lang==="ta"?"▶ தொடங்கு":"▶ Play")}
+function setLang(){for(var k in FX)$("#"+k).textContent=FX[k][lang==="ta"?1:0];cap(last);lab()}
+var AC=null,snd=true;
+function ctx(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==="suspended")AC.resume();return AC}
+function pourOn(d){if(!snd)return;var c=ctx();if(!c)return;var n=Math.floor(c.sampleRate*d),b=c.createBuffer(1,n,c.sampleRate),a=b.getChannelData(0);for(var i=0;i<n;i++)a[i]=Math.random()*2-1;var s=c.createBufferSource();s.buffer=b;var f=c.createBiquadFilter();f.type="bandpass";f.frequency.value=900;f.Q.value=0.8;var g=c.createGain();g.gain.setValueAtTime(0.0001,c.currentTime);g.gain.linearRampToValueAtTime(0.12,c.currentTime+0.2);g.gain.linearRampToValueAtTime(0.0001,c.currentTime+d);s.connect(f);f.connect(g);g.connect(c.destination);s.start()}
+function chime(){if(!snd)return;var c=ctx();if(!c)return;[523,659,784].forEach(function(fr,i){var o=c.createOscillator(),g=c.createGain(),t=c.currentTime+i*0.18;o.type="sine";o.frequency.value=fr;g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(0.15,t+0.03);g.gain.exponentialRampToValueAtTime(0.0001,t+0.8);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+0.85)})}
+function reset(){
+  cones.forEach(function(c,i){c.style.transition="none";c.style.transform="translate("+X[i]+"px,40px)"});
+  lq.forEach(function(l){l.style.transition="none";l.style.transform="translateY(0)"});
+  ly.forEach(function(l){l.style.transition="none";l.setAttribute("y",340);l.setAttribute("height",0)});
+  $("#lt").setAttribute("opacity",0);$("#st").style.opacity=0;
+  ["f1","f2","f3","f4","ex"].forEach(function(k){$("#"+k).classList.remove("on")});
+}
+async function play(){
+  var me=++run;reset();started=1;lab();
+  cap("Take a sphere of radius r and two right circular cones with the same base radius r and height h = 2r (twice the radius).");
+  await sleep(3200);
+  for(var i=0;i<2;i++){
+    if(me!==run)return;
+    cap("Pour the contents of cone C"+(i+1)+" into the sphere…");
+    cones[i].style.transition="transform 1s";cones[i].style.transform="translate(555px,0px)";
+    await sleep(1100);
+    $("#st").style.opacity=1;pourOn(2.1);
+    lq[i].style.transition="transform 2s linear";lq[i].style.transform="translateY(140px)";
+    ly[i].style.transition="all 2s linear";
+    ly[i].setAttribute("y",340-70*(i+1));ly[i].setAttribute("height",70);
+    await sleep(2100);
+    $("#st").style.opacity=0;
+    cones[i].style.transform="translate("+X[i]+"px,40px)";
+    await sleep(1000);
+  }
+  if(me!==run)return;
+  $("#lt").setAttribute("opacity",1);chime();
+  cap("The contents of two cones exactly fill the sphere!");
+  await sleep(2400);
+  cap("From the demonstration we see that…");
+  var ids=["f1","f2","f3"];
+  for(var j=0;j<3;j++){if(me!==run)return;$("#"+ids[j]).classList.add("on");await sleep(1800)}
+  if(me!==run)return;
+  cap("Simplifying, we get the formula. Where r is the radius of the sphere.");
+  $("#f4").classList.add("on");
+  await sleep(2500);
+  if(me!==run)return;
+  $("#ex").classList.add("on");
+}
+var sb=document.createElement("button");sb.textContent="🔊";sb.style.background="linear-gradient(90deg,#38bdf8,#8b5cf6)";sb.onclick=function(){snd=!snd;sb.textContent=snd?"🔊":"🔇"};$(".btns").appendChild(sb);
+$("#go").onclick=function(){ctx();play()};
+$("#lg").onclick=function(){lang=lang==="en"?"ta":"en";setLang()};
+</script>
+</body>
+</html>
