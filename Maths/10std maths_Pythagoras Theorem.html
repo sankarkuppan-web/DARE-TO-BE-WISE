@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pythagoras Theorem – Fig. 4.46</title>
+<style>
+:root{--bg1:#e8f1ff;--bg2:#ffe9f3;--card:#fff;--ink:#1d1b3a;--mut:#5a5878;--ab:#2563eb;--ac:#ea580c;--bc:#7c3aed;--bd:#db2777;--dc:#b45309;--pink:#f9a8d4;--yel:#fde047;--ok:#15803d;--bad:#b91c1c;--line:#d9d6ee;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg1:#16143a;--bg2:#2a1236;--card:#221f48;--ink:#f1efff;--mut:#b6b3d8;--ab:#7ab0ff;--ac:#ffa466;--bc:#c4a8ff;--bd:#ff8ac0;--dc:#f5c26b;--pink:#a3366f;--yel:#8a7a10;--ok:#4ade80;--bad:#ff8a8a;--line:#3a3670}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:linear-gradient(135deg,var(--bg1),var(--bg2));background-attachment:fixed;min-height:100vh;padding:12px}
+h1{font-size:1.5rem;margin:6px 0}h2{font-size:1.05rem;margin:0 0 8px}
+.wrap{max-width:1000px;margin:auto;display:grid;gap:14px}
+.card{background:var(--card);border-radius:18px;padding:14px;box-shadow:0 6px 20px rgba(60,40,120,.15)}
+.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}@media(max-width:760px){.grid{grid-template-columns:1fr}}
+svg{width:100%;height:auto;touch-action:none;display:block}
+label{display:block;font-weight:600;margin:6px 0 2px}
+input[type=range]{width:100%;accent-color:var(--bc)}
+input[type=number]{width:80px;padding:6px;border-radius:8px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:1rem}
+button{font:inherit;font-weight:600;border:0;border-radius:999px;padding:8px 14px;margin:3px;background:var(--bc);color:#fff;cursor:pointer;transition:transform .15s}
+button:hover{transform:scale(1.06)}button.alt{background:var(--ab)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--bd);outline-offset:2px}
+table{border-collapse:collapse;width:100%}td{padding:4px 6px;border-bottom:1px solid var(--line)}
+.c-ab{color:var(--ab)}.c-ac{color:var(--ac)}.c-bc{color:var(--bc)}.c-bd{color:var(--bd)}.c-dc{color:var(--dc)}
+.eq{font-size:1.05rem;line-height:1.7}.ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}
+.step{padding:6px 8px;border-radius:10px;margin:4px 0;background:var(--bg1);animation:pop .4s}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.cap{background:var(--bg2);border-left:5px solid var(--bc);padding:8px 10px;border-radius:10px;margin:8px 0}
+.tri{transition:opacity .5s,transform .8s}
+.conf{font-size:2rem;text-align:center;animation:pop .6s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.mq{overflow:hidden;white-space:nowrap;border-radius:999px;background:linear-gradient(90deg,var(--bc),var(--bd),var(--ac));padding:8px 0;box-shadow:0 4px 14px rgba(60,40,120,.25)}
+.mq span{display:inline-block;padding-left:100%;color:#fff;font-weight:800;font-size:1.25rem;letter-spacing:2px;animation:mq 14s linear infinite}
+.mq:hover span{animation-play-state:paused}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+</style></head><body><div class="wrap">
+<div class="mq" role="marquee" aria-label="GHSS KANIYAMBADI"><span>🏫 GHSS KANIYAMBADI ✨ GHSS KANIYAMBADI 🏫 GHSS KANIYAMBADI ✨ GHSS KANIYAMBADI 🏫</span></div>
+<h1>📐 Theorem 5: Pythagoras Theorem <small style="font-weight:400;color:var(--mut)">(Fig. 4.46)</small></h1>
+<div style="display:inline-block;background:var(--bc);color:#fff;padding:4px 14px;border-radius:999px;font-weight:700;margin:0 0 4px">✍️ Created by K.SANKAR, BT Assistant, GHSS Kaniyambadi</div>
+<div class="card"><b>Statement:</b> In a right angled triangle, the square of the hypotenuse is equal to the sum of the squares of the other two sides.<br>
+<b>Given:</b> In ΔABC, ∠A = 90°. <b>To prove:</b> AB² + AC² = BC². <b>Construction:</b> Draw AD ⊥ BC.</div>
+
+<div class="grid">
+<div class="card"><h2>Figure 4.46 – drag A along the semicircle</h2>
+<svg id="fig" viewBox="0 0 600 330" role="img" aria-label="Right triangle ABC with altitude AD to hypotenuse BC">
+<path id="semi" fill="none" stroke="var(--line)" stroke-dasharray="5 5"/>
+<polygon id="pL" class="tri" fill="var(--pink)" stroke="var(--bd)" stroke-width="2"/>
+<polygon id="pR" class="tri" fill="var(--yel)" stroke="var(--dc)" stroke-width="2"/>
+<polygon id="pW" class="tri" fill="none" stroke="var(--bc)" stroke-width="4"/>
+<line id="sBD" stroke="var(--bd)" stroke-width="9" stroke-linecap="round" opacity="0"/>
+<line id="sDC" stroke="var(--dc)" stroke-width="9" stroke-linecap="round" opacity="0"/>
+<polyline id="ra" fill="none" stroke="var(--ink)" stroke-width="1.5"/><polyline id="rd" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
+<g font-size="20" font-weight="700" text-anchor="middle">
+<text id="tA">A</text><text id="tB">B</text><text id="tC">C</text><text id="tD">D</text>
+<text id="lAB" fill="var(--ab)" font-size="16">AB</text><text id="lAC" fill="var(--ac)" font-size="16">AC</text><text id="lBC" fill="var(--bc)" font-size="16">BC</text></g>
+<circle id="hA" r="16" fill="var(--bc)" opacity=".25" style="cursor:grab"/>
+</svg></div>
+
+<div class="card"><h2>Change the triangle</h2>
+<label for="sab" class="c-ab">AB = <span id="vab"></span></label><input id="sab" type="range" min="1" max="20" step="0.5" aria-label="Length AB">
+<label for="sac" class="c-ac">AC = <span id="vac"></span></label><input id="sac" type="range" min="1" max="20" step="0.5" aria-label="Length AC">
+<div>Triples: <button class="alt" data-t="3,4">3,4,5</button><button class="alt" data-t="5,12">5,12,13</button><button class="alt" data-t="8,15">8,15,17</button><button class="alt" data-t="7,24">7,24,25</button><button class="alt" data-t="20,21">20,21,29</button></div>
+<table id="tbl"></table>
+<div class="eq" id="chk"></div></div></div>
+
+<div class="card"><h2>Step-by-step proof</h2>
+<div><button id="bBack">◀ Back</button><button id="bNext">Next ▶</button><button id="bPlay">▶ Play</button><button id="bReset" class="alt">↺ Reset</button>
+<label style="display:inline">Speed <input id="spd" type="range" min="1" max="6" value="3" style="width:120px" aria-label="Speed"></label></div>
+<div class="cap" id="cap" aria-live="polite"></div><div id="proof"></div><div id="win"></div></div>
+
+<div class="card"><h2>Converse check: is it a right triangle?</h2>
+<input id="x1" type="number" min="0" step="any" value="6" aria-label="Side 1"> <input id="x2" type="number" min="0" step="any" value="8" aria-label="Side 2"> <input id="x3" type="number" min="0" step="any" value="10" aria-label="Side 3">
+<button id="bCv">Check</button><div class="eq" id="cvOut"></div></div>
+
+<div class="card"><h2>Find the missing side</h2><div id="q" class="eq"></div>
+<input id="ans" type="number" step="any" aria-label="Your answer"><button id="bAns">Check</button><button class="alt" id="bNew">New question</button> Score: <b id="sc">0/0</b><div id="fb" class="eq"></div></div>
+<footer style="text-align:center;color:var(--mut);font-weight:600;padding:6px">© K.SANKAR, BT Assistant · GHSS Kaniyambadi · Grade 10 Mathematics · Pythagoras Theorem</footer>
+</div>
+
+<script>
+// ---- state & geometry ----
+const $=id=>document.getElementById(id), f=(x,d=2)=>(+x).toFixed(d).replace(/\.?0+$/,'');
+let AB=3,AC=4,X0=60,Y0=290,W=480,step=0,timer=null;
+const calc=()=>{const BC=Math.hypot(AB,AC);return{BC,BD:AB*AB/BC,DC:AC*AC/BC,AD:AB*AC/BC}};
+const pts=a=>a.map(p=>p.join(',')).join(' ');
+function draw(){
+ const{BC,BD,AD}=calc(),k=W/BC,B=[X0,Y0],C=[X0+W,Y0],D=[X0+BD*k,Y0],A=[D[0],Y0-AD*k];
+ $('pL').setAttribute('points',pts([D,B,A]));$('pR').setAttribute('points',pts([D,A,C]));$('pW').setAttribute('points',pts([A,B,C]));
+ $('semi').setAttribute('d',`M${B} A${W/2} ${W/2} 0 0 1 ${C}`);
+ $('sBD').setAttribute('x1',B[0]);$('sBD').setAttribute('y1',Y0+12);$('sBD').setAttribute('x2',D[0]);$('sBD').setAttribute('y2',Y0+12);
+ $('sDC').setAttribute('x1',D[0]);$('sDC').setAttribute('y1',Y0+12);$('sDC').setAttribute('x2',C[0]);$('sDC').setAttribute('y2',Y0+12);
+ const m=11,ux=(B[0]-A[0]),uy=(B[1]-A[1]),ul=Math.hypot(ux,uy),vx=C[0]-A[0],vy=C[1]-A[1],vl=Math.hypot(vx,vy);
+ const p1=[A[0]+ux/ul*m,A[1]+uy/ul*m],p3=[A[0]+vx/vl*m,A[1]+vy/vl*m],p2=[p1[0]+vx/vl*m,p1[1]+vy/vl*m];
+ $('ra').setAttribute('points',pts([p1,p2,p3]));
+ $('rd').setAttribute('points',pts([[D[0]-m,Y0],[D[0]-m,Y0-m],[D[0],Y0-m]]));
+ const t=(id,x,y)=>{$(id).setAttribute('x',x);$(id).setAttribute('y',y)};
+ t('tA',A[0],A[1]-14);t('tB',B[0]-16,Y0+6);t('tC',C[0]+16,Y0+6);t('tD',D[0],Y0+36);
+ t('lAB',(A[0]+B[0])/2-16,(A[1]+B[1])/2-8);t('lAC',(A[0]+C[0])/2+16,(A[1]+C[1])/2-8);t('lBC',(B[0]+C[0])/2,Y0+62);
+ $('hA').setAttribute('cx',A[0]);$('hA').setAttribute('cy',A[1]);
+ $('sab').value=AB;$('sac').value=AC;$('vab').textContent=f(AB);$('vac').textContent=f(AC);
+ const r=(n,c,v,e)=>`<tr><td class="${c}"><b>${n}</b></td><td>${f(v)}</td><td>${e}</td></tr>`;
+ $('tbl').innerHTML=r('AB','c-ab',AB,'leg')+r('AC','c-ac',AC,'leg')+r('BC','c-bc',BC,'hypotenuse √(AB²+AC²)')+r('BD','c-bd',BD,'AB² ÷ BC')+r('DC','c-dc',calc().DC,'AC² ÷ BC')+r('AD','',AD,'AB × AC ÷ BC');
+ const s1=AB*AB,s2=AC*AC,s3=BC*BC,ok=Math.abs(s1+s2-s3)<1e-6;
+ $('chk').innerHTML=`<span class="c-ab">${f(AB)}²</span> + <span class="c-ac">${f(AC)}²</span> = ${f(s1)} + ${f(s2)} = ${f(s1+s2)} = <span class="c-bc">${f(BC)}²</span> <span class="ok">✔</span><br>
+ AB² = BC × BD → ${f(s1)} = ${f(BC)} × ${f(BD)} = ${f(BC*BD)} <span class="ok">✔</span><br>AC² = BC × DC → ${f(s2)} = ${f(BC)} × ${f(calc().DC)} = ${f(BC*calc().DC)} <span class="ok">✔</span>`;
+ hl();
+}
+// ---- dragging A on Thales circle (BC fixed) ----
+const svg=$('fig');let drag=false;
+function mv(e){if(!drag)return;const r=svg.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*600,{BC}=calc();
+ const t=Math.min(.97,Math.max(.03,(x-X0)/W));AB=Math.sqrt(BC*t*BC);AC=Math.sqrt(BC*(1-t)*BC);draw()}
+$('hA').addEventListener('pointerdown',e=>{drag=true;$('hA').setPointerCapture(e.pointerId)});
+window.addEventListener('pointermove',mv);window.addEventListener('pointerup',()=>drag=false);
+$('sab').oninput=e=>{AB=+e.target.value;draw()};$('sac').oninput=e=>{AC=+e.target.value;draw()};
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{[AB,AC]=b.dataset.t.split(',').map(Number);draw()});
+// ---- proof ----
+const P=[
+{c:'We are given a right angle at A. We draw AD perpendicular to BC. This cuts the big triangle into two smaller ones.',s:'Given ∠A = 90°. Construction: AD ⊥ BC.',h:[1,0,0,0]},
+{c:'Look at the pink triangle DBA and the whole triangle ABC. They share the angle B, and both have a right angle (at A and at D).',s:'In ΔABC and ΔDBA: ∠B is common; ∠BAC = ∠BDA = 90°. <i>Reason: given, and by construction.</i>',h:[1,1,0,0]},
+{c:'Two angles match, so the triangles are the same shape (similar) by AA. Matching sides are in the same ratio.',s:'∴ ΔABC ∼ ΔDBA <i>(AA similarity)</i> ⇒ <span class="c-ab">AB</span>/<span class="c-bd">BD</span> = <span class="c-bc">BC</span>/<span class="c-ab">AB</span>',h:[1,1,0,0]},
+{c:'Cross-multiply the ratio and we get the first result.',s:'<b class="c-ab">AB²</b> = <span class="c-bc">BC</span> × <span class="c-bd">BD</span> …(1)',h:[1,1,0,0]},
+{c:'Now the yellow triangle DAC and the whole triangle. They share angle C, and both have a right angle.',s:'In ΔABC and ΔDAC: ∠C is common; ∠BAC = ∠ADC = 90°. <i>Reason: given, and by construction.</i>',h:[1,0,1,0]},
+{c:'Again AA similarity gives equal ratios. Cross-multiply for the second result.',s:'∴ ΔABC ∼ ΔDAC <i>(AA)</i> ⇒ <span class="c-bc">BC</span>/<span class="c-ac">AC</span> = <span class="c-ac">AC</span>/<span class="c-dc">DC</span> ⇒ <b class="c-ac">AC²</b> = <span class="c-bc">BC</span> × <span class="c-dc">DC</span> …(2)',h:[1,0,1,0]},
+{c:'Add (1) and (2). BD and DC sit side by side on the line and together make the whole BC!',s:'AB² + AC² = BC × <span class="c-bd">BD</span> + BC × <span class="c-dc">DC</span> = BC(<span class="c-bd">BD</span> + <span class="c-dc">DC</span>) = BC × BC',h:[1,1,1,1]},
+{c:'Hence proved! 🎉',s:'<b>AB² + AC² = BC². Hence the theorem is proved ✔</b>',h:[1,1,1,1]}];
+function hl(){const h=P[step].h;$('pW').style.opacity=h[0]?1:.3;$('pL').style.opacity=h[1]||step==0?.85:.15;$('pR').style.opacity=h[2]||step==0?.85:.15;
+ if(step==0||step==7){$('pL').style.opacity=.85;$('pR').style.opacity=.85}
+ $('sBD').setAttribute('opacity',h[3]?1:0);$('sDC').setAttribute('opacity',h[3]?1:0);
+ $('pL').style.transform=step==2?'scale(1.04)':'none';$('pL').style.transformOrigin='center'}
+function showProof(){let h='';for(let i=1;i<=step;i++)h+=`<div class="step">${i}. ${P[i].s}</div>`;if(step==0)h=`<div class="step">${P[0].s}</div>`;
+ $('proof').innerHTML=h;$('cap').textContent=P[step].c;$('win').innerHTML=step==7?'<div class="conf">🎉✨🥳✨🎉</div>':'';hl()}
+const go=d=>{step=Math.max(0,Math.min(7,step+d));showProof()};
+$('bNext').onclick=()=>go(1);$('bBack').onclick=()=>go(-1);
+$('bReset').onclick=()=>{clearInterval(timer);timer=null;$('bPlay').textContent='▶ Play';step=0;showProof()};
+$('bPlay').onclick=()=>{if(timer){clearInterval(timer);timer=null;$('bPlay').textContent='▶ Play';return}
+ $('bPlay').textContent='⏸ Pause';if(step==7)step=0;showProof();
+ timer=setInterval(()=>{if(step>=7){clearInterval(timer);timer=null;$('bPlay').textContent='▶ Play';return}go(1)},7000/ +$('spd').value)};
+// ---- converse ----
+$('bCv').onclick=()=>{const v=[$('x1').value,$('x2').value,$('x3').value].map(Number);
+ if(v.some(x=>!(x>0)))return $('cvOut').innerHTML='<span class="bad">Enter three positive numbers.</span>';
+ v.sort((a,b)=>a-b);const l=v[0]**2+v[1]**2,r=v[2]**2,ok=Math.abs(l-r)<1e-9;
+ $('cvOut').innerHTML=`Longest side = ${f(v[2])}. ${f(v[0])}² + ${f(v[1])}² = ${f(l)}; ${f(v[2])}² = ${f(r)}.<br>`+(ok?'<span class="ok">✔ Equal, so it IS a right triangle.</span>':'<span class="bad">✘ Not equal, so it is NOT a right triangle.</span>')};
+// ---- practice ----
+const T=[[3,4,5],[5,12,13],[8,15,17],[7,24,25],[6,8,10],[9,12,15],[20,21,29]];let ans,sc=0,tot=0;
+function newQ(){const t=T[Math.random()*T.length|0],k=Math.random()*3|0,[a,b,c]=t;$('fb').textContent='';$('ans').value='';
+ if(k==0){ans=c;$('q').textContent=`Legs AB = ${a} and AC = ${b}. Find the hypotenuse BC.`}
+ else if(k==1){ans=b;$('q').textContent=`Hypotenuse BC = ${c} and AB = ${a}. Find AC.`}
+ else{ans=a*a/c;ans=Math.round(ans*10)/10;$('q').textContent=`In ΔABC (∠A = 90°) with AB = ${a}, BC = ${c}: find BD = AB² ÷ BC (1 decimal place).`}}
+$('bAns').onclick=()=>{const v=parseFloat($('ans').value);if(isNaN(v))return;tot++;
+ if(Math.abs(v-ans)<0.051){sc++;$('fb').innerHTML='<span class="ok">🎉 Correct!</span>'}else $('fb').innerHTML='<span class="bad">Not quite. Hint: use a² + b² = c², or AB² = BC × BD.</span>';$('sc').textContent=sc+'/'+tot};
+$('bNew').onclick=newQ;newQ();showProof();draw();
+</script></body></html>

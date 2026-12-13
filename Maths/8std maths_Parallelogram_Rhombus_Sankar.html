@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quadrilateral Construction - K. Sankar</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,"Noto Sans Tamil",Latha,sans-serif;background:linear-gradient(135deg,#be123c,#7e22ce,#0369a1) #5b21b6;color:#1f2340;line-height:1.6}
+.mq{overflow:hidden;white-space:nowrap;background:#111b4d;color:#fde047;font-weight:700;padding:8px 0}
+.mq span{display:inline-block;padding-left:100%;animation:mq 60s linear infinite}
+.mq.b{background:#065f46;color:#fff}.mq.b span{animation-duration:70s}
+@keyframes mq{to{transform:translateX(-100%)}}
+header{text-align:center;color:#fff;padding:12px}h1{font-size:1.3rem}
+.id{display:inline-block;background:#fff;color:#4f1d96;border:3px solid #fde047;border-radius:16px;padding:6px 14px;font-size:.85rem;margin-top:6px}
+main{max-width:900px;margin:auto;padding:0 10px 14px}
+.row{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin:8px 0}
+button{border:0;border-radius:20px;padding:9px 14px;font-weight:700;cursor:pointer;color:#fff;background:#2563eb;font-size:.9rem;font-family:inherit}
+.gl{color:#fde047;font-weight:700;width:100%;text-align:center}
+#tabs button{background:#fff;color:#4f1d96}#tabs button.on{background:#fde047}
+.card{background:#fff;border-radius:18px;padding:12px;margin:10px 0;box-shadow:0 8px 24px #0004}
+h2{color:#be185d;font-size:1.05rem}
+canvas{width:100%;display:block;border-radius:12px}
+#rough{width:190px;height:140px;margin:auto;border:2px dashed #94a3b8}
+.step{border-left:6px solid;border-radius:10px;padding:8px 10px;margin:8px 0;cursor:pointer}
+.box{background:#e0f2fe;border:2px solid #0369a1;border-radius:14px;padding:10px;text-align:center}
+.tip{background:#fef9c3;border:2px dashed #ca8a04;border-radius:10px;padding:8px;margin-top:8px}
+input[type=number]{padding:8px;border-radius:10px;border:2px solid #7c3aed;width:130px;font-size:1rem}
+.f{position:fixed;top:-10px;width:9px;height:14px;animation:fall 2.5s linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+</style></head><body>
+<div class="mq"><span>🏫 GHSS KANIYAMBADI VELLORE DIST ★ K. SANKAR, BT ASSISTANT ★ 8th Maths · Geometry · Construction of Quadrilaterals 📐</span></div>
+<header><h1 id="h1"></h1><div class="id"><b>K. Sankar</b>, BT Assistant · <b>கு.சங்கர்</b>, பட்டதாரி ஆசிரியர்<br>GHSS Kaniyambadi, Vellore Dist</div></header>
+<main>
+<div class="row"><button id="en">English Medium</button><button id="ta">தமிழ் வழி</button></div>
+<div id="tabs"></div>
+<div class="card"><h2 id="title"></h2><p id="q"></p><p id="rh" style="text-align:center;font-weight:700"></p><canvas id="rough"></canvas></div>
+<div class="card"><canvas id="cv"></canvas>
+<div class="row"><button id="prev" style="background:#64748b"></button><button id="next" style="background:#059669"></button><button id="auto" style="background:#ea580c"></button><button id="re" style="background:#7c3aed"></button></div>
+<label class="row"><span id="spl"></span> 🐢<input type="range" id="sp" min="0.4" max="3" step="0.2" value="1">🐇</label></div>
+<div class="card"><h2 id="th"></h2><div id="sol"></div></div>
+<div class="card" id="areaCard"></div>
+<div class="card" style="text-align:center"><h2 id="yh"></h2><p id="ask"></p><div class="row"><input type="number" step="any" id="ans"><button id="chk"></button></div><p id="fb"></p></div>
+</main>
+<div class="mq b"><span>🌟 அரசு மேல்நிலைப் பள்ளி, கணியம்பாடி, வேலூர் மாவட்டம் ★ கு.சங்கர், பட்டதாரி ஆசிரியர் ★ கணிதம் கற்போம், மகிழ்வோம்! 🌟</span></div>
+<script>
+const rad=Math.PI/180,pol=(c,r,a)=>[c[0]+r*Math.cos(a*rad),c[1]+r*Math.sin(a*rad)],add=(a,b,c)=>[a[0]+c[0]-b[0],a[1]+c[1]-b[1]];
+/* drawing operations */
+const S=(a,b,l)=>({k:"seg",a,b,l}),A=(c,t)=>({k:"arc",c,t}),ANG=(v,b,t,l)=>({k:"ang",v,b,t,l}),PERP=(v,b,t)=>({k:"perp",v,b,t}),PB=(a,b)=>({k:"pb",a,b}),H=(a,b)=>({k:"ht",a,b});
+/* step = [[English,Tamil], operations] */
+const st=(en,ta,...ops)=>[[en,ta],ops];
+const base=(a,b,len,why)=>st(`Take the scale and draw the line segment ${a}${b} = ${len} cm. ${why?why[0]:"Always start with a known length as the base."}`,`அளவுகோலைப் பயன்படுத்தி ${a}${b} = ${len} செ.மீ கோட்டுத்துண்டு வரைக. ${why?why[1]:"தெரிந்த நீளத்தை அடிப்பக்கமாகக் கொண்டு தொடங்குக."}`,S(a,b,len+" cm"));
+const join=(list,name,ta)=>st(`Join ${list.map(s=>s[0]+s[1]).join(", ")}. ${name[0]} is the required ${name[1]}. Do not rub out the construction arcs!`,`${list.map(s=>s[0]+s[1]).join(", ")} ஆகியவற்றை இணைக்க. ${name[0]} தேவையான ${ta} ஆகும். வரைதல் விற்களை அழிக்கக் கூடாது!`,...list.map(s=>S(s[0],s[1])));
+const meet=(p,r1,q,r2,X,why)=>st(`With ${p} as centre and radius ${r1} cm draw an arc. With ${q} as centre and radius ${r2} cm draw another arc. They cut at ${X}. ${why[0]}`,`${p}-ஐ மையமாகக் கொண்டு ${r1} செ.மீ ஆரத்தில் ஒரு வில் வரைக. ${q}-ஐ மையமாகக் கொண்டு ${r2} செ.மீ ஆரத்தில் மற்றொரு வில் வரைக. அவை ${X}-ல் வெட்டும். ${why[1]}`,A(p,X),A(q,X));
+const opp=["Opposite sides are equal.","எதிர்ப்பக்கங்கள் சமம்."],all4=["All four sides of a rhombus are equal.","சாய்சதுரத்தின் நான்கு பக்கங்களும் சமம்."];
+const P=[];
+const GRP={pg:["Parallelograms","இணைகரங்கள்"],rh:["Rhombuses","சாய்சதுரங்கள்"],rc:["Rectangle","செவ்வகம்"]};
+const KIND={pg:["parallelogram","இணைகரம்"],rh:["rhombus","சாய்சதுரம்"],rc:["rectangle","செவ்வகம்"],sq:["square","சதுரம்"]};
+function mk(g,kind,n,name,given,pts,quad,steps,formula,work,area,note){P.push({g,kind,n,name,given,pts,quad,steps,formula,work,area,note})}
+function rect(g,kind,no,name,w,h,given,diag,work,area){const [a,b,c,d]=name,p={[a]:[0,0],[b]:[w,0],[c]:[w,h],[d]:[0,h]};
+const s=[base(a,b,w),st(`At ${a}, construct ${a}X ⟂ ${a}${b} with the compass (90°), because every angle of a ${KIND[kind][0]} is 90°.`,`${a}-ல் கவராயம் கொண்டு ${a}X ⟂ ${a}${b} (90°) வரைக. ஏனெனில் ${KIND[kind][1]}த்தின் ஒவ்வொரு கோணமும் 90°.`,PERP(a,b,d))];
+if(diag)s.push(st(`With ${b} as centre and radius ${diag} cm (the diagonal) draw an arc to cut ${a}X at ${d}.`,`${b}-ஐ மையமாகக் கொண்டு ${diag} செ.மீ (மூலைவிட்டம்) ஆரத்தில் ${a}X-ஐ ${d}-ல் வெட்டுமாறு வில் வரைக.`,A(b,d),S(b,d,diag+" cm")),meet(b,kind=="rc"?fx(h):w,d,w,c,opp));
+else{s.push(st(`With ${a} as centre and radius ${h} cm draw an arc to cut ${a}X at ${d}.`,`${a}-ஐ மையமாகக் கொண்டு ${h} செ.மீ ஆரத்தில் ${a}X-ஐ ${d}-ல் வெட்டுமாறு வில் வரைக.`,A(a,d)),meet(b,h,d,w,c,opp))}
+s.push(join([[b,c],[d,c]],[name,KIND[kind][0]],KIND[kind][1]));
+mk(g,kind,no,name,given,p,name,s,kind=="sq"?["Area = a² sq.units","பரப்பு = a² ச.அலகுகள்"]:["Area = l × b sq.units","பரப்பு = நீ × அ ச.அலகுகள்"],work,area)}
+const fx=v=>+v.toFixed(1);
+function sqd(g,no,name,d,work,area,note){const [a,b,c,e]=name,h=d/2;mk(g,"sq",no,name,`diagonal ${a}${c} = ${d} cm`,{[a]:[0,0],[c]:[d,0],O:[h,0],[e]:[h,h],[b]:[h,-h]},name,[
+base(a,c,d,["It is a diagonal of the square.","இது சதுரத்தின் ஒரு மூலைவிட்டம்."]),
+st(`Draw the perpendicular bisector XY of ${a}${c}. It cuts ${a}${c} at O. In a square the diagonals bisect each other at 90°.`,`${a}${c}-க்கு மையக்குத்துக்கோடு XY வரைக. அது ${a}${c}-ஐ O-ல் வெட்டும். சதுரத்தின் மூலைவிட்டங்கள் ஒன்றையொன்று 90°-ல் இருசமக்கூறிடும்.`,PB(a,c)),
+st(`Diagonals are equal, so each half is ${h} cm. With O as centre and radius ${h} cm cut OX at ${e} and OY at ${b}.`,`மூலைவிட்டங்கள் சமம்; எனவே ஒவ்வொரு பாதியும் ${h} செ.மீ. O-ஐ மையமாகக் கொண்டு ${h} செ.மீ ஆரத்தில் OX-ஐ ${e}-லும் OY-ஐ ${b}-லும் வெட்டுக.`,A("O",e),A("O",b)),
+join([[a,b],[b,c],[c,e],[e,a]],[name,"square"],"சதுரம்")],["Area = a² sq.units (a = measured side)","பரப்பு = a² ச.அலகுகள் (a = அளந்த பக்கம்)"],work,area,note)}
+
+const bh=["Area = b × h sq.units","பரப்பு = b × h ச.அலகுகள்"],dd=["Area = ½ × d₁ × d₂ sq.units","பரப்பு = ½ × d₁ × d₂ ச.அலகுகள்"];
+const ex=n=>["Ex 5."+n,"எ.கா 5."+n],PG=["parallelogram","இணைகரம்"],RH=["rhombus","சாய்சதுரம்"];
+const done=(list,name,k)=>join(list,[name,k[0]],k[1]);
+const height=(from,on,h)=>st(`For the area we need the height. Draw a perpendicular from ${from} to ${on} and measure it: h = ${h} cm.`,`பரப்பளவிற்கு உயரம் தேவை. ${from}-யிலிருந்து ${on}-க்கு செங்குத்துக்கோடு வரைந்து அளக்க: h = ${h} செ.மீ.`,H(from,"F"));
+{const R=pol([6.5,0],5,110);mk("pg","pg",ex(30),"BIRD","BI = 6.5 cm, IR = 5 cm, ∠BIR = 70°",{B:[0,0],I:[6.5,0],R,D:add([0,0],[6.5,0],R),F:[R[0],0]},"BIRD",[
+base("B","I",6.5),
+st("At I on BI, use the protractor to make ∠BIX = 70°.","BI-ன் மீது I-ல் கோணமானியால் ∠BIX = 70° வரைக.",ANG("I","B","R","70°")),
+st("With I as centre and radius 5 cm draw an arc cutting IX at R.","I-ஐ மையமாகக் கொண்டு 5 செ.மீ ஆரத்தில் IX-ஐ R-ல் வெட்டுமாறு வில் வரைக.",A("I","R")),
+meet("B",5,"R",6.5,"D",opp),done([["B","D"],["R","D"]],"BIRD",PG),height("R","BI",4.7)],bh,["b = BI = 6.5, h = 4.7","6.5 × 4.7 = 30.55"],30.55)}
+{const x=-15/14,F=[x,Math.sqrt(36-x*x)],L_=add([7,0],[0,0],F);mk("pg","pg",ex(31),"CALF","CA = 7 cm, CF = 6 cm, AF = 10 cm",{C:[0,0],A:[7,0],F,L:L_},"CALF",[
+base("C","A",7),meet("C",6,"A",10,"F",["Two sides and a diagonal fix triangle CAF.","இரு பக்கங்களும் ஒரு மூலைவிட்டமும் △CAF-ஐ அமைக்கும்."]),
+st("Join CF and AF.","CF, AF-ஐ இணைக்க.",S("C","F","6 cm"),S("A","F","10 cm")),
+meet("A",6,"F",7,"L",opp),done([["A","L"],["F","L"]],"CALF",PG),
+st("Draw the height from L to the line CA and measure it: h = 5.9 cm.","L-யிலிருந்து CA கோட்டிற்கு உயரம் வரைந்து அளக்க: h = 5.9 செ.மீ.",H("L","G"))],bh,["b = CA = 7, h = 5.9","7 × 5.9 = 41.3"],41.3);
+P[P.length-1].pts.G=[L_[0],0]}
+{const U_=pol([4,0],3,290),K=pol([4,0],3,110);mk("pg","pg",ex(32),"DUCK","DC = 8 cm, UK = 6 cm, ∠DOU = 110°",{D:[0,0],C:[8,0],O:[4,0],U:U_,K},"DUCK",[
+base("D","C",8,["It is a diagonal.","இது ஒரு மூலைவிட்டம்."]),
+st("Mark O, the midpoint of DC, using its perpendicular bisector. Diagonals of a parallelogram bisect each other.","மையக்குத்துக்கோடு மூலம் DC-ன் நடுப்புள்ளி O-ஐக் குறிக்க. இணைகர மூலைவிட்டங்கள் ஒன்றையொன்று இருசமக்கூறிடும்.",PB("D","C")),
+st("Draw a line XY through O making ∠DOU = 110°.","O வழியாக ∠DOU = 110° அமையுமாறு XY கோடு வரைக.",ANG("O","D","U","110°"),S("O","K")),
+st("Half of UK is 3 cm. With O as centre and radius 3 cm cut OX at K and OY at U.","UK-ன் பாதி 3 செ.மீ. O-ஐ மையமாகக் கொண்டு 3 செ.மீ ஆரத்தில் K, U-ஐக் குறிக்க.",A("O","K"),A("O","U")),
+done([["D","U"],["U","C"],["C","K"],["K","D"]],"DUCK",PG)],bh,["Measure b = 5.8, h = 3.9","5.8 × 3.9 = 22.62"],22.62)}
+{const c=Math.cos(80*rad),a=(14*c+Math.sqrt(196*c*c+29))/2,An=pol([7,0],a,100),R=add([0,0],[7,0],An);
+mk("pg","pg",ex(33),"BEAR","BE = 7 cm, BA = 7.5 cm, ∠BEA = 80°",{B:[0,0],E:[7,0],A:An,R,F:[0,An[1]]},"BEAR",[
+base("B","E",7),st("At E on BE, make ∠BEX = 80°.","BE-ன் மீது E-ல் ∠BEX = 80° வரைக.",ANG("E","B","A","80°")),
+st("With B as centre and radius 7.5 cm cut EX at A. Join BA.","B-ஐ மையமாகக் கொண்டு 7.5 செ.மீ ஆரத்தில் EX-ஐ A-ல் வெட்டுக. BA-ஐ இணைக்க.",A("B","A"),S("B","A","7.5 cm")),
+st("With B as centre and radius equal to AE, and with A as centre and radius 7 cm, draw arcs cutting at R. Opposite sides are equal.","B-ஐ மையமாகக் கொண்டு AE அளவு ஆரத்திலும், A-ஐ மையமாகக் கொண்டு 7 செ.மீ ஆரத்திலும் R-ல் வெட்டும் விற்கள் வரைக. எதிர்ப்பக்கங்கள் சமம்.",A("B","R"),A("A","R")),
+done([["B","R"],["A","R"]],"BEAR",PG),height("B","RA",4.1)],bh,["b = BE = 7, h = 4.1","7 × 4.1 = 28.7"],28.7)}
+mk("rh","rh",ex(34),"ROSE","RO = 5 cm, RS = 8 cm",{R:[0,0],O:[5,0],S:[6.4,4.8],E:[1.4,4.8]},"ROSE",[
+base("R","O",5),meet("R",8,"O",5,"S",all4),st("Join RS and OS.","RS, OS-ஐ இணைக்க.",S("R","S","8 cm"),S("O","S")),
+meet("R",5,"S",5,"E",all4),done([["R","E"],["S","E"]],"ROSE",RH),
+st("Join the other diagonal OE and measure it: 6 cm.","மற்றொரு மூலைவிட்டம் OE-ஐ இணைத்து அளக்க: 6 செ.மீ.",H("O","E"))],dd,["d₁ = 8, d₂ = 6","½ × 8 × 6 = 24"],24);
+{const F=pol([0,0],6,65);mk("rh","rh",ex(35),"LEAF","LE = 6 cm, ∠L = 65°",{L:[0,0],E:[6,0],A:add([6,0],[0,0],F),F},"LEAF",[
+base("L","E",6),st("At L on LE, make ∠ELX = 65°.","LE-ன் மீது L-ல் ∠ELX = 65° வரைக.",ANG("L","E","F","65°")),
+st("With L as centre and radius 6 cm cut LX at F.","L-ஐ மையமாகக் கொண்டு 6 செ.மீ ஆரத்தில் LX-ஐ F-ல் வெட்டுக.",A("L","F")),
+meet("E",6,"F",6,"A",all4),done([["E","A"],["A","F"]],"LEAF",RH),
+st("Draw both diagonals and measure: LA = 10.2 cm, EF = 6.4 cm.","இரு மூலைவிட்டங்களையும் வரைந்து அளக்க: LA = 10.2 செ.மீ, EF = 6.4 செ.மீ.",H("L","A"),H("E","F"))],dd,["d₁ = 6.4, d₂ = 10.2","½ × 6.4 × 10.2 = 32.64"],32.64)}
+mk("rh","rh",ex(36),"NEST","NS = 9 cm, ET = 8 cm",{N:[0,0],S:[9,0],O:[4.5,0],E:[4.5,-4],T:[4.5,4]},"NEST",[
+base("N","S",9,["It is a diagonal.","இது ஒரு மூலைவிட்டம்."]),
+st("Draw the perpendicular bisector XY of NS, cutting it at O. Rhombus diagonals bisect each other at 90°.","NS-க்கு மையக்குத்துக்கோடு XY வரைக; அது O-ல் வெட்டும். சாய்சதுர மூலைவிட்டங்கள் செங்குத்தாக இருசமக்கூறிடும்.",PB("N","S")),
+st("Half of ET is 4 cm. With O as centre and radius 4 cm cut OX at T and OY at E.","ET-ன் பாதி 4 செ.மீ. O-ஐ மையமாகக் கொண்டு 4 செ.மீ ஆரத்தில் T, E-ஐக் குறிக்க.",A("O","T"),A("O","E")),
+done([["N","E"],["E","S"],["S","T"],["T","N"]],"NEST",RH)],dd,["d₁ = 9, d₂ = 8","½ × 9 × 8 = 36"],36);
+{const k=3.5*Math.tan(40*rad);mk("rh","rh",ex(37),"FARM","FR = 7 cm, ∠F = 80°",{F:[0,0],R:[7,0],A:[3.5,-k],M:[3.5,k]},"FARM",[
+base("F","R",7,["It is a diagonal.","இது ஒரு மூலைவிட்டம்."]),
+st("The diagonal bisects ∠F. So at F make 40° on both sides of FR.","மூலைவிட்டம் ∠F-ஐ இருசமமாக்கும். F-ல் FR-ன் இருபுறமும் 40° வரைக.",ANG("F","R","M","40°"),ANG("F","R","A","40°")),
+st("At R also make 40° on both sides of FR. The lines cut at M and A.","R-லும் FR-ன் இருபுறமும் 40° வரைக. கோடுகள் M, A-ல் வெட்டும்.",ANG("R","F","M","40°"),ANG("R","F","A","40°")),
+st("FARM is the required rhombus. Join AM and measure it: 5.9 cm.","FARM தேவையான சாய்சதுரம். AM-ஐ இணைத்து அளக்க: 5.9 செ.மீ.",H("A","M"))],dd,["d₁ = 7, d₂ = 5.9","½ × 7 × 5.9 = 20.65"],20.65)}
+rect("rc","rc",ex(38),"BEAN",5,3,"BE = 5 cm, BN = 3 cm",0,["l = 5, b = 3","5 × 3 = 15"],15);
+
+const $=i=>document.getElementById(i),cv=$('cv'),c=cv.getContext('2d'),cols=["#2563eb","#7c3aed","#db2777","#ea580c","#059669","#0891b2"];
+let lang=0,cur=0,step=0,T=0,last=0,auto=false,W,H_,M,sc;
+const L=a=>a[lang],U=s=>lang?s.replace(/cm/g,"செ.மீ").replace("diagonal","மூலைவிட்டம்").replace("side","பக்கம்").replace(/Measure/,"அளக்க").replace("height on","உயரம்"):s;
+const dist=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1]),dir=(a,b)=>Math.atan2(b[1]-a[1],b[0]-a[0]),at=(p,r,a)=>[p[0]+r*Math.cos(a),p[1]+r*Math.sin(a)];
+/* convert one operation into simple timed strokes (in cm) */
+function strokes(o,p){const out=[],line=(a,b,col,extra)=>out.push({t:"l",a,b,col,...extra}),arc=(o_,r,a0,a1)=>out.push({t:"a",o:o_,r,a0,a1});
+ if(o.k=="seg")line(p[o.a],p[o.b],"#b91c1c",{lab:o.l,ruler:1});
+ else if(o.k=="ht")line(p[o.a],p[o.b],"#0f766e",{dash:1,ruler:1});
+ else if(o.k=="arc"){const C=p[o.c],t=p[o.t],a=dir(C,t);arc(C,dist(C,t),a-.25,a+.25)}
+ else if(o.k=="ang"){const v=p[o.v],t=p[o.t],a=dir(v,p[o.b]);let d=dir(v,t)-a;d=Math.atan2(Math.sin(d),Math.cos(d));out.push({t:"p",v,a,d,lab:o.l});line(v,at(v,dist(v,t)+1.2,a+d),"#475569",{ruler:1})}
+ else if(o.k=="perp"){const v=p[o.v],a=dir(v,p[o.b]),r=1.1,n=a+Math.PI/2,P60=at(v,r,a+Math.PI/3),P120=at(v,r,a+2*Math.PI/3),X=at(v,r*Math.sqrt(3),n);
+  arc(v,r,a-.1,a+2.35);arc(at(v,r,a),r,a+1.9,a+2.3);arc(P60,r,a+2.9,a+3.35);[P60,P120].forEach(q=>{const g=dir(q,X);arc(q,r,g-.22,g+.22)});
+  line(v,at(v,Math.max(dist(v,p[o.t])+1,2.8),n),"#475569",{ruler:1,end:"X",right:[v,a]})}
+ else if(o.k=="pb"){const a=p[o.a],b=p[o.b],d=dist(a,b),r=d*.62,m=[(a[0]+b[0])/2,(a[1]+b[1])/2],g=dir(a,b),h=Math.sqrt(r*r-d*d/4),X=at(m,h,g+Math.PI/2),Y=at(m,h,g-Math.PI/2);
+  [X,Y].forEach(q=>[a,b].forEach(s=>{const e=dir(s,q);arc(s,r,e-.14,e+.14)}));
+  line(at(X,.6,g+Math.PI/2),at(Y,.6,g-Math.PI/2),"#475569",{ruler:1,end:"Y",start:"X",right:[m,g]})}
+ return out}
+let plan=[],box;
+function prepare(){const p=P[cur];plan=p.steps.map(([,ops])=>ops.flatMap(o=>strokes(o,p.pts)));
+ const q=[...p.quad].map(n=>p.pts[n]);plan.flat().forEach(s=>{if(s.t=="l")q.push(s.a,s.b);else if(s.t=="a")[s.a0,(s.a0+s.a1)/2,s.a1].forEach(a=>q.push(at(s.o,s.r,a)));else q.push(at(s.v,1.6,Math.PI/2),at(s.v,1.6,-Math.PI/2*(s.d<0?1:0)))});
+ const x=q.map(a=>a[0]),y=q.map(a=>a[1]);box=[Math.min(...x),Math.max(...x),Math.min(...y),Math.max(...y)]}
+function size(){W=cv.clientWidth;H_=Math.max(360,Math.min(560,W));const r=devicePixelRatio||1;cv.width=W*r;cv.height=H_*r;cv.style.height=H_+"px";c.setTransform(r,0,0,r,0,0)}
+function text(s,x,y,col){c.font="bold 14px system-ui";c.textAlign="center";c.textBaseline="middle";c.lineWidth=4;c.strokeStyle="#fff";c.strokeText(s,x,y);c.fillStyle=col;c.fillText(s,x,y)}
+function stroke(a,b,col,w,dash){c.beginPath();c.setLineDash(dash?[7,5]:[]);c.strokeStyle=col;c.lineWidth=w;c.moveTo(...a);c.lineTo(...b);c.stroke();c.setLineDash([])}
+function pencil(x,y){c.font="22px system-ui";c.textAlign="left";c.textBaseline="bottom";c.fillStyle="#000";c.fillText("✏️",x-2,y+3)}
+function render(s,k,live,col){
+ if(s.t=="l"){const a=M(s.a),b=M(s.b),e=[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k];
+  if(live&&s.ruler){c.save();c.translate(...a);c.rotate(dir(a,b));c.fillStyle="#fbbf2477";const n=dist(a,b);c.fillRect(-14,3,n+28,22);c.strokeStyle="#92400e";c.lineWidth=1;for(let i=0;i<=n;i+=sc/5){c.beginPath();c.moveTo(i,3);c.lineTo(i,8);c.stroke()}c.restore()}
+  stroke(a,e,live?col:s.col,live?3.5:2.5,s.dash);if(live)pencil(...e);
+  if(k==1){if(s.lab){const dx=b[0]-a[0],dy=b[1]-a[1],n=Math.hypot(dx,dy);const f=P[cur].pts.O?.27:.5;text(U(s.lab),a[0]+dx*f-dy/n*14,a[1]+dy*f+dx/n*14,"#9f1239")}
+   if(s.end)text(s.end,b[0]+12,b[1],"#475569");if(s.start)text(s.start,a[0]+12,a[1],"#475569");
+   if(s.right){const [v,g]=s.right,q=.35;c.beginPath();c.strokeStyle="#b91c1c";c.lineWidth=2;c.moveTo(...M(at(v,q,g)));c.lineTo(...M(at(at(v,q,g),q,g+Math.PI/2)));c.lineTo(...M(at(v,q,g+Math.PI/2)));c.stroke()}}}
+ else if(s.t=="a"){const o=M(s.o),r=s.r*sc,a=s.a0+(s.a1-s.a0)*k;c.beginPath();c.strokeStyle=live?col:"#15803d";c.lineWidth=2;c.arc(...o,r,-s.a0,-a,s.a1>s.a0);c.stroke();
+  if(live){const tip=M(at(s.o,s.r,a)),mx=(o[0]+tip[0])/2,my=(o[1]+tip[1])/2,n=dist(o,tip)||1;let nx=-(tip[1]-o[1])/n,ny=(tip[0]-o[0])/n;if(ny>0){nx=-nx;ny=-ny}const h=[mx+nx*55,my+ny*55];
+   stroke(h,o,"#334155",4);stroke(h,tip,"#334155",4);c.beginPath();c.fillStyle="#f43f5e";c.arc(...h,7,0,7);c.fill();pencil(...tip)}}
+ else{const v=M(s.v);if(live){c.beginPath();c.fillStyle="#38bdf844";c.strokeStyle="#0369a1";c.lineWidth=1.5;c.moveTo(...v);c.arc(...v,70,-s.a,-(s.a+Math.PI*Math.sign(s.d)),s.d>0);c.closePath();c.fill();c.stroke();
+    for(let i=0;i<=180;i+=10){const g=s.a+i*Math.PI/180*Math.sign(s.d);stroke([v[0]+62*Math.cos(g),v[1]-62*Math.sin(g)],[v[0]+70*Math.cos(g),v[1]-70*Math.sin(g)],"#0369a1",1)}}
+  c.beginPath();c.strokeStyle="#7c3aed";c.lineWidth=2.5;c.arc(...v,24,-s.a,-(s.a+s.d*k),s.d>0);c.stroke();if(k==1){const m=s.a+s.d/2;text(s.lab,v[0]+40*Math.cos(m),v[1]-40*Math.sin(m),"#7c3aed")}}
+}
+function draw(now){requestAnimationFrame(draw);const dt=last?Math.min(.05,(now-last)/1000):0;last=now;if(!box)return;T+=dt*+$('sp').value;
+ const p=P[cur],[a,b,d,e]=box;sc=Math.min((W-56)/(b-a),(H_-56)/(e-d));M=([x,y])=>[(W-(b-a)*sc)/2+(x-a)*sc,(H_+(e-d)*sc)/2-(y-d)*sc];
+ c.fillStyle="#fffdf5";c.fillRect(0,0,W,H_);for(let x=0;x<W;x+=24)stroke([x,0],[x,H_],"#bae6fd66",1);for(let y=0;y<H_;y+=24)stroke([0,y],[W,y],"#bae6fd66",1);
+ const done=step==p.steps.length-1&&T>plan[step].length*1.4;
+ if(done){c.beginPath();[...p.quad].forEach((n,i)=>c[i?'lineTo':'moveTo'](...M(p.pts[n])));c.closePath();c.fillStyle="#fde04766";c.fill()}
+ const seen=new Set();
+ for(let i=0;i<=step;i++){p.steps[i][1].forEach(o=>["a","b","t","v","c"].forEach(key=>{if(p.pts[o[key]])seen.add(o[key])}));if(p.steps[i][1].some(o=>o.k=="pb")&&p.pts.O)seen.add("O");
+  plan[i].forEach((s,j)=>{const k=i<step?1:Math.max(0,Math.min(1,(T-j*1.4)/1.2));if(k>0)render(s,k,i==step&&k<1,cols[i%6])})}
+ const mid=[...p.quad].reduce((m,n)=>[m[0]+p.pts[n][0]/4,m[1]+p.pts[n][1]/4],[0,0]),finished=T>plan[step].length*1.4;
+ seen.forEach(n=>{if((n=="F"||n=="G")&&!P[cur].quad.includes(n))return;const first=p.steps.findIndex(([,ops])=>ops.some(o=>o.t==n||(o.k=="seg"&&o.l&&o.b==n&&o.a==p.quad[0])||(o.k=="pb"&&n=="O")));if(first==step&&!finished)return;
+  const q=M(p.pts[n]),m=M(mid),g=n=="O"?2.4:dir(m,q);c.beginPath();c.fillStyle="#1e3a8a";c.arc(...q,3.5,0,7);c.fill();text(n,q[0]+16*Math.cos(g),q[1]+16*Math.sin(g),"#1e3a8a")});
+ if(auto&&T>plan[step].length*1.4+1.5){if(step<p.steps.length-1)go(step+1);else{auto=false;buttons()}}
+ text(L(["Step ","படி "])+(step+1)+" / "+p.steps.length,52,16,"#be185d")}
+function rough(){const p=P[cur],r=$('rough'),g=r.getContext('2d');r.width=380;r.height=280;g.setTransform(2,0,0,2,0,0);const v=[...p.quad].map(n=>p.pts[n]),x=v.map(a=>a[0]),y=v.map(a=>a[1]),a=Math.min(...x),d=Math.min(...y),w=Math.max(...x)-a,h=Math.max(...y)-d,s=Math.min(140/w,95/h),m=q=>[(190-w*s)/2+(q[0]-a)*s,(140+h*s)/2-(q[1]-d)*s];
+ g.beginPath();v.forEach((q,i)=>g[i?'lineTo':'moveTo'](...m(q)));g.closePath();g.strokeStyle="#b91c1c";g.lineWidth=2;g.stroke();g.font="bold 13px system-ui";g.fillStyle="#1e3a8a";g.textAlign="center";g.textBaseline="middle";
+ v.forEach((q,i)=>{const z=m(q),t=Math.atan2(z[1]-70,z[0]-95);g.fillText(p.quad[i],z[0]+13*Math.cos(t),z[1]+13*Math.sin(t))})}
+function buttons(){$('auto').textContent=auto?L(["⏸ Stop","⏸ நிறுத்து"]):L(["▶ Auto play","▶ தானாக இயக்கு"])}
+function list(){const p=P[cur];$('sol').innerHTML="";p.steps.forEach(([t],i)=>{const d=document.createElement('div');d.className='step';d.style.borderColor=cols[i%6];d.style.background=i==step?cols[i%6]+"33":cols[i%6]+"0d";d.innerHTML=`<b>${L(["Step","படி"])} ${i+1}</b> ${i==step?"👨‍🏫":""} ${L(t)}`;d.onclick=()=>{auto=false;buttons();go(i)};$('sol').appendChild(d)})}
+function go(i){step=i;T=0;list()}
+function load(i){cur=i;auto=false;const p=P[i];prepare();
+ const set=(id,a)=>$(id).textContent=L(a);
+ [...document.querySelectorAll('#tabs button')].forEach(b=>{const j=+b.dataset.i;b.className=j==i?'on':'';b.textContent=L(P[j].n)+" "+P[j].name});
+ document.querySelectorAll('.gl').forEach(e=>e.textContent=L(GRP[e.dataset.g]));
+ set('h1',["📐 Let's Construct Quadrilaterals!","📐 நாற்கரங்கள் வரைவோம்!"]);
+ $('title').textContent=L(p.n)+": "+p.name;
+ $('q').textContent=L([`Construct a ${KIND[p.kind][0]} ${p.name} with ${p.given}. Also find its area.`,`${U(p.given)} அளவுகள் கொண்ட ${p.name} என்ற ${KIND[p.kind][1]} வரைந்து, அதன் பரப்பளவைக் காண்க.`]);
+ set('rh',["Rough diagram","உதவிப்படம்"]);set('th',["👨‍🏫 Steps of construction","👨‍🏫 வரைமுறை"]);set('prev',["⬅ Back","⬅ முந்தைய"]);set('next',["Next step ➡","அடுத்த படி ➡"]);set('re',["🔄 Restart","🔄 முதலிலிருந்து"]);set('spl',["Speed","வேகம்"]);
+ set('yh',["🎯 Your turn","🎯 உங்கள் முறை"]);set('ask',["Type the area (sq.cm)","பரப்பளவை எழுதுக (ச.செ.மீ)"]);set('chk',["Check ✔","சரிபார் ✔"]);
+ $('areaCard').innerHTML=`<div class="box"><h2>${L(["Calculation of Area","பரப்பளவு காணுதல்"])}</h2><p>${L(p.formula)}</p><p>${U(p.work[0])}</p><p><b>= ${p.work[1]} ${L(["sq.cm","ச.செ.மீ"])}</b></p></div>`+(p.note?`<div class="tip">💡 ${L(p.note)}</div>`:"");
+ $('en').style.background=lang?"#64748b":"#059669";$('ta').style.background=lang?"#059669":"#64748b";document.documentElement.lang=lang?"ta":"en";
+ $('ans').value="";$('fb').textContent="";buttons();rough();size();go(0)}
+function party(){for(let i=0;i<60;i++){const e=document.createElement('div');e.className='f';e.style.left=Math.random()*100+"vw";e.style.background=`hsl(${Math.random()*360},90%,55%)`;e.style.animationDelay=Math.random()+"s";document.body.appendChild(e);setTimeout(()=>e.remove(),3800)}}
+Object.keys(GRP).forEach(g=>{const r=document.createElement('div');r.className='row';r.innerHTML=`<span class="gl" data-g="${g}"></span>`;P.forEach((p,i)=>{if(p.g!=g)return;const b=document.createElement('button');b.dataset.i=i;b.onclick=()=>load(i);r.appendChild(b)});$('tabs').appendChild(r)});
+$('en').onclick=()=>{lang=0;load(cur)};$('ta').onclick=()=>{lang=1;load(cur)};
+$('next').onclick=()=>{auto=false;buttons();if(step<P[cur].steps.length-1)go(step+1)};
+$('prev').onclick=()=>{auto=false;buttons();if(step>0)go(step-1)};
+$('auto').onclick=()=>{auto=!auto;if(auto&&step==P[cur].steps.length-1)go(0);buttons()};
+$('re').onclick=()=>{auto=false;buttons();go(0)};
+$('chk').onclick=()=>{const ok=Math.abs(parseFloat($('ans').value)-P[cur].area)<=.5;$('fb').textContent=ok?L(["🎉 Excellent! Correct!","🎉 அருமை! சரியான விடை!"]):L(["🤔 Try again!","🤔 மீண்டும் முயற்சி செய்!"]);$('fb').style.color=ok?"#059669":"#dc2626";if(ok)party()};
+addEventListener('resize',size);load(0);requestAnimationFrame(draw);
+</script></body></html>

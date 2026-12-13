@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="ta"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>முக்கோணம் வரைதல் | கு.சங்கர்</title>
+<meta name="claude:search" content="Class 10 maths animation for constructing a triangle from its base, vertical angle and a median, altitude or angle bisector, in Tamil and English. Compass and protractor are animated, with textbook Examples 4.17 to 4.19, exercise questions 11 to 16 and a five-question quiz.">
+<style>
+:root{box-sizing:border-box;color-scheme:light;--bg:#eef6ff;--card:#fff;--ink:#17214d;--line:#c9d8f5;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1538;--card:#1a2250;--ink:#eef1ff;--line:#34407c}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1538;--card:#1a2250;--ink:#eef1ff;--line:#34407c}
+*{box-sizing:inherit}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Hind Madurai","Noto Sans Tamil",system-ui,sans-serif}
+header{background:linear-gradient(100deg,#6a2cc9,#d6246e,#e8650c);color:#fff;text-align:center;padding:12px}
+h1{margin:0;font-size:1.35rem}
+.mq{overflow:hidden;white-space:nowrap;background:#ffd83d;color:#3b1070;font-weight:700;padding:6px 0}
+.mq span{display:inline-block;padding-left:100%;animation:mq 55s linear infinite}.mq:hover span{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-100%)}}
+main{max-width:900px;margin:auto;padding:12px}
+button,select,input{font:inherit;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:8px 12px}
+button{cursor:pointer;font-weight:700}.go{background:#0a8f6a;border-color:#0a8f6a;color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}#sel button{padding:6px 10px}#sel button.on{background:#6a2cc9;border-color:#6a2cc9;color:#fff}svg .fd{animation:fd .3s ease both}@keyframes fd{from{opacity:0}}
+section{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px;margin:10px 0}
+svg{width:100%;height:auto;max-height:65vh;background:#fffdf4;border-radius:12px}
+svg .n{stroke-dasharray:1;animation:d 1.3s linear both}@keyframes d{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+li{margin:6px 0;padding:4px 8px;border-radius:8px;opacity:.45}li.on{opacity:1}li.now{background:#e8650c26;border-left:5px solid #e8650c}
+small{display:block}.f{font-size:1.1rem;font-weight:700;text-align:center}
+header{background-size:300% 100%;animation:hue 9s ease infinite alternate}@keyframes hue{to{background-position:100% 0}}
+section{border-top:6px solid #d6246e}section:nth-of-type(odd){border-top-color:#0a8f6a}
+#sel div:nth-of-type(1) button{border-color:#e8650c}#sel div:nth-of-type(2) button{border-color:#0a8f6a}#sel div:nth-of-type(3) button{border-color:#2563eb}
+#cap{margin-top:8px;padding:10px;border-radius:12px;background:linear-gradient(90deg,#6a2cc9,#2563eb);color:#fff;font-weight:700;min-height:3.6em}
+.pulse{fill:none;stroke:#ff2d75;stroke-width:.1;transform-box:fill-box;transform-origin:center;animation:pu .8s ease-out 3 both}@keyframes pu{from{opacity:1;transform:scale(.3)}to{opacity:0;transform:scale(2.2)}}
+.cf{position:fixed;top:-20px;width:10px;height:14px;pointer-events:none;animation:fall 2.8s ease-in forwards}@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+</style></head><body>
+<header><h1 id="h"></h1><div id="me"></div></header>
+<div class="mq"><span id="mq"></span></div>
+<main>
+<div class="row"><button id="lang"></button></div>
+<section id="sel"></section>
+<section><b id="q"></b><div id="given"></div></section>
+<section><svg id="s" role="img" aria-label="Construction"></svg>
+<div id="cap" aria-live="polite"></div>
+<div class="row"><button id="prev"></button><button id="next" class="go"></button><button id="play"></button><button id="re"></button><button id="vo"></button><button id="rp"></button></div><small id="vn"></small></section>
+<section><b id="th"></b><ol id="steps"></ol></section>
+<section id="area"></section>
+<section><b id="ck"></b><div class="row"><input id="ans" inputmode="decimal" size="8" aria-label="Answer"><button id="chk" class="go"></button></div><div id="res" aria-live="polite"></div></section>
+<section id="quiz"></section>
+</main>
+<script>
+const S=[
+{id:'4.17',ty:'m',n:['P','Q','R'],b:8,th:60,k:5.8,find:1},
+{id:'4.18',ty:'a',n:['Q','R','P'],b:5,th:30,k:4.2},
+{id:'4.19',ty:'b',n:['B','C','A'],b:8,th:60,k:6},
+{id:'Q11',ty:'m',n:['P','Q','R'],b:4.5,th:35,k:6},
+{id:'Q12',ty:'m',n:['Q','R','P'],b:5,th:40,k:4.4,find:1},
+{id:'Q13',ty:'a',n:['Q','R','P'],b:6.5,th:60,k:4.5},
+{id:'Q14',ty:'a',n:['A','B','C'],b:5.5,th:25,k:4},
+{id:'Q15',ty:'b',n:['C','B','A'],b:5.6,th:40,k:4},
+{id:'Q16',ty:'b',n:['P','Q','R'],b:6.8,th:50,k:5.2}];
+const why={
+base:['அடிப்பக்கம் முதலில்; முக்கோணத்தின் மற்ற பகுதிகள் இதன் மீது அமையும்.','Base first: the rest of the triangle sits on it.'],
+tan:['தொடுகோடு–நாண் கோணம் = மாற்று வட்டத்துண்டுக் கோணம். அதனால் வில்லின் மேல் உள்ள ஒவ்வொரு புள்ளியிலும் உச்சிக்கோணம் இதுவே.','Tangent–chord angle = angle in the alternate segment. So every point on the arc gives this vertical angle.'],
+perp:['தொடுகோடு ஆரத்திற்குச் செங்குத்து; எனவே வட்ட மையம் இந்தக் கோட்டின் மீது இருக்கும்.','A tangent is perpendicular to the radius, so the centre lies on this line.'],
+pb:['நாணின் செங்குத்து இருசமவெட்டியில் மையம் இருக்கும். இரு கோடுகளும் சந்திக்கும் இடமே மையம் O.','The centre lies on the perpendicular bisector of a chord. Where the two lines meet is the centre O.'],
+circ:['இந்த வட்டத்தின் மேல் வில்லில் எங்கு உச்சி இருந்தாலும் கோணம் மாறாது.','Wherever the apex is on this upper arc, the angle stays the same.'],
+arcm:['நடுக்கோடு G இலிருந்து உச்சிக்கு உள்ள தூரம்; அதனால் G மையமாக வில் வெட்டுகிறோம்.','The median is the distance from G to the apex, so we cut an arc from G.'],
+arca:['குத்துக்கோடு அடிப்பக்கத்திலிருந்து உச்சியின் செங்குத்துத் தூரம்.','The altitude is the perpendicular distance from the base to the apex.'],
+par:['அடிப்பக்கத்திலிருந்து சம தூரத்தில் உள்ள புள்ளிகள் இணைகோட்டில் இருக்கும்.','Points at equal distance from the base lie on a parallel line.'],
+bis:['I என்பது வில்லின் நடுப்புள்ளி; அதனால் AI கோணத்தை இருசம பாகமாக்கும்.','I is the midpoint of the arc, so AI bisects the angle at A.'],
+alt:['நீட்டிய கோட்டிற்கும் குத்துக்கோடு வரையலாம். செங்கோணக் குறியைக் கவனியுங்கள்.','You may drop the perpendicular to the extended base. Notice the right-angle mark.']};
+const QZ=[
+{q:['இந்த வரைதலில் வட்டம் ஏன் வரையப்படுகிறது?','Why do we draw a circle in this construction?'],o:[['அடிப்பக்கத்தை வரைய','To draw the base'],['வில்லின் மேல் ஒவ்வொரு புள்ளியிலும் அடிப்பக்கம் ஒரே உச்சிக்கோணம் தரும்','Every point on the arc sees the base at the same vertical angle'],['நடுக்கோட்டை அளக்க','To measure the median'],['கோணத்தை இருசமபாகமாக்க','To bisect an angle']],a:1,e:['ஒரே வட்டத்துண்டிலுள்ள கோணங்கள் சமம். இதுவே இந்த வரைதலின் அடிப்படை.','Angles in the same segment are equal. That is the idea behind this construction.']},
+{q:['∠QPE = 60° மற்றும் PF ⟂ PE எனில், ∠QPF = ?','If ∠QPE = 60° and PF ⟂ PE, then ∠QPF = ?'],o:[['30°','30°'],['60°','60°'],['90°','90°'],['150°','150°']],a:0,e:['PE அடிக்கோட்டிற்குக் கீழே 60°; PF அதற்குச் செங்குத்து, எனவே மேலே 90° − 60° = 30°.','PE is 60° below the base; PF is perpendicular to it, so it is 90° − 60° = 30° above the base.']},
+{q:['வட்ட மையம் O எந்த இரு கோடுகளின் வெட்டுப்புள்ளி?','The centre O is where which two lines meet?'],o:[['PE மற்றும் PQ','PE and PQ'],['PF மற்றும் PQ இன் செங்குத்து இருசமவெட்டி','PF and the perpendicular bisector of PQ'],['PQ மற்றும் நடுக்கோடு','PQ and the median'],['குத்துக்கோடு மற்றும் PE','The altitude and PE']],a:1,e:['மையம் PF மீதும் நாணின் செங்குத்து இருசமவெட்டி மீதும் இருக்கும்.','The centre lies on PF and on the perpendicular bisector of the chord.']},
+{q:['4.2 செ.மீ குத்துக்கோடு எனில், M வழியே அடிப்பக்கத்திற்கு எந்தக் கோடு வரைவோம்?','For a 4.2 cm altitude, which line do we draw through M?'],o:[['செங்குத்துக்கோடு','A perpendicular'],['இணைகோடு','A parallel line'],['தொடுகோடு','A tangent'],['இருசமவெட்டி','A bisector']],a:1,e:['அடிப்பக்கத்திலிருந்து 4.2 செ.மீ தொலைவில் உள்ள புள்ளிகள் இணைகோட்டில் இருக்கும்.','Points 4.2 cm from the base lie on a line parallel to it.']},
+{q:['G மையமாக வில்லோ, இணைகோடோ வட்டத்தை இரு புள்ளிகளில் வெட்டுவதால் என்ன கிடைக்கும்?','The arc (or parallel line) cuts the circle at two points. What does that give?'],o:[['ஒரே ஒரு முக்கோணம்','Only one triangle'],['இரு முக்கோணங்கள் (△PQR, △PQS)','Two triangles (△PQR and △PQS)'],['முக்கோணம் இல்லை','No triangle'],['நான்கு முக்கோணங்கள்','Four triangles']],a:1,e:['இரு புள்ளிகளும் செங்குத்து இருசமவெட்டியின் இரு புறமும் சமச்சீராக உள்ளன; இரண்டும் பொருந்தும்.','The two points are symmetric about the perpendicular bisector, so both triangles fit the data.']}];
+let L=0,k=0,step=0,timer,P,F,BB,RS,DUR=0,qi=0,score=0,done=0;
+const $=i=>document.getElementById(i),t=(a,b)=>L?b:a,cm=()=>t('செ.மீ','cm');
+const R=Math.PI/180,sub=(a,b)=>[a[0]-b[0],a[1]-b[1]],len=v=>Math.hypot(...v),dir=(a,b)=>Math.atan2(b[1]-a[1],b[0]-a[0]),pol=(c,a,r)=>[c[0]+r*Math.cos(a),c[1]+r*Math.sin(a)],f=n=>+n.toFixed(2),r1=n=>+n.toFixed(1);
+function build(){
+ const s=S[k],[u,v,ap]=s.n,b=s.b,th=s.th,K=s.k,rho=b/(2*Math.sin(th*R)),yo=b/2/Math.tan(th*R),O=[b/2,yo],G=[b/2,0],pk='#d6246e',bl='#2563eb';
+ P={[u]:[0,0],[v]:[b,0],O,G};F=[];RS=null;
+ P.E=pol(P[u],-th*R,rho*1.4);P.F=pol(P[u],(90-th)*R,rho*1.8);
+ const X=p=>[p[0],-p[1]],put=(d,c,w,dash)=>({d,c,w,dash}),line=(a,c,col='#1b2a6b',dash)=>put(`M${X(a)}L${X(c)}`,col,dash?.05:.07,dash),label=(p,s,c='#b0175b',z=.34)=>({p:X(p),s,c,z});
+ const pt=(n,p,dx,dy,star)=>({...label([p[0]+dx,p[1]+dy],n,'#6a2cc9',.45),star:star?X(p):0});
+ const arc=(c,p,w=18*R)=>{const r=len(sub(p,c)),a=dir(c,p);return{...put(`M${X(pol(c,a-w,r))}A${r} ${r} 0 0 0 ${X(pol(c,a+w,r))}`,['#e8650c','#d6246e','#0a8f6a','#2563eb'][arc.n++%4],.09),k:{c:X(c),r,a,w}}};arc.n=0;
+ const circ=(c,r)=>({...put(`M${c[0]+r} ${-c[1]}A${r} ${r} 0 1 0 ${c[0]-r} ${-c[1]}A${r} ${r} 0 1 0 ${c[0]+r} ${-c[1]}`,'#7c3aed',.09),k:{c:X(c),r,a:Math.PI,w:Math.PI,side:1}});
+ const ang=(w,ref,deg)=>{const a=dir(P[w],P[ref]),m=a+deg*R/2,p=pol(P[w],a,.7),q=pol(P[w],a+deg*R,.7);return[{...put(`M${X(p)}A.7 .7 0 0 ${deg>0?0:1} ${X(q)}`,pk,.05),pr:{c:X(P[w]),a,deg,v:w}},label(pol(P[w],m,1.1),Math.abs(deg)+'°',pk,.3)]};
+ const add=(el,ta,en,op)=>F.push({el,ta,en,op}),sq=(fx,sx)=>put(`M${X([fx+sx*.3,0])}L${X([fx+sx*.3,.3])}L${X([fx,.3])}`,'#0a8f6a',.04);
+ const h0=b*.5,X1=[b/2,h0],X2=[b/2,-h0],ymin=Math.min(-h0,yo-rho)-.5,ymax=yo+rho+.5,tri=(a,c,col,dash)=>[line(P[u],P[a],col,dash),line(P[a],P[v],col,dash)];
+ add([line(P[u],P[v]),label([b/2,-.35],b,'#0a6e52',.3),pt(u,P[u],-.35,-.45),pt(v,P[v],.35,-.45)],`${u}${v} = ${b} செ.மீ அளவுள்ள கோட்டுத்துண்டு வரைக.`,`Draw the line segment ${u}${v} = ${b} cm.`,'base');
+ add([line(P[u],P.E,bl),...ang(u,v,-th),pt('E',P.E,.3,-.3)],`${u} இல் ∠${v}${u}E = ${th}° ஆக இருக்குமாறு ${u}E வரைக (பாகைமாணியால் அளக்க).`,`At ${u}, draw ${u}E so that ∠${v}${u}E = ${th}° (measure with the protractor).`,'tan');
+ add([line(P[u],P.F,bl),...ang(u,'E',90),pt('F',P.F,-.3,.3)],`${u} இல் ∠E${u}F = 90° ஆக இருக்குமாறு ${u}F வரைக.`,`At ${u}, draw ${u}F so that ∠E${u}F = 90°.`,'perp');
+ add([arc(P[u],X1),arc(P[u],X2)],`${u} ஐ மையமாகக் கொண்டு, ${u}${v} இன் பாதியை விடப் பெரிய ஆரத்தில் மேலும் கீழும் வில் வரைக.`,`Centre ${u}, radius more than half of ${u}${v}: draw arcs above and below.`);
+ add([arc(P[v],X1),arc(P[v],X2)],`அதே ஆரத்தில் ${v} இலிருந்தும் வில்கள் வரைந்து முதல் வில்களை வெட்டுக.`,`With the same radius from ${v}, draw arcs that cross the first ones.`);
+ add([line([b/2,ymin],[b/2,ymax],bl),pt('G',G,.3,-.45,1),pt('O',O,.4,.1,1)],`வெட்டுப்புள்ளிகளை இணைத்து ${u}${v} இன் செங்குத்து இருசமவெட்டி வரைக. அது ${u}F ஐ O இலும் ${u}${v} ஐ G இலும் வெட்டும்.`,`Join the crossing points: the perpendicular bisector of ${u}${v}. It meets ${u}F at O and ${u}${v} at G.`,'pb');
+ add([circ(O,rho)],`O ஐ மையமாகவும் O${u} ஐ ஆரமாகவும் கொண்டு வட்டம் வரைக.`,`With centre O and radius O${u}, draw the circle.`,'circ');
+ const note=S2=>add([line(P[u],S2,'#a78bfa','.2 .12'),line(S2,P[v],'#a78bfa','.2 .12'),pt('S',S2,.4,.3,1)],`குறிப்பு: △${u}${v}S உம் கொடுத்த அளவுகளுக்குப் பொருந்தும்.`,`Note: △${u}${v}S also fits the given measurements.`);
+ let A;
+ if(s.ty=='m'){
+  const y=(K*K+yo*yo-rho*rho)/(2*yo),dx=Math.sqrt(K*K-y*y);A=[b/2-dx,y];const S2=[b/2+dx,y],fx=A[0],sx=fx<b/2?1:-1;P[ap]=A;P.S=S2;P.M=[fx,0];s.alt=r1(A[1]);
+  add([arc(G,A),arc(G,S2),pt(ap,A,-.4,.3,1),pt('S',S2,.4,.3,1)],`G ஐ மையமாக ${K} செ.மீ ஆரத்தில் வட்டத்தின் மேல் வில்கள் வரைக. அவற்றை ${ap}, S எனக் குறிக்க.`,`Centre G, radius ${K} cm: cut the circle with arcs. Name the points ${ap} and S.`,'arcm');
+  add([...tri(ap,0,pk),line(G,A,'#7c3aed','.2 .12'),label([(A[0]+G[0])/2+.35,A[1]/2],K,'#7c3aed',.3)],`${u}${ap}, ${ap}${v} ஐ இணைக்க. △${u}${v}${ap} தேவையான முக்கோணம்.`,`Join ${u}${ap} and ${ap}${v}. △${u}${v}${ap} is the required triangle.`);
+  add([...(fx<0?[line([fx,0],P[u],'#94a3b8','.2 .12')]:fx>b?[line(P[v],[fx,0],'#94a3b8','.2 .12')]:[]),line(A,[fx,0],'#0a8f6a','.15 .1'),sq(fx,sx),label([fx+(sx>0?-.55:.55),A[1]/2],'h='+r1(A[1]),'#0a6e52',.3),pt('M',[fx,0],0,-.5)],`${ap} இலிருந்து ${u}${v} க்கு (நீட்டி) குத்துக்கோடு ${ap}M வரைக. ${ap}M = ${r1(A[1])} செ.மீ.`,`From ${ap} draw ${ap}M perpendicular to ${u}${v} (extended). ${ap}M = ${r1(A[1])} cm.`,'alt');
+  note(S2);RS=[`${ap} இலிருந்து ${u}${v} க்கு உள்ள குத்துக்கோடு = ${r1(A[1])} செ.மீ`,`Altitude from ${ap} to ${u}${v} = ${r1(A[1])} cm`];
+ }
+ if(s.ty=='a'){
+  const dx=Math.sqrt(rho*rho-(K-yo)**2),M=[b/2,K];A=[b/2-dx,K];const S2=[b/2+dx,K];P[ap]=A;P.S=S2;P.M=M;
+  add([arc(G,M),line(G,M,'#7c3aed','.2 .12'),label([b/2+.4,K/2],K,'#7c3aed',.3),pt('M',M,.4,.2,1)],`G ஐ மையமாக ${K} செ.மீ ஆரத்தில் வில் வரைந்து செங்குத்து இருசமவெட்டியை M இல் வெட்டுக.`,`Centre G, radius ${K} cm: cut the perpendicular bisector at M.`,'arca');
+  add([line([b/2-rho-.8,K],[b/2+rho+.8,K],'#0a8f6a')],`M வழியே ${u}${v} க்கு இணைகோடு வரைக.`,`Through M draw a line parallel to ${u}${v}.`,'par');
+  add([pt(ap,A,-.4,.3,1),pt('S',S2,.4,.3,1)],`அந்தக் கோடு வட்டத்தை ${ap} மற்றும் S இல் வெட்டும்.`,`The line meets the circle at ${ap} and S.`);
+  add(tri(ap,0,pk),`${u}${ap}, ${ap}${v} ஐ இணைக்க. △${u}${v}${ap} தேவையான முக்கோணம்.`,`Join ${u}${ap} and ${ap}${v}. △${u}${v}${ap} is the required triangle.`);
+  note(S2);
+ }
+ if(s.ty=='b'){
+  const D=[K,0],I=[b/2,yo-rho],uv=sub(D,I),tt=-2*(uv[0]*(I[0]-O[0])+uv[1]*(I[1]-O[1]))/(uv[0]**2+uv[1]**2);A=[I[0]+tt*uv[0],I[1]+tt*uv[1]];P[ap]=A;P.D=D;P.I=I;
+  add([arc(P[u],D),pt('D',D,0,-.5,1),label([K/2,-.35],K,'#0a6e52',.3)],`${u} ஐ மையமாக ${K} செ.மீ ஆரத்தில் வில் வரைந்து ${u}${v} ஐ D இல் வெட்டுக.`,`Centre ${u}, radius ${K} cm: cut ${u}${v} at D.`);
+  add([pt('I',I,.4,-.3,1),line(I,D,'#7c3aed')],`செங்குத்து இருசமவெட்டி வட்டத்தை I இல் வெட்டும். ID ஐ இணைக்க.`,`The perpendicular bisector meets the circle at I. Join ID.`,'bis');
+  add([line(D,A,'#7c3aed'),pt(ap,A,.35,.3,1)],`ID ஐ நீட்டி வட்டத்தை ${ap} இல் வெட்டுக.`,`Extend ID to meet the circle at ${ap}.`);
+  add(tri(ap,0,pk),`${ap}${u}, ${ap}${v} ஐ இணைக்க. △${ap}${u}${v} தேவையான முக்கோணம்.`,`Join ${ap}${u} and ${ap}${v}. △${ap}${u}${v} is the required triangle.`);
+  const r=len(sub(A,P[u]))/len(sub(A,P[v]));RS=[`${ap}D என்பது ∠${ap} இன் இருசமவெட்டி: ${ap}${u} : ${ap}${v} = ${u}D : D${v} = ${r1(r)}`,`${ap}D bisects ∠${ap}: ${ap}${u} : ${ap}${v} = ${u}D : D${v} = ${r1(r)}`];
+ }
+ const cs=(len(sub(P[u],A))**2+len(sub(P[v],A))**2-b*b)/(2*len(sub(P[u],A))*len(sub(P[v],A)));
+ s.chk=Math.round(Math.acos(cs)/R*10)/10;
+ BB=[...Object.values(P),[O[0]-rho,yo],[O[0]+rho,yo],[b/2,ymin],[b/2,ymax]];
+}
+function draw(){
+ const xs=BB.map(p=>p[0]),ys=BB.map(p=>-p[1]),m=2.8,x=Math.min(...xs)-m,y=Math.min(...ys)-3.6;
+ $('s').setAttribute('viewBox',`${x} ${y} ${Math.max(...xs)+m-x} ${Math.max(...ys)+m-y}`);
+ const pro=F[step].el.find(e=>e.pr);DUR=pro?8:0;
+ const arcs=[],anim=(e,i)=>{if(i!=step)return'';const c=e.d&&!e.dash?'n':'fd';let s=DUR,l=c=='n'?1.3:.3;if(e.k){arcs.push({...e.k,t:s});s+=1;l=e.k.w>4?4:2.2;DUR+=1}DUR+=l;return `class="${c}" style="animation-delay:${s.toFixed(1)}s;animation-duration:${l}s"`};
+ $('s').innerHTML=F.slice(0,step+1).map((s,i)=>s.el.map(e=>e.d?`<path d="${e.d}" fill="none" stroke="${e.c}" stroke-width="${e.w}" ${e.dash?`stroke-dasharray="${e.dash}"`:'pathLength="1"'} ${anim(e,i)}/>`:`<text ${anim(e,i)} x="${e.p[0]}" y="${e.p[1]}" fill="${e.c}" font-size="${e.z}" font-weight="700" text-anchor="middle" stroke="#fffdf4" stroke-width=".08" paint-order="stroke">${e.s}</text>`).join('')).join('');
+ $('s').innerHTML+=F[step].el.filter(e=>e.star).map(e=>`<circle class="pulse" cx="${e.star[0]}" cy="${e.star[1]}" r=".3" style="animation-delay:${DUR.toFixed(1)}s"/>`).join('')+'<g id="cp"></g><g id="pt"></g>';
+ compass(arcs);
+ $('cap').textContent=`🧑‍🏫 ${step+1}/${F.length}  ${t(F[step].ta,F[step].en)}`;
+ protractor(pro&&pro.pr);
+ const end=step==F.length-1;if(end)party();
+ [...$('steps').children].forEach((li,i)=>li.className=i==step?'now on':i<step?'on':'');
+ const s=S[k];
+ $('area').innerHTML=`<b>${t('முடிவு','Result')}</b>`+(end?`<p class="f">△ ${t('வரைந்த முக்கோணத்தில் உச்சிக்கோணம் (அளந்தது)','Apex angle of the drawn triangle (measured)')} = ${s.chk}° ✔${RS?`<br>${t(RS[0],RS[1])}`:''}</p>`:`<p>${t('படம் முழுமையானதும் முடிவு தோன்றும். முதலில் நீங்களே முயலுங்கள்!','The result appears when the figure is complete. Try it yourself first!')}</p>`);
+}
+let raf;
+function compass(list){
+ if(typeof requestAnimationFrame=='undefined')return;
+ cancelAnimationFrame(raf);if(!list.length)return;
+ const g=document.getElementById('cp'),t0=performance.now(),clip=v=>Math.max(0,Math.min(1,v));
+ const tick=now=>{const s=(now-t0)/1000;let c=list[0];for(const a of list)if(s>=a.t)c=a;
+  const u=s-c.t,th=c.a-c.w+2*c.w*clip((u-1)/2.2),r=c.r*(.15+.85*clip(u/.8)),[x,y]=c.c;
+  const dx=r*Math.cos(th),dy=-r*Math.sin(th),px=x+dx,py=y+dy,side=c.side||(Math.cos(c.a)>=0?1:-1),h=Math.sqrt(r+1);
+  const nx=side*dy/r,ny=-side*dx/r,hx=x+dx/2+nx*h,hy=y+dy/2+ny*h;
+  const L=(a,b,c2,d,col,w)=>`<line x1="${a}" y1="${b}" x2="${c2}" y2="${d}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`;
+  g.innerHTML=`<path d="M${x} ${y}L${px} ${py}" stroke="#7c3aed" stroke-width=".04" stroke-dasharray=".15 .1"/>`+L(x,y,hx,hy,'#475569',.16)+L(x+(hx-x)*.2,y+(hy-y)*.2,hx,hy,'#38bdf8',.24)+L(hx,hy,px,py,'#475569',.14)+L(px+(hx-px)*.08,py+(hy-py)*.08,px+(hx-px)*.55,py+(hy-py)*.55,'#facc15',.26)+L(hx,hy,hx+nx*.6,hy+ny*.6,'#e11d48',.22)+`<circle cx="${hx}" cy="${hy}" r=".2" fill="#e11d48"/><circle cx="${x}" cy="${y}" r=".09" fill="#111827"/><circle cx="${px}" cy="${py}" r=".12" fill="#ff2d75"/><text x="${x+dx/2}" y="${y+dy/2-.15}" font-size=".38" font-weight="700" fill="#6d28d9" text-anchor="middle" stroke="#fffdf4" stroke-width=".1" paint-order="stroke">${r1(c.r)} ${cm()}</text>`;
+  if(s<list[list.length-1].t+4)raf=requestAnimationFrame(tick);else g.innerHTML=''};
+ raf=requestAnimationFrame(tick);
+}
+let praf;
+function protractor(o){
+ if(typeof requestAnimationFrame=='undefined')return;
+ cancelAnimationFrame(praf);if(!o)return;
+ const g=document.getElementById('pt'),t0=performance.now(),clip=v=>Math.max(0,Math.min(1,v)),sg=Math.sign(o.deg),D=Math.abs(o.deg),done=$('cap').textContent;
+ const say=[
+  t(`பாகைமாணியின் மையப் புள்ளியை ${o.v} மீது சரியாக வைக்கவும்.`,`Place the centre of the protractor exactly on ${o.v}.`),
+  t('பாகைமாணியின் 0° கோட்டை அடிக்கோட்டுடன் பொருத்தவும்.','Line up the 0° line of the protractor with the base line.'),
+  t(`அடிக்கோட்டில் 0 தொடங்கும் அளவுகோலில் 0 முதல் ${D}° வரை எண்ணவும்.`,`Use the scale that starts at 0 on your base line. Count from 0 to ${D}°.`),
+  t(`${D}° இல் புள்ளி குறிக்கவும். பிறகு ${o.v} இலிருந்து அப்புள்ளி வழியே கதிர் வரைக.`,`Mark a dot at ${D}°. Then draw a ray from ${o.v} through the dot.`)];
+ let last=-1;
+ const tick=now=>{const s=(now-t0)/1000,ph=s<2?0:s<4?1:s<6.5?2:3;
+  if(s>10){g.innerHTML='';$('cap').textContent=done;return}
+  if(ph!=last){last=ph;$('cap').textContent='📐 '+say[ph]}
+  const slide=1-clip(s/1.6),turn=(1-clip((s-2)/1.6))*.7,base=o.a+sg*turn,x=o.c[0]+slide*2,y=o.c[1]-slide*2;
+  const at=(f,r)=>[x+r*Math.cos(base+sg*f*R),y-r*Math.sin(base+sg*f*R)];
+  const line=(a,b,c,w)=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c}" stroke-width="${w}"/>`;
+  const num=(f,r,v,c)=>{const p=at(f,r);return`<text x="${p[0]}" y="${p[1]+.08}" font-size=".22" font-weight="700" text-anchor="middle" fill="${c}">${v}</text>`};
+  let h=`<g opacity="${s>8.5?.35:1}"><path d="M${Array.from({length:37},(_,i)=>at(i*5,2.6)).join('L')}Z" fill="#38bdf8" fill-opacity=".22" stroke="#0369a1" stroke-width=".05"/>`;
+  for(let f=0;f<=180;f+=5)h+=line(at(f,2.6),at(f,f%10?2.48:2.38),'#0369a1',.025);
+  for(let f=0;f<=180;f+=30)h+=num(f,2.15,f,'#be123c')+num(f,1.72,180-f,'#64748b');
+  h+=line(at(0,2.6),at(180,2.6),'#0369a1',.05)+`<circle cx="${x}" cy="${y}" r=".13" fill="#be123c"/>`;
+  if(s>=4){const n=Math.round(D*clip((s-4)/2.3)),p=at(n,3.05);
+   h+=line([x,y],at(n,2.6),'#e11d48',.07)+`<text x="${p[0]}" y="${p[1]}" font-size=".5" font-weight="800" text-anchor="middle" fill="#e11d48" stroke="#fffdf4" stroke-width=".12" paint-order="stroke">${n}°</text>`}
+  if(s>=6.5){const p=at(D,2.75);h+=`<circle cx="${p[0]}" cy="${p[1]}" r=".14" fill="#7c3aed"/>`}
+  g.innerHTML=h+'</g>';praf=requestAnimationFrame(tick)};
+ praf=requestAnimationFrame(tick);
+}
+function party(){
+ if(!document.body)return;
+ for(let i=0;i<40;i++){const e=document.createElement('i');e.className='cf';e.style.cssText=`left:${Math.random()*100}%;background:hsl(${i*37},90%,55%);animation-delay:${Math.random()}s`;document.body.append(e);setTimeout(()=>e.remove(),4000)}
+}
+
+function load(){
+ stop();step=0;build();const s=S[k],[u,v,ap]=s.n,nm={m:t('நடுக்கோடு','Median'),a:t('குத்துக்கோடு','Altitude'),b:t('இருசமவெட்டி','Bisector')};
+ document.documentElement.lang=t('ta','en');
+ $('h').textContent=t('முக்கோணம் வரைதல்: அடிப்பக்கம், உச்சிக்கோணம் மற்றும் நடுக்கோடு / குத்துக்கோடு / இருசமவெட்டி','Constructing triangles: base, vertical angle and median / altitude / bisector');
+ $('me').textContent=t('கு.சங்கர், பட்டதாரி ஆசிரியர், அ.மே.நி.பள்ளி கணியம்பாடி, வேலூர் மாவட்டம்','K.SANKAR BT.ASSISTANT GHSS KANIYAMBADI VELLORE DIST');
+ $('mq').textContent=t('★ வணக்கம் மாணவர்களே! கு.சங்கர், பட்டதாரி ஆசிரியர், அ.மே.நி.பள்ளி கணியம்பாடி, வேலூர் மாவட்டம் ★ 10ஆம் வகுப்பு கணக்கு - வடிவியல் ★ வரைந்து பழகுவோம், கணிதத்தை ரசிப்போம்! ★','★ Welcome students! K.SANKAR BT.ASSISTANT GHSS KANIYAMBADI VELLORE DIST ★ Class 10 Maths - Geometry ★ Draw, practise and enjoy geometry! ★');
+ $('lang').textContent=t('English medium','தமிழ் வழி');
+ $('sel').innerHTML=[[t('எடுத்துக்காட்டுகள்','Examples'),0,3],[t('பயிற்சி வினாக்கள் 11 – 16','Exercise questions 11 – 16'),3,9]].map(([h,a,c])=>`<b>${h}</b><div class="row">${S.slice(a,c).map((x,i)=>`<button data-i="${a+i}" class="${a+i==k?'on':''}" aria-pressed="${a+i==k}">${x.id} ${nm[x.ty]}</button>`).join('')}</div>`).join('');
+ const g=[`${u}${v} = ${s.b} ${cm()}`,`∠${ap} = ${s.th}°`,s.ty=='m'?`${t('நடுக்கோடு','median')} ${ap}G = ${s.k} ${cm()}`:s.ty=='a'?`${t('குத்துக்கோடு','altitude from')} ${ap} ${t('(',' to ')}${u}${v}${t(' க்கு)','')} = ${s.k} ${cm()}`:`${u}D = ${s.k} ${cm()} (${t(`∠${ap} இன் இருசமவெட்டி ${u}${v} ஐ D இல் சந்திக்கிறது`,`bisector of ∠${ap} meets ${u}${v} at D`)})`];
+ $('q').textContent=t(`△${[...[u,v,ap]].sort().join('')} வரைக${s.find?'; '+ap+' இலிருந்து '+u+v+' க்கு குத்துக்கோட்டின் நீளம் காண்க':''}.`,`Construct △${[u,v,ap].sort().join('')}${s.find?' and find the altitude from '+ap+' to '+u+v:''}.`);
+ $('given').textContent=t('தரவு: ','Given: ')+g.join(',  ');
+ $('th').textContent=t('வரைமுறை: ஆசிரியர் விளக்கம்','Steps, with the teacher’s explanation');
+ $('steps').innerHTML=F.map(x=>`<li>${t(x.ta,x.en)}${why[x.op]?`<small>💡 ${why[x.op][L]}</small>`:''}</li>`).join('');
+ $('prev').textContent=t('◀ முந்தைய','◀ Back');$('next').textContent=t('அடுத்த படி ▶','Next step ▶');$('re').textContent=t('↺ மீண்டும்','↺ Restart');vl();
+ $('ck').textContent=t(`உங்கள் விடை: ${s.ty=='m'?'குத்துக்கோட்டின் நீளம் ('+cm()+')':'வரைந்த முக்கோணத்தில் உச்சிக்கோணம் (°)'}`,`Your answer: ${s.ty=='m'?'altitude ('+cm()+')':'apex angle of your triangle (°)'}`);$('chk').textContent=t('சரிபார்','Check');$('ans').value='';$('res').textContent='';draw();quiz();
+}
+function stop(){timer=0;if(typeof speechSynthesis!='undefined')speechSynthesis.cancel();$('play').textContent=t('▶ இயக்கு','▶ Play')}
+const go=n=>{step=Math.max(0,Math.min(F.length-1,n));draw();voiceStep()};
+$('next').onclick=()=>{stop();go(step+1)};$('prev').onclick=()=>{stop();go(step-1)};$('re').onclick=()=>{stop();go(0)};
+$('play').onclick=()=>{if(timer)return stop();if(step==F.length-1)go(0);$('play').textContent=t('⏸ நிறுத்து','⏸ Pause');const tick=()=>{Promise.all([new Promise(r=>setTimeout(r,DUR*1000+900)),spk]).then(()=>{if(!timer)return;go(step+1);if(step==F.length-1)stop();else tick()})};timer=1;voiceStep();tick()};
+$('lang').onclick=()=>{L=1-L;load()};$('sel').onclick=e=>{const b=e.target.closest('button');if(b){k=+b.dataset.i;load()}};
+$('chk').onclick=()=>{const s=S[k],tgt=s.ty=='m'?s.alt:s.chk,v=parseFloat($('ans').value),ok=Math.abs(v-tgt)<=tgt*.04;if(ok)party();$('res').textContent=ok?t('🎉 அருமை! சரியான விடை!','🎉 Excellent! Correct answer!'):t('🤔 மீண்டும் முயலுங்கள். அளவுகளைச் சரிபாருங்கள்.','🤔 Try again. Check your measurements.')};
+function quiz(){
+ const el=$('quiz');
+ if(qi>=QZ.length){el.innerHTML=`<b>🏆 ${t('வினாடி வினா முடிவு','Quiz result')}</b><p class="f">${score} / ${QZ.length} ${'⭐'.repeat(score)}</p><p>${score>=4?t('அற்புதம்! நீங்கள் வரைதல் நிபுணர்!','Brilliant! You are a construction expert!'):t('நல்ல முயற்சி! மேலே உள்ள அசைவூட்டத்தை மீண்டும் பாருங்கள்.','Good try! Watch the animation again and retry.')}</p><button id="rq" class="go">${t('மீண்டும் விளையாடு','Play again')}</button>`;if(score>=4)party();return}
+ const q=QZ[qi];done=0;
+ el.innerHTML=`<b>🕵️ ${t('வினாடி வினா','Quiz')} ${qi+1}/${QZ.length}</b><p>${q.q[L]}</p>${q.o.map((o,i)=>`<button data-i="${i}" style="display:block;width:100%;margin:6px 0;text-align:left">${'ABCD'[i]}. ${o[L]}</button>`).join('')}<div id="fb" aria-live="polite"></div>`;
+}
+$('quiz').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.id=='nx'){qi++;quiz();return}if(b.id=='rq'){qi=0;score=0;quiz();return}if(done||b.dataset.i==null)return;
+ done=1;const q=QZ[qi],i=+b.dataset.i,bs=[...$('quiz').querySelectorAll('button[data-i]')];
+ bs[q.a].style.background='#0a8f6a';bs[q.a].style.color='#fff';if(i!=q.a){b.style.background='#d6246e';b.style.color='#fff'}else{score++;party()}
+ $('fb').innerHTML=`<p>${i==q.a?t('🎉 சரி!','🎉 Correct!'):t('😅 இல்லை.','😅 Not quite.')} ${q.e[L]}</p><button id="nx" class="go">${t('அடுத்த வினா ▶','Next ▶')}</button>`};
+let VO=1,spk=Promise.resolve();
+const TL={A:'ஏ',B:'பி',C:'சி',D:'டி',E:'ஈ',F:'எஃப்',G:'ஜி',H:'எச்',I:'ஐ',K:'கே',L:'எல்',M:'எம்',N:'என்',O:'ஓ',P:'பி',Q:'கியூ',R:'ஆர்',S:'எஸ்',T:'டி',U:'யூ',V:'வி',X:'எக்ஸ்',Y:'வை'};
+const INT={
+base:['மாணவர்களே, கவனமாப் பாருங்க. முதல்ல அடிப்பக்கம், அதாவது பேஸ், ஸ்கேலால வரையலாம்.','Students, watch carefully. First, we draw the base with the ruler.'],
+tan:['இப்போ பாகைமாணி, அதாவது புரோட்ராக்டர் எடுங்க. அதோட நடுப்புள்ளிய கோணப் புள்ளி மேல சரியா வைங்க. பூஜ்ஜியம் கோட்ட அடிக்கோட்டோட சேர்த்து, டிகிரி எண்ணி, புள்ளி வைங்க.','Now take your protractor. Put its centre exactly on the angle point, line up the zero line with the base, count the degrees and mark a dot.'],
+perp:['அடுத்து தொண்ணூறு டிகிரி, அதாவது செங்கோணம். மறுபடியும் புரோட்ராக்டர் தான்.','Next, a right angle of ninety degrees. Protractor again.'],
+arc:['இப்போ கம்பாஸ் எடுங்க. ஊசி முனைய மையப் புள்ளியில அழுத்தி வச்சு, ஆரம் சரியா அமைச்சு, வில், அதாவது ஆர்க் வரையுங்க.','Now take the compass. Press the needle on the centre, set the radius, and draw an arc.'],
+pb:['இதுதான் செங்குத்து இருசமவெட்டி, அதாவது பெர்ப்பெண்டிகுலர் பைசெக்டர். வெட்டுப் புள்ளிகள இணைங்க.','This is the perpendicular bisector. Join the crossing points.'],
+circ:['கம்பாஸ் ஊசிய மையத்துல வச்சு, முழு வட்டம், அதாவது சர்க்கிள், மெதுவா வரையுங்க.','Needle on the centre, and draw the full circle slowly.'],
+arcm:['கம்பாஸ்ல நடுக்கோட்டோட நீளத்த அமைச்சு, G ல இருந்து வில் வெட்டுங்க.','Set the compass to the median length and cut arcs from G.'],
+arca:['G ல இருந்து உயரம் அளவுக்கு வில் வெட்டுங்க.','Cut an arc from G equal to the altitude.'],
+par:['இப்போ இணைகோடு, அதாவது பேரலல் லைன். அடிப்பக்கத்தோட சமமா, பக்கத்துலயே போகணும்.','Now a parallel line, running side by side with the base.'],
+bis:['இது கோண இருசமவெட்டி, அதாவது ஆங்கிள் பைசெக்டர் வரையுற படி.','This is the angle bisector step.'],
+alt:['இப்போ குத்துக்கோடு, அதாவது ஆல்ட்டிட்யூட். செங்கோண அடையாளத்தக் கவனிங்க.','Now the altitude. Notice the right-angle mark.'],
+join:['இப்போ புள்ளிகள ரூலரால இணைங்க.','Now join the points with the ruler.'],
+def:['அடுத்த படி, கவனிங்க.','Next step, watch carefully.']};INT.b=INT.base;
+function script(x,last){
+ const kind=INT[x.op]?x.op:x.el.some(e=>e.pr)?'tan':x.el.some(e=>e.k)?'arc':/Join/.test(x.en)?'join':'def',tip=why[x.op];
+ const s=[INT[kind][L],t(x.ta,x.en),tip?tip[L]:'',last?t('சபாஷ்! வரைதல் முடிஞ்சுது. இப்போ நீங்களே வரைஞ்சு பாருங்க.','Well done! The construction is complete. Now you try it yourself.'):t('புரிஞ்சுதா? அடுத்த படிக்குப் போகலாம்.','Is that clear? Let us move to the next step.')].join(' ');
+ return L?s.replace(/°/g,' degrees').replace(/∠/g,' angle ').replace(/△/g,' triangle ').replace(/⟂/g,' perpendicular to ').replace(/ cm/g,' centimetres').replace(/=/g,' equals ').replace(/\b[A-Z]{2,4}\b/g,m=>m.split('').join(' '))
+  :s.replace(/°/g,' டிகிரி').replace(/∠/g,'கோணம் ').replace(/△/g,'முக்கோணம் ').replace(/⟂/g,' செங்குத்து ').replace(/செ\.மீ/g,'சென்டிமீட்டர்').replace(/=/g,' சமம் ').replace(/[A-Z]/g,m=>' '+(TL[m]||m)+' ');
+}
+function voiceStep(){
+ if(!VO||typeof speechSynthesis=='undefined'){spk=Promise.resolve();return}
+ speechSynthesis.cancel();
+ const vs=speechSynthesis.getVoices(),lg=L?'en':'ta',c=vs.filter(v=>v.lang.toLowerCase().startsWith(lg)).sort((a,b)=>(+/en-in/i.test(b.lang))-(+/en-in/i.test(a.lang))),
+  v=c.find(v=>/male|valluvar|ravi|prabhat|hemant|rishi/i.test(v.name)&&!/female/i.test(v.name))||c.find(v=>!/female|pallavi|neerja|heera|veena|lekha/i.test(v.name))||c[0];
+ $('vn').textContent=!L&&!v?'ℹ️ உங்கள் கருவியில் தமிழ் குரல் இல்லை. Settings → Text-to-speech இல் தமிழ் குரலை நிறுவுங்கள்; அதுவரை ஆங்கிலக் குரல் ஒலிக்கும்.':'';
+ const u=new SpeechSynthesisUtterance(script(F[step],step==F.length-1));u.lang=L||!v?'en-IN':'ta-IN';if(v)u.voice=v;u.rate=.8;u.pitch=.7;
+ spk=new Promise(r=>{u.onend=u.onerror=r;setTimeout(r,60000)});speechSynthesis.speak(u);
+}
+function vl(){$('vo').textContent=VO?t('🔊 குரல்: ஆன்','🔊 Voice: On'):t('🔇 குரல்: ஆஃப்','🔇 Voice: Off');$('rp').textContent=t('🔁 மீண்டும் கேள்','🔁 Hear again')}
+$('vo').onclick=()=>{VO=1-VO;if(!VO&&typeof speechSynthesis!='undefined')speechSynthesis.cancel();vl();if(VO)voiceStep()};$('rp').onclick=()=>{VO=1;vl();voiceStep()};
+load();
+</script></body></html>

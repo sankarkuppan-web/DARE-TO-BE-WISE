@@ -1,0 +1,134 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Variation Graph Lab</title>
+<meta name="claude:search" content="Interactive animated graphs of direct variation (straight line y = kx) and inverse variation (rectangular hyperbola xy = k) for 10th Standard Mathematics Examples 3.47 to 3.50 and Exercise 3.15. English and Tamil medium, step by step, with a slider, colourful and mobile friendly.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--b1:#fff0d9;--b2:#dff3ff;--card:#fff;--tx:#1d2340;--mu:#4b5380;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--b1:#2b1740;--b2:#10264d;--card:#1d2244;--tx:#f2f3ff;--mu:#b6bce6}}
+:root[data-theme="dark"]{--b1:#2b1740;--b2:#10264d;--card:#1d2244;--tx:#f2f3ff;--mu:#b6bce6}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:linear-gradient(160deg,var(--b1),var(--b2));color:var(--tx);font:17px/1.5 system-ui,"Noto Sans Tamil","Latha",sans-serif;min-height:100vh;padding:0 10px 24px}
+.mq{overflow:hidden;white-space:nowrap;background:linear-gradient(90deg,#0ea5e9,#8b5cf6,#ec4899,#f59e0b);color:#fff;font-weight:800;font-size:18px;padding:8px 0;margin:0 -10px}
+.mq span{display:inline-block;padding-left:100%;animation:m 80s linear infinite}
+@keyframes m{to{transform:translateX(-100%)}}
+h1{margin:12px 0 0;text-align:center;font-size:25px;background:linear-gradient(90deg,#0ea5e9,#8b5cf6,#ec4899,#f59e0b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{text-align:center;margin:2px 0 10px;color:var(--mu);font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}
+button{font:inherit;font-weight:800;font-size:18px;min-height:48px;padding:6px 14px;border:0;border-radius:14px;color:#fff;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.22)}
+button:active{transform:translateY(2px);box-shadow:none}
+.lg button{background:#64748b}.lg button.on{background:#0ea5e9}
+.tb button{background:#94a3b8;min-width:56px;min-height:44px;font-size:16px}.tb button.on{background:linear-gradient(135deg,#f97316,#ec4899)}
+.q,.ex,.tw,.sl{background:var(--card);border-radius:14px;padding:10px 14px;max-width:760px;margin:8px auto}
+.q{border-left:6px solid #f59e0b;font-weight:600}
+.tw{overflow-x:auto;padding:8px}
+table{border-collapse:separate;border-spacing:3px;margin:auto;font-weight:700;text-align:center}
+th{background:linear-gradient(135deg,#ec4899,#f97316);color:#fff;padding:6px 10px;border-radius:8px;text-align:left;white-space:nowrap}
+td{padding:6px 12px;border-radius:8px;color:#1d2340;background:#e0f2fe}td:nth-child(even){background:#fce7f3}
+tr.r th{background:linear-gradient(135deg,#16a34a,#0ea5e9)}tr.r td{background:#dcfce7;animation:pop .6s}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.cap{font-size:14px;color:var(--mu);text-align:center;margin-top:4px}
+.cw{max-width:760px;margin:8px auto;border:4px solid #8b5cf6;border-radius:18px;overflow:hidden;background:#fffdf3}
+canvas{display:block;width:100%}
+.ctl button:nth-child(1){background:#6366f1}.ctl button:nth-child(2){background:#16a34a;flex:1;max-width:220px;font-size:20px}.ctl button:nth-child(3){background:#f59e0b}.ctl button:nth-child(4){background:#ef4444}
+.dots{display:flex;gap:6px;justify-content:center;margin:6px 0;flex-wrap:wrap}.dots i{width:14px;height:14px;border-radius:50%;background:#cbd5e1}.dots i.on{background:#ec4899;transform:scale(1.3)}.dots i.dn{background:#22c55e}
+.ex{font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.12);border-top:6px solid #22c55e}.ex b{color:#7c3aed;font-size:20px}
+.sl{border:3px dashed #f59e0b;text-align:center;font-weight:700}.sl input{width:100%;height:36px;accent-color:#ec4899}.sl b{display:block;color:#7c3aed;font-size:19px}
+.id{max-width:760px;margin:14px auto 0;text-align:center;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;border-radius:16px;padding:12px;font-weight:800}
+.id small{display:block;font-weight:600;opacity:.9}
+</style></head><body>
+<div class="mq"><span id="mq"></span></div>
+<h1 id="ti"></h1><p class="sub" id="sub"></p>
+<div class="row lg" id="lg"><button data-l="en">English</button><button data-l="ta">தமிழ்</button></div>
+<div class="row"><button id="bm" style="background:#ec4899"></button><input type="range" id="mv" min="0" max="100" value="40" aria-label="volume" style="width:140px;height:36px;accent-color:#ec4899"></div>
+<div class="row tb" id="tb"></div>
+<div class="q" id="q"></div>
+<div class="tw" id="tw"></div>
+<div class="cw"><canvas id="cv"></canvas></div>
+<div class="row ctl"><button id="bb"></button><button id="bn"></button><button id="ba"></button><button id="br"></button></div>
+<div class="dots" id="dots"></div>
+<div class="ex" id="ex"></div>
+<div class="sl" id="sl"><div id="sll"></div><input type="range" id="rg" min="0" max="1000" value="400"><b id="sv"></b></div>
+<div class="id" id="idc"></div>
+<script>
+const $=i=>document.getElementById(i),cv=$('cv'),ctx=cv.getContext('2d'),cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),fmt=n=>+(+n).toFixed(2);
+const xy=['x','x'];
+const P=[
+{id:'3.47',s:[1,1,'1 unit','1 அலகு','1 unit','1 அலகு'],T:'D',k:3.1,kT:'3.1',pts:[[1,3.1],[2,6.2],[3,9.3],[4,12.4],[5,15.5]],xm:10,ym:20,xn:['Diameter (cm)','விட்டம் (செ.மீ)'],yn:['Circumference (cm)','சுற்றளவு (செ.மீ)'],Q:[['x',6]],q:['Varshika drew 6 circles of different sizes. Graph the relation between diameter and circumference, and find the circumference when the diameter is 6 cm.','வர்ஷிகா 6 வெவ்வேறு வட்டங்கள் வரைந்தாள். விட்டத்திற்கும் சுற்றளவிற்கும் உள்ள தொடர்பை வரைபடமாக வரைந்து, விட்டம் 6 செ.மீ எனில் சுற்றளவு காண்க.']},
+{id:'3.48',s:[30,50,'30 mins','30 நிமிடம்','50 km','50 கி.மீ'],T:'D',k:5/6,kT:'5/6',pts:[[60,50],[120,100],[180,150],[240,200]],xm:390,ym:350,xn:['Time (min)','நேரம் (நிமிடம்)'],yn:['Distance (km)','தூரம் (கி.மீ)'],Q:[['x',90],['y',300]],q:['A bus travels at a uniform speed of 50 km/hr. Draw the distance–time graph and find (i) the constant of variation (ii) the distance in 90 minutes (iii) the time to cover 300 km.','ஒரு பேருந்து மணிக்கு 50 கி.மீ சீரான வேகத்தில் செல்கிறது. தூரம்–நேர வரைபடம் வரைந்து (i) மாறிலி (ii) 90 நிமிடத்தில் செல்லும் தூரம் (iii) 300 கி.மீ செல்ல ஆகும் நேரம் காண்க.']},
+{id:'3.49',s:[10,20,'10 workers','10 பணியாளர்கள்','20 days','20 நாட்கள்'],T:'I',k:6000,kT:'6000',pts:[[40,150],[50,120],[60,100],[75,80]],xm:130,ym:250,xn:['Workers','பணியாளர்கள்'],yn:['Days','நாட்கள்'],Q:[['x',120],['y',200]],q:['A company started with 40 workers to finish a job in 150 days, then increased the workers (table). Graph the data, name the variation, and find the days for 120 workers and the workers needed to finish in 200 days.','ஒரு நிறுவனம் 40 பணியாளர்களுடன் 150 நாட்களில் வேலையை முடிக்கத் தொடங்கி, பின் பணியாளர்களை அதிகரித்தது (அட்டவணை). வரைபடம் வரைந்து மாறல் வகையைக் கூறி, 120 பணியாளர்களுக்கு ஆகும் நாட்கள், 200 நாட்களில் முடிக்கத் தேவையான பணியாளர்கள் காண்க.']},
+{id:'3.50',s:[1,1,'1 km','1 கி.மீ','1 hr','1 மணி'],T:'I',k:12,kT:'12',pts:[[12,1],[6,2],[4,3],[3,4],[2,6]],xm:13,ym:11,xn:['Speed (km/hr)','வேகம் (கி.மீ/மணி)'],yn:['Time (hr)','நேரம் (மணி)'],Q:[['x',2.4]],q:['Nishanth ran a 12 km marathon at 12 km/hr (1 hr). Aradhana, Jeyanth, Sathya and Swetha ran at 6, 4, 3, 2 km/hr (2, 3, 4, 6 hrs). Draw the speed–time graph and find the time Kaushik takes at 2.4 km/hr.','12 கி.மீ மாரத்தானில் நிஷாந்த் மணிக்கு 12 கி.மீ வேகத்தில் 1 மணியில் முடித்தார். ஆராதனா, ஜெயந்த், சத்யா, ஸ்வேதா முறையே 6, 4, 3, 2 கி.மீ/மணி வேகத்தில் 2, 3, 4, 6 மணியில் முடித்தனர். வேக–நேர வரைபடம் வரைந்து, 2.4 கி.மீ/மணி வேகத்தில் கௌசிக்கின் நேரம் காண்க.']},
+{id:'Q1',s:[1000,500,'₹1000','₹1000','₹500','₹500'],T:'D',k:.5,kT:'1/2',gen:1,pts:[[1000,500],[2000,1000],[4000,2000],[6000,3000]],xm:7000,ym:3500,xn:['Marked price (₹)','குறித்த விலை (₹)'],yn:['Discount (₹)','தள்ளுபடி (₹)'],Q:[['y',3250],['x',2500]],q:['A shop gives a flat 50% discount. Draw the graph of Marked Price vs Discount. Find (i) the marked price for a discount of ₹3250 (ii) the discount for a marked price of ₹2500.','ஒரு கடையில் அனைத்துப் பொருள்களுக்கும் 50% தள்ளுபடி. குறித்த விலை–தள்ளுபடி வரைபடம் வரைக. (i) தள்ளுபடி ₹3250 எனில் குறித்த விலை (ii) குறித்த விலை ₹2500 எனில் தள்ளுபடி காண்க.']},
+{id:'Q2',s:[2,2,'2 units','2 அலகுகள்','2 units','2 அலகுகள்'],T:'I',k:24,kT:'24',gen:1,pts:[[1,24],[2,12],[3,8],[4,6],[6,4],[8,3],[12,2],[24,1]],xm:26,ym:26,xn:xy,yn:xy,Q:[['x',3],['y',6]],q:['Draw the graph of xy = 24, x, y > 0. Find (i) y when x = 3 (ii) x when y = 6.','xy = 24, x, y > 0 என்பதன் வரைபடம் வரைக. (i) x = 3 எனில் y (ii) y = 6 எனில் x காண்க.']},
+{id:'Q3',s:[2,1,'2 units','2 அலகுகள்','1 unit','1 அலகு'],T:'D',k:.5,kT:'1/2',gen:1,pts:[[2,1],[4,2],[6,3],[8,4],[10,5]],xm:16,ym:8.5,xn:xy,yn:xy,Q:[['x',9],['y',7.5]],q:['Graph y = ½x. Find the constant of variation and verify it on the graph. Find (i) y when x = 9 (ii) x when y = 7.5.','y = ½x என்ற நேரிய சார்பை வரைக. மாறிலியைக் கண்டு வரைபடத்தில் சரிபார்க்க. (i) x = 9 எனில் y (ii) y = 7.5 எனில் x காண்க.']},
+{id:'Q4',s:[1,10,'1 pipe','1 குழாய்','10 mins','10 நிமிடம்'],T:'I',k:90,kT:'90',pts:[[2,45],[3,30],[6,15],[9,10]],xm:11,ym:50,xn:['Pipes','குழாய்கள்'],yn:['Time (min)','நேரம் (நிமிடம்)'],Q:[['x',5],['y',9]],q:['Number of pipes and the time to fill the same tank (table). Draw the graph and find (i) the time with 5 pipes (ii) the pipes needed when the time is 9 minutes.','ஒரே தொட்டியை நிரப்பத் தேவையான குழாய்களின் எண்ணிக்கை மற்றும் நேரம் (அட்டவணை). வரைபடம் வரைந்து (i) 5 குழாய்களுக்கான நேரம் (ii) 9 நிமிடத்திற்குத் தேவையான குழாய்கள் காண்க.']},
+{id:'Q5',s:[2,20,'2 participants','2 பங்கேற்பாளர்கள்','₹20','₹20'],T:'I',k:360,kT:'360',pts:[[2,180],[4,90],[6,60],[8,45],[10,36]],xm:14,ym:200,xn:['Participants','பங்கேற்பாளர்கள்'],yn:['Amount each (₹)','தலா தொகை (₹)'],Q:[['x',12]],q:['A cash prize is shared equally among the participants (table). (i) Find the constant of variation. (ii) Graph the data and find each share when there are 12 participants.','போட்டியில் பரிசுத் தொகை பங்கேற்பாளர்களுக்குச் சமமாகப் பிரிக்கப்படுகிறது (அட்டவணை). (i) மாறிலி காண்க. (ii) வரைபடம் வரைந்து 12 பேருக்குத் தலா எவ்வளவு எனக் காண்க.']},
+{id:'Q6',s:[2,40,'2 hrs','2 மணி','₹40','₹40'],T:'D',k:15,kT:'15',pts:[[4,60],[8,120],[12,180],[24,360]],xm:26,ym:380,xn:['Time (hr)','நேரம் (மணி)'],yn:['Amount (₹)','தொகை (₹)'],Q:[['x',6],['y',150]],q:['A two-wheeler parking zone charges as in the table. Check whether it is direct or inverse variation, graph it, and find (i) the amount for 6 hr (ii) the time for ₹150.','இருசக்கர வாகன நிறுத்தக் கட்டணம் அட்டவணையில் உள்ளது. நேர் மாறலா எதிர் மாறலா எனச் சரிபார்த்து வரைபடம் வரைந்து (i) 6 மணிக்குக் கட்டணம் (ii) ₹150 எனில் நேரம் காண்க.']}];
+const UI={en:{n:'Next ▶',b:'◀ Back',a:'⏯ Auto',r:'↺ Reset',s:'Step',i:'Tap “Next ▶” to start! 🎨',ti:'Variation Graph Lab',sub:'10th Std Maths · Direct & Inverse Variation · Ex 3.47–3.50 & Exercise 3.15',sl:'🎚️ Slide x and watch y move on the graph!',cap:'🧮 Table made from the relation',id:'K. SANKAR<small>BT ASSISTANT · GHSS KANIYAMBADI · VELLORE DIST</small>',mq:'🌟 K. SANKAR · BT ASSISTANT · GHSS KANIYAMBADI · VELLORE DIST 🌟 — 10th Standard Mathematics · Algebra · Direct & Inverse Variation ✨ Plot it, join it, understand it! ✨',rt:['y ÷ x','x × y']},
+ta:{n:'அடுத்து ▶',b:'◀ பின்',a:'⏯ தானியங்கி',r:'↺ மீளமை',s:'படி',i:'தொடங்க “அடுத்து ▶” தட்டவும்! 🎨',ti:'மாறல் வரைபட ஆய்வகம்',sub:'10-ஆம் வகுப்பு கணிதம் · நேர் & எதிர் மாறல் · எ.கா 3.47–3.50 & பயிற்சி 3.15',sl:'🎚️ x-ஐ நகர்த்தி வரைபடத்தில் y மாறுவதைப் பாருங்கள்!',cap:'🧮 தொடர்பிலிருந்து உருவாக்கிய அட்டவணை',id:'கு.சங்கர்<small>கணித பட்டதாரி ஆசிரியர் · அ.மே.நி.பள்ளி, கணியம்பாடி · வேலூர் மாவட்டம்</small>',mq:'🌟 கு.சங்கர் · கணித பட்டதாரி ஆசிரியர் · அ.மே.நி.பள்ளி, கணியம்பாடி · வேலூர் மாவட்டம் 🌟 — 10-ஆம் வகுப்பு கணிதம் · இயற்கணிதம் · நேர் & எதிர் மாறல் ✨ குறிப்போம், இணைப்போம், புரிந்துகொள்வோம்! ✨',rt:['y ÷ x','x × y']}};
+let lang='en',pk=0,si=-1,t=1,playing=false,raf,W,H;const ml=54,mb=48,mt=18,mr=18,Lg=()=>lang=='en'?0:1,pr=()=>P[pk];
+const f=(p,x)=>p.T=='D'?p.k*x:p.k/x,g=(p,y)=>p.T=='D'?y/p.k:p.k/y;
+const gx=x=>ml+x/pr().xm*(W-ml-mr),gy=y=>H-mb-y/pr().ym*(H-mt-mb);
+const nice=m=>{const r=m/8,p=10**Math.floor(Math.log10(r)),n=r/p;return(n<1.5?1:n<3.5?2:n<7.5?5:10)*p};
+const ns=p=>5+p.Q.length;
+function txt(p,i){const x=p.xn[0],y=p.yn[0],xa=p.xn[1],ya=p.yn[1],D=p.T=='D',k=p.kT,ps=p.pts.map(a=>'('+a[0]+', '+a[1]+')').join(', ');
+if(i==0)return[`Read the table. x = ${x}, y = ${y}. We will draw the graph on the coloured grid. Scale: x axis 1 cm = ${p.s[2]}, y axis 1 cm = ${p.s[4]}. Question: see the box above.`,`அட்டவணையைப் படிக்கவும். x = ${xa}, y = ${ya}. வண்ணக் கட்டத்தாளில் வரைபடம் வரைவோம். அளவுத்திட்டம்: x அச்சு 1 செ.மீ = ${p.s[3]}, y அச்சு 1 செ.மீ = ${p.s[5]}. வினா மேலே உள்ளது.`];
+if(i==1)return D?['As x increases, y also increases ⇒ DIRECT variation. Check the green row: y ÷ x is the same every time!','x அதிகரிக்கும்போது y-ம் அதிகரிக்கிறது ⇒ நேர் மாறல். பச்சை வரிசையைப் பாருங்கள்: y ÷ x எப்போதும் சமம்!']:['As x increases, y decreases ⇒ INVERSE variation. Check the green row: x × y is the same every time!','x அதிகரிக்கும்போது y குறைகிறது ⇒ எதிர் மாறல். பச்சை வரிசையைப் பாருங்கள்: x × y எப்போதும் சமம்!'];
+if(i==2)return D?[`Constant of variation k = y ÷ x = ${k}. So y = ${k}x. Its graph is a straight line through the origin.`,`மாறிலி k = y ÷ x = ${k}. எனவே y = ${k}x. இதன் வரைபடம் ஆதிப்புள்ளி வழிச் செல்லும் நேர்க்கோடு.`]:[`Constant of variation k = x × y = ${k}. So xy = ${k}, i.e. y = ${k}/x. Its graph is a smooth curve – a rectangular hyperbola.`,`மாறிலி k = x × y = ${k}. எனவே xy = ${k}, அதாவது y = ${k}/x. இதன் வரைபடம் செவ்வக அதிபரவளையம் என்ற வளைவு.`];
+if(i==3)return[`Plot the points on the grid: ${ps}.`,`கட்டத்தாளில் புள்ளிகளைக் குறிக்கவும்: ${ps}.`];
+if(i==4)return D?['Join the points with a ruler: a straight line through (0, 0). 🌈 Now slide the slider below and explore!','அளவுகோலால் புள்ளிகளை இணைக்கவும்: (0, 0) வழிச் செல்லும் நேர்க்கோடு. 🌈 கீழுள்ள நழுவியை நகர்த்திப் பாருங்கள்!']:['Join the points with a free-hand smooth curve. It never touches the axes. 🌈 Now slide the slider below and explore!','புள்ளிகளை கைவழி சீரான வளைவாக இணைக்கவும். இது அச்சுகளைத் தொடாது. 🌈 கீழுள்ள நழுவியை நகர்த்திப் பாருங்கள்!'];
+const[kd,v]=p.Q[i-5],r=fmt(kd=='x'?f(p,v):g(p,v)),c=D?(kd=='x'?`y = ${k}x = ${k} × ${v} = ${r}`:`x = y ÷ ${k} = ${v} ÷ (${k}) = ${r}`):(kd=='x'?`y = ${k} ÷ ${v} = ${r}`:`x = ${k} ÷ ${v} = ${r}`),cn=i==ns(p)-1?' 🎉':'';
+return kd=='x'?[`From the graph: at x = ${v} go up to the ${D?'line':'curve'}, then across to the y-axis ⇒ y = ${r}. Check: ${c}${cn}`,`வரைபடத்தில் x = ${v} இல் மேலே ${D?'கோடு':'வளைவு'} வரை சென்று, பின் y-அச்சுக்கு நகர்ந்தால் y = ${r}. சரிபார்: ${c}${cn}`]:[`From the graph: at y = ${v} go across to the ${D?'line':'curve'}, then down to the x-axis ⇒ x = ${r}. Check: ${c}${cn}`,`வரைபடத்தில் y = ${v} இல் பக்கவாட்டில் ${D?'கோடு':'வளைவு'} வரை சென்று, பின் x-அச்சுக்கு இறங்கினால் x = ${r}. சரிபார்: ${c}${cn}`]}
+const IC=['📖','🔍','🧮','📍','✏️'];
+function samp(p){const N=120,a=[];if(p.T=='D'){const e=Math.min(p.xm,p.ym/p.k);for(let i=0;i<=N;i++)a.push([e*i/N,f(p,e*i/N)])}else{const s=p.k/p.ym*1.01;for(let i=0;i<=N;i++){const x=s+(p.xm-s)*i/N;a.push([x,f(p,x)])}}return a}
+function seg(a,b,t,col){if(t<=0)return;ctx.save();ctx.strokeStyle=col;ctx.lineWidth=3.5;ctx.setLineDash([9,6]);ctx.beginPath();ctx.moveTo(gx(a[0]),gy(a[1]));ctx.lineTo(gx(a[0]+(b[0]-a[0])*t),gy(a[1]+(b[1]-a[1])*t));ctx.stroke();ctx.restore()}
+function lab(s,x,y,col){ctx.font='bold 16px sans-serif';ctx.fillStyle=col;ctx.fillText(s,x,y)}
+function guide(p,j,t){const[kd,v]=p.Q[j],r=kd=='x'?f(p,v):g(p,v),A=kd=='x'?[v,0]:[0,v],B=kd=='x'?[v,r]:[r,v],C=kd=='x'?[0,r]:[r,0],col=['#e11d48','#0ea5e9'][j%2];seg(A,B,cl(t*2),col);seg(B,C,cl(t*2-1),col);
+const hd=t<.5?[A[0]+(B[0]-A[0])*t*2,A[1]+(B[1]-A[1])*t*2]:[B[0]+(C[0]-B[0])*(t*2-1),B[1]+(C[1]-B[1])*(t*2-1)];ctx.fillStyle=col;ctx.beginPath();ctx.arc(gx(hd[0]),gy(hd[1]),6+(t<1?2:0),0,7);ctx.fill();
+if(t>.98){const xv=kd=='x'?v:r,yv=kd=='x'?r:v;ctx.fillStyle='#fff';ctx.strokeStyle=col;ctx.lineWidth=3;ctx.beginPath();ctx.arc(gx(B[0]),gy(B[1]),8,0,7);ctx.fill();ctx.stroke();lab(fmt(xv),gx(xv)+5,gy(0)-8,col);lab(fmt(yv),gx(0)+8,gy(yv)-6,col)}}
+function big(s,t,col){ctx.save();ctx.globalAlpha=t;ctx.font='bold 40px sans-serif';ctx.textAlign='center';ctx.fillStyle=col;ctx.fillText(s,(ml+W-mr)/2,(mt+H-mb)/2);ctx.restore()}
+function curve(p,t){const a=samp(p),n=Math.floor(t*(a.length-1));if(n<1)return;const gr=ctx.createLinearGradient(gx(0),0,gx(p.xm),0);['#ef4444','#f59e0b','#22c55e','#0ea5e9','#8b5cf6'].forEach((c,i)=>gr.addColorStop(i/4,c));ctx.save();ctx.strokeStyle=gr;ctx.lineWidth=5;ctx.lineCap='round';ctx.shadowColor='rgba(139,92,246,.5)';ctx.shadowBlur=8;ctx.beginPath();for(let i=0;i<=n;i++){const q=a[i];i?ctx.lineTo(gx(q[0]),gy(q[1])):ctx.moveTo(gx(q[0]),gy(q[1]))}ctx.stroke();ctx.restore()}
+function pts(p,t){const n=p.pts.length;p.pts.forEach((a,i)=>{const ti=cl(t*n-i);if(ti<=0)return;const s=1+.7*Math.sin(Math.min(ti,1)*Math.PI);ctx.fillStyle=`hsl(${i*55+10},85%,52%)`;ctx.strokeStyle='#fff';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(gx(a[0]),gy(a[1]),7*s,0,7);ctx.fill();ctx.stroke();if(ti>.5){ctx.font='bold 13px sans-serif';ctx.fillStyle='#1d2340';ctx.fillText('('+a[0]+', '+a[1]+')',gx(a[0])+9,gy(a[1])-9)}})}
+function sx(p){const u=$('rg').value/1000;if(p.T=='D'){return Math.min(p.xm,p.ym/p.k)*u}const s=p.k/p.ym*1.01;return s+(p.xm-s)*u}
+function scaleBox(p,l){const a=[l?'அளவுத்திட்டம்':'Scale',l?'x அச்சு 1 செ.மீ = '+p.s[3]:'x axis 1 cm = '+p.s[2],l?'y அச்சு 1 செ.மீ = '+p.s[5]:'y axis 1 cm = '+p.s[4]];ctx.save();ctx.font='bold 13px sans-serif';const w=Math.max(...a.map(s=>ctx.measureText(s).width))+16,h=64,x=p.T=='D'?ml+8:W-mr-w-8,y=mt+8;ctx.fillStyle='rgba(255,255,255,.88)';ctx.strokeStyle='#16a34a';ctx.lineWidth=2.5;ctx.beginPath();ctx.roundRect(x,y,w,h,8);ctx.fill();ctx.stroke();ctx.textAlign='left';ctx.fillStyle='#7c3aed';ctx.fillText(a[0],x+8,y+18);ctx.fillStyle='#1d2340';ctx.font='600 13px sans-serif';ctx.fillText(a[1],x+8,y+37);ctx.fillText(a[2],x+8,y+55);ctx.restore()}
+function draw(){const p=pr(),l=Lg();ctx.clearRect(0,0,W,H);const bg=ctx.createLinearGradient(ml,mt,W-mr,H-mb);bg.addColorStop(0,'#dff7f3');bg.addColorStop(.5,'#fff6dd');bg.addColorStop(1,'#fde4f1');ctx.fillStyle=bg;ctx.fillRect(ml,mt,W-ml-mr,H-mt-mb);
+const sxx=p.s[0],syy=p.s[1],kx=Math.max(1,Math.ceil(36/(sxx/p.xm*(W-ml-mr)))),ky=Math.max(1,Math.ceil(17/(syy/p.ym*(H-mt-mb))));ctx.lineWidth=1;for(let h=0;h<2;h++){ctx.strokeStyle=h?'rgba(14,165,164,.45)':'rgba(14,165,164,.18)';const a=h?1:.5;for(let x=0;x<=p.xm+1e-9;x+=sxx*a/(h?1:1)*(h?1:1)){if(!h&&0)continue;ctx.beginPath();ctx.moveTo(gx(x),gy(0));ctx.lineTo(gx(x),gy(p.ym));ctx.stroke()}for(let y=0;y<=p.ym+1e-9;y+=syy*a){ctx.beginPath();ctx.moveTo(gx(0),gy(y));ctx.lineTo(gx(p.xm),gy(y));ctx.stroke()}}
+ctx.strokeStyle='#1d2340';ctx.fillStyle='#1d2340';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(gx(0),gy(0));ctx.lineTo(gx(p.xm)+8,gy(0));ctx.moveTo(gx(0),gy(0));ctx.lineTo(gx(0),gy(p.ym)-8);ctx.stroke();
+ctx.beginPath();ctx.moveTo(gx(p.xm)+12,gy(0));ctx.lineTo(gx(p.xm)+3,gy(0)-5);ctx.lineTo(gx(p.xm)+3,gy(0)+5);ctx.fill();ctx.beginPath();ctx.moveTo(gx(0),gy(p.ym)-12);ctx.lineTo(gx(0)-5,gy(p.ym)-3);ctx.lineTo(gx(0)+5,gy(p.ym)-3);ctx.fill();
+ctx.font='bold 13px sans-serif';ctx.textAlign='center';for(let i=1;i*sxx<=p.xm+1e-9;i++)if(i%kx==0)ctx.fillText(fmt(i*sxx),gx(i*sxx),gy(0)+17);ctx.textAlign='right';for(let i=1;i*syy<=p.ym+1e-9;i++)if(i%ky==0)ctx.fillText(fmt(i*syy),ml-6,gy(i*syy)+4);ctx.fillText('0',ml-6,gy(0)+16);
+ctx.textAlign='center';ctx.font='bold 15px sans-serif';ctx.fillStyle='#2563eb';ctx.fillText(p.xn[l]+'  (x)',(ml+W-mr)/2,H-8);ctx.save();ctx.translate(14,(mt+H-mb)/2);ctx.rotate(-Math.PI/2);ctx.fillStyle='#e11d48';ctx.fillText(p.yn[l]+'  (y)',0,0);ctx.restore();ctx.textAlign='left';scaleBox(p,l);
+const e=t<.5?2*t*t:1-2*(1-t)*(1-t),m=ns(p);
+if(si==1)big(p.T=='D'?'x ⬆ → y ⬆':'x ⬆ → y ⬇',e,p.T=='D'?'#16a34a':'#e11d48');if(si==2)big(p.T=='D'?'y = '+p.kT+'x':'xy = '+p.kT,e,'#7c3aed');
+if(si>=4)curve(p,si==4?e:1);if(si>=3)pts(p,si==3?e:1);
+for(let i=5;i<=si&&i<m;i++)guide(p,i-5,i<si?1:e);
+if(si>=4&&!playing||si>=4){const x=sx(p),y=f(p,x);ctx.save();ctx.strokeStyle='#f59e0b';ctx.lineWidth=2.5;ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(gx(x),gy(0));ctx.lineTo(gx(x),gy(y));ctx.lineTo(gx(0),gy(y));ctx.stroke();ctx.restore();ctx.fillStyle='#f59e0b';ctx.strokeStyle='#7c2d12';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(gx(x),gy(y),9,0,7);ctx.fill();ctx.stroke();$('sv').textContent='x = '+fmt(x)+',  y = '+fmt(y)+'   |   '+UI[lang].rt[p.T=='D'?0:1]+' = '+fmt(p.T=='D'?y/x:x*y)}}
+function ui(){const u=UI[lang],p=pr(),l=Lg(),m=ns(p);document.documentElement.lang=lang;$('ti').textContent=u.ti;$('sub').textContent=u.sub;$('mq').textContent=u.mq;$('idc').innerHTML=u.id;$('bn').textContent=u.n;$('bb').textContent=u.b;$('ba').textContent=playing?'⏸':u.a;$('br').textContent=u.r;$('sll').textContent=u.sl;
+$('q').innerHTML='<b>'+(p.id[0]=='Q'?p.id:'Ex '+p.id)+'.</b> '+p.q[l];
+let h='<table><tr><th>'+p.xn[l]+' (x)</th>'+p.pts.map(a=>'<td>'+a[0]+'</td>').join('')+'</tr><tr><th>'+p.yn[l]+' (y)</th>'+p.pts.map(a=>'<td>'+a[1]+'</td>').join('')+'</tr>';if(si>=1)h+='<tr class="r"><th>'+u.rt[p.T=='D'?0:1]+'</th>'+p.pts.map(a=>'<td>'+fmt(p.T=='D'?a[1]/a[0]:a[0]*a[1])+'</td>').join('')+'</tr>';h+='</table>'+(p.gen?'<div class="cap">'+u.cap+'</div>':'');$('tw').innerHTML=h;
+$('ex').innerHTML=si<0?u.i:'<b>'+(si<5?IC[si]:'🎯')+' '+u.s+' '+(si+1)+'/'+m+'</b><br>'+txt(p,si)[l];$('dots').innerHTML=Array.from({length:m},(_,i)=>'<i class="'+(i==si?'on':i<si?'dn':'')+'"></i>').join('');$('sl').style.display=si>=4?'block':'none';
+document.querySelectorAll('#lg button').forEach(b=>b.classList.toggle('on',b.dataset.l==lang));document.querySelectorAll('#tb button').forEach(b=>b.classList.toggle('on',+b.dataset.p==pk))}
+function size(){W=cv.parentElement.clientWidth;H=Math.min(Math.round(W*.98),460);const d=devicePixelRatio||1;cv.width=W*d;cv.height=H*d;cv.style.height=H+'px';ctx.setTransform(d,0,0,d,0,0);draw()}
+function go(){cancelAnimationFrame(raf);const t0=performance.now();const fr=n=>{t=cl((n-t0)/2400);draw();if(t<1)raf=requestAnimationFrame(fr);else if(playing){if(si<ns(pr())-1)setTimeout(()=>playing&&next(),1300);else{playing=false;ui()}}};raf=requestAnimationFrame(fr)}
+function next(){if(si<ns(pr())-1){si++;ui();go()}else{playing=false;ui()}}
+function load(){cancelAnimationFrame(raf);playing=false;si=-1;t=1;ui();draw()}
+$('bn').onclick=()=>{playing=false;if(t<1){cancelAnimationFrame(raf);t=1;draw()}else next();ui()};
+$('bb').onclick=()=>{playing=false;cancelAnimationFrame(raf);if(si>-1)si--;t=1;ui();draw()};
+$('br').onclick=load;
+$('ba').onclick=()=>{playing=!playing;if(playing){if(si>=ns(pr())-1)si=-1;t=1;next()}ui()};
+$('rg').oninput=draw;
+document.querySelectorAll('#lg button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;ui();draw();mlab()});
+$('tb').innerHTML=P.map((p,i)=>'<button data-p="'+i+'">'+(p.id[0]=='Q'?p.id:'Ex '+p.id)+'</button>').join('');
+document.querySelectorAll('#tb button').forEach(b=>b.onclick=()=>{pk=+b.dataset.p;load()});
+let ac,mg,mOn=false,mTm,nb=0,nx=0,mU=false;
+const MM=[0,4,7,9,7,4,2,null,0,2,4,7,9,null,7,4,5,9,12,9,7,5,4,null,2,4,7,4,2,0,null,null],RT=[-24,-27,-31,-29],MN=[0,1,0,0],fq=m=>523.25*2**(m/12);
+function nt(m,tm,d,ty,v){const o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.value=fq(m);g.gain.setValueAtTime(0,tm);g.gain.linearRampToValueAtTime(v,tm+.04);g.gain.exponentialRampToValueAtTime(.0001,tm+d);o.connect(g);g.connect(mg);o.start(tm);o.stop(tm+d+.05)}
+function sch(){while(nx<ac.currentTime+.4){const s=nb%32,b=Math.floor(s/8),m=MM[s];if(m!=null)nt(m,nx,.55,'triangle',.16);if(s%8==0){const r=RT[b]+12;[r,r+(MN[b]?3:4),r+7].forEach(x=>nt(x,nx,2.3,'sine',.07));nt(RT[b],nx,1.2,'sine',.14)}nb++;nx+=.3}}
+function mlab(){$('bm').textContent=mOn?(lang=='en'?'🎵 Music ON':'🎵 இசை: ஆம்'):(lang=='en'?'🔇 Music OFF':'🔇 இசை: இல்லை')}
+function mStart(){if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();mg=ac.createGain();mg.gain.value=$('mv').value/100*.8;mg.connect(ac.destination);nx=ac.currentTime+.1}ac.resume();clearInterval(mTm);mTm=setInterval(sch,120);mOn=true;mlab()}
+function mStop(){clearInterval(mTm);if(ac)ac.suspend();mOn=false;mlab()}
+$('bm').onclick=()=>{mU=true;mOn?mStop():mStart()};
+$('mv').oninput=e=>{if(mg)mg.gain.value=e.target.value/100*.8};
+const first=e=>{if(e.target.closest('#bm,#mv'))return;document.removeEventListener('pointerdown',first);if(!mU)mStart()};
+document.addEventListener('pointerdown',first);
+document.addEventListener('visibilitychange',()=>{if(!ac||!mOn)return;document.hidden?ac.suspend():ac.resume()});
+mlab();
+addEventListener('resize',size);size();load();
+</script></body></html>

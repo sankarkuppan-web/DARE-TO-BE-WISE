@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Volume of a Right Circular Cone</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:linear-gradient(135deg,#fef3c7,#e0f2fe 50%,#fce7f3);color:#1e293b;min-height:100vh}
+.mq{background:linear-gradient(90deg,#7c3aed,#ec4899,#f59e0b);color:#fff;font-weight:800;letter-spacing:3px;padding:8px 0;overflow:hidden;white-space:nowrap}
+.mq span{display:inline-block;padding-left:100%;animation:m 14s linear infinite}
+@keyframes m{to{transform:translateX(-100%)}}
+.wrap{max-width:860px;margin:0 auto;padding:14px}
+h1{text-align:center;color:#6d28d9;margin:6px 0;font-size:clamp(20px,4vw,30px)}
+.card{background:#fff;border-radius:18px;box-shadow:0 8px 24px rgba(109,40,217,.18);padding:8px;border:3px solid #c4b5fd}
+svg{width:100%;height:auto;display:block}
+.cap{margin:12px 0;padding:12px 16px;border-radius:14px;background:#fff7ed;border-left:6px solid #f59e0b;font-size:clamp(15px,2.6vw,19px);min-height:60px}
+.btns{text-align:center}
+button{background:linear-gradient(90deg,#8b5cf6,#ec4899);color:#fff;border:0;border-radius:30px;padding:10px 26px;font-size:17px;font-weight:700;cursor:pointer;margin:4px}
+.f{max-width:520px;margin:12px auto;padding:14px;text-align:center;background:#bae6fd;border-radius:14px;font-size:clamp(17px,3.4vw,24px);font-weight:700;color:#be185d;opacity:0;transition:opacity 1s,transform 1s;transform:scale(.8)}
+.f.on{opacity:1;transform:scale(1)}
+.id{text-align:center;margin-top:14px;padding:10px;border-radius:14px;background:#4c1d95;color:#fff;font-weight:700}
+.id small{display:block;color:#fcd34d;font-size:14px}
+#st{opacity:0;transition:opacity .3s}
+.ex{max-width:620px;margin:12px auto;padding:14px;text-align:center;background:#dcfce7;border:3px dashed #16a34a;border-radius:14px;font-size:clamp(15px,3vw,20px);font-weight:700;color:#14532d;opacity:0;transition:opacity 1s}
+.ex.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="mq"><span>GHSS KANIYAMBADI &nbsp;★&nbsp; GHSS KANIYAMBADI &nbsp;★&nbsp; GHSS KANIYAMBADI &nbsp;★&nbsp; GHSS KANIYAMBADI</span></div>
+<div class="wrap">
+<h1>7.3.3 Volume of a Right Circular Cone</h1>
+<div class="card">
+<svg viewBox="0 0 700 380" role="img" aria-label="Three cones fill one cylinder">
+<defs>
+<clipPath id="k0"><polygon points="-45,0 45,0 0,130"/></clipPath>
+<clipPath id="k1"><polygon points="-45,0 45,0 0,130"/></clipPath>
+<clipPath id="k2"><polygon points="-45,0 45,0 0,130"/></clipPath>
+<clipPath id="cy"><rect x="500" y="160" width="110" height="180"/></clipPath>
+</defs>
+<polygon points="40,360 660,360 650,368 50,368" fill="#cbd5e1"/>
+<rect id="st" x="553" y="130" width="4" height="210" fill="#fbbf24"/>
+<g clip-path="url(#cy)">
+<rect class="ly" x="500" y="340" width="110" height="0" fill="#f59e0b"/>
+<rect class="ly" x="500" y="340" width="110" height="0" fill="#38bdf8"/>
+<rect class="ly" x="500" y="340" width="110" height="0" fill="#ec4899"/>
+</g>
+<rect x="500" y="160" width="110" height="180" fill="none" stroke="#6d28d9" stroke-width="4" rx="4"/>
+<ellipse cx="555" cy="160" rx="55" ry="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+<g font-weight="800" font-size="18" fill="#fff" text-anchor="middle" id="lt" opacity="0">
+<text x="555" y="316">C1</text><text x="555" y="256">C2</text><text x="555" y="196">C3</text>
+</g>
+<line x1="625" y1="160" x2="625" y2="340" stroke="#16a34a" stroke-width="3" stroke-dasharray="6 4"/>
+<text x="640" y="256" fill="#16a34a" font-size="22" font-weight="800">h</text>
+<line x1="555" y1="352" x2="610" y2="352" stroke="#dc2626" stroke-width="3"/>
+<text x="578" y="347" fill="#dc2626" font-size="20" font-weight="800">r</text>
+
+<g class="cone" style="transform:translate(90px,10px)"><g clip-path="url(#k0)"><rect class="lq" x="-45" y="0" width="90" height="130" fill="#f59e0b"/></g><polygon points="-45,0 45,0 0,130" fill="none" stroke="#d97706" stroke-width="4"/><ellipse rx="45" ry="8" fill="#fde68a" fill-opacity=".6" stroke="#d97706" stroke-width="3"/><text y="60" text-anchor="middle" font-weight="800" fill="#7c2d12">C1</text></g>
+<g class="cone" style="transform:translate(210px,10px)"><g clip-path="url(#k1)"><rect class="lq" x="-45" y="0" width="90" height="130" fill="#38bdf8"/></g><polygon points="-45,0 45,0 0,130" fill="none" stroke="#0284c7" stroke-width="4"/><ellipse rx="45" ry="8" fill="#bae6fd" fill-opacity=".6" stroke="#0284c7" stroke-width="3"/><text y="60" text-anchor="middle" font-weight="800" fill="#0c4a6e">C2</text></g>
+<g class="cone" style="transform:translate(330px,10px)"><g clip-path="url(#k2)"><rect class="lq" x="-45" y="0" width="90" height="130" fill="#ec4899"/></g><polygon points="-45,0 45,0 0,130" fill="none" stroke="#be185d" stroke-width="4"/><ellipse rx="45" ry="8" fill="#fbcfe8" fill-opacity=".6" stroke="#be185d" stroke-width="3"/><text y="60" text-anchor="middle" font-weight="800" fill="#831843">C3</text></g>
+<text x="210" y="190" text-anchor="middle" fill="#6d28d9" font-weight="700" font-size="16">3 cones: same r and same h</text>
+<text x="555" y="40" text-anchor="middle" fill="#6d28d9" font-weight="700" font-size="16">Cylinder (same r and h)</text>
+</svg>
+</div>
+<div class="cap" id="cap">Press Play and watch the demonstration.</div>
+<div class="btns"><button id="go">▶ Play</button><button id="lg" style="background:linear-gradient(90deg,#f59e0b,#16a34a)">தமிழ் / English</button></div>
+<div class="f" id="f1">3 × (Volume of a cone) = Volume of cylinder = πr²h</div>
+<div class="f" id="f2">Volume of a cone = ⅓ πr²h cu. units</div>
+<div class="ex" id="ex">Example: r = 7 cm, h = 12 cm → V = ⅓ × 22/7 × 7 × 7 × 12 = 616 cm³</div>
+<div class="id">K.Sankar BT Assistant<small>GHSS KANIYAMBADI</small></div>
+</div>
+<script>
+var $=function(s){return document.querySelector(s)},A=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var sleep=function(t){return new Promise(function(r){setTimeout(r,t)})};
+var cones=A(".cone"),lq=A(".lq"),ly=A(".ly"),X=[90,210,330],run=0;
+var lang="en",started=0,last="Press Play and watch the demonstration.";
+var TA={"Press Play and watch the demonstration.":"Play பொத்தானை அழுத்தி செய்முறை விளக்கத்தைப் பாருங்கள்.",
+"Take a right circular cylinder and three right circular cones with the same base radius r and the same height h.":"ஒரே ஆரம் r மற்றும் ஒரே உயரம் h கொண்ட ஒரு நேர்வட்ட உருளையையும் மூன்று நேர்வட்டக் கூம்புகளையும் எடுத்துக்கொள்வோம்.",
+"The contents of three cones exactly fill the cylinder!":"மூன்று கூம்புகளின் உள்ளடக்கமும் உருளையை சரியாக நிரப்புகிறது!",
+"From the demonstration we see that…":"செய்முறையிலிருந்து நாம் காண்பது…",
+"Dividing by 3, we get the formula. Where r is the radius and h is the height of the cone.":"3 ஆல் வகுக்க சூத்திரம் கிடைக்கிறது. இங்கு r கூம்பின் ஆரம், h கூம்பின் உயரம்."};
+var FX={f1:["3 × (Volume of a cone) = Volume of cylinder = πr²h","3 × (கூம்பின் கனஅளவு) = உருளையின் கனஅளவு = πr²h"],f2:["Volume of a cone = ⅓ πr²h cu. units","கூம்பின் கனஅளவு = ⅓ πr²h கன அலகுகள்"],ex:["Example: r = 7 cm, h = 12 cm → V = ⅓ × 22/7 × 7 × 7 × 12 = 616 cm³","எடுத்துக்காட்டு: r = 7 செ.மீ, h = 12 செ.மீ → V = ⅓ × 22/7 × 7 × 7 × 12 = 616 செ.மீ³"]};
+function cap(t){last=t;var m=/^Pour the contents of cone C(\d)/.exec(t);
+ $("#cap").textContent=lang==="ta"?(m?"கூம்பு C"+m[1]+" இன் உள்ளடக்கத்தை உருளையில் ஊற்றுவோம்…":(TA[t]||t)):t}
+function lab(){$("#go").textContent=started?(lang==="ta"?"↻ மீண்டும்":"↻ Replay"):(lang==="ta"?"▶ தொடங்கு":"▶ Play")}
+function setLang(){for(var k in FX)$("#"+k).textContent=FX[k][lang==="ta"?1:0];cap(last);lab()}
+function reset(){
+  cones.forEach(function(c,i){c.style.transition="none";c.style.transform="translate("+X[i]+"px,10px)"});
+  lq.forEach(function(l){l.style.transition="none";l.style.transform="translateY(0)"});
+  ly.forEach(function(l){l.style.transition="none";l.setAttribute("y",340);l.setAttribute("height",0)});
+  $("#lt").setAttribute("opacity",0);$("#st").style.opacity=0;
+  $("#f1").classList.remove("on");$("#f2").classList.remove("on");$("#ex").classList.remove("on");
+}
+async function play(){
+  var me=++run;reset();started=1;lab();
+  cap("Take a right circular cylinder and three right circular cones with the same base radius r and the same height h.");
+  await sleep(2800);
+  for(var i=0;i<3;i++){
+    if(me!==run)return;
+    cap("Pour the contents of cone C"+(i+1)+" into the cylinder…");
+    cones[i].style.transition="transform 1s";cones[i].style.transform="translate(555px,-5px)";
+    await sleep(1100);
+    $("#st").style.opacity=1;pourOn(2.1);
+    lq[i].style.transition="transform 2s linear";lq[i].style.transform="translateY(130px)";
+    ly[i].style.transition="all 2s linear";
+    ly[i].setAttribute("y",340-60*(i+1));ly[i].setAttribute("height",60);
+    await sleep(2100);
+    $("#st").style.opacity=0;
+    cones[i].style.transform="translate("+X[i]+"px,10px)";
+    await sleep(1000);
+  }
+  if(me!==run)return;
+  $("#lt").setAttribute("opacity",1);chime();
+  cap("The contents of three cones exactly fill the cylinder!");
+  await sleep(2200);
+  if(me!==run)return;
+  cap("From the demonstration we see that…");
+  $("#f1").classList.add("on");
+  await sleep(2200);
+  cap("Dividing by 3, we get the formula. Where r is the radius and h is the height of the cone.");
+  $("#f2").classList.add("on");
+  await sleep(2500);
+  if(me!==run)return;
+  $("#ex").classList.add("on");
+}
+var AC=null,snd=true;
+function ctx(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==="suspended")AC.resume();return AC}
+function pourOn(d){if(!snd)return;var c=ctx();if(!c)return;var n=Math.floor(c.sampleRate*d),b=c.createBuffer(1,n,c.sampleRate),a=b.getChannelData(0);for(var i=0;i<n;i++)a[i]=Math.random()*2-1;var s=c.createBufferSource();s.buffer=b;var f=c.createBiquadFilter();f.type="bandpass";f.frequency.value=900;f.Q.value=0.8;var g=c.createGain();g.gain.setValueAtTime(0.0001,c.currentTime);g.gain.linearRampToValueAtTime(0.12,c.currentTime+0.2);g.gain.linearRampToValueAtTime(0.0001,c.currentTime+d);s.connect(f);f.connect(g);g.connect(c.destination);s.start()}
+function chime(){if(!snd)return;var c=ctx();if(!c)return;[523,659,784].forEach(function(fr,i){var o=c.createOscillator(),g=c.createGain(),t=c.currentTime+i*0.18;o.type="sine";o.frequency.value=fr;g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(0.15,t+0.03);g.gain.exponentialRampToValueAtTime(0.0001,t+0.8);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+0.85)})}
+var sb=document.createElement("button");sb.textContent="🔊";sb.style.background="linear-gradient(90deg,#38bdf8,#8b5cf6)";sb.onclick=function(){snd=!snd;sb.textContent=snd?"🔊":"🔇"};$(".btns").appendChild(sb);
+$("#go").onclick=function(){ctx();play()};
+$("#lg").onclick=function(){lang=lang==="en"?"ta":"en";setLang()};
+</script>
+</body>
+</html>

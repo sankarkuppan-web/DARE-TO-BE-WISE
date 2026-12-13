@@ -1,0 +1,150 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Probability Spinner Lab - GHSS KANIYAMBADI</title>
+<style>
+:root{--y:#FFD54F;--p:#FF4081;--o:#FF7043;color-scheme:dark;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Nirmala UI",Latha,"Noto Sans Tamil","Tamil Sangam MN",system-ui,sans-serif;color:#fff;background:linear-gradient(135deg,#1B1464,#6A1B9A 55%,#C2185B) fixed;min-height:100vh;overflow-x:hidden}
+.mq{background:linear-gradient(90deg,#FFD54F,#FF7043);color:#4A148C;font-weight:800;font-size:1.3rem;overflow:hidden;white-space:nowrap;padding:8px 0}
+.mq div{display:inline-block;animation:m 25s linear infinite}@keyframes m{to{transform:translateX(-50%)}}
+.w{max-width:1100px;margin:auto;padding:12px}
+.hd{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+h1{margin:0;font-size:1.7rem;color:var(--y)}h2,h3{margin:4px 0 8px}
+.g{display:grid;gap:14px;grid-template-columns:1fr 1fr;margin:14px 0}
+@media(max-width:800px){.g{grid-template-columns:1fr}}
+.cd{background:rgba(255,255,255,.12);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:0 8px 30px rgba(0,0,0,.3)}
+.g .cd{margin:0}
+button{font:inherit;color:#fff;border:0;border-radius:14px;padding:10px 16px;cursor:pointer;background:linear-gradient(90deg,var(--o),var(--p));font-weight:700;transition:.2s}
+button:hover{transform:translateY(-2px);box-shadow:0 0 18px var(--p)}button:active{transform:scale(.95)}
+button:disabled{opacity:.7;cursor:default;transform:none;box-shadow:none}
+.big{font-size:1.6rem;padding:12px 44px;margin-top:8px}
+.on{outline:3px solid var(--y);background:linear-gradient(90deg,#26C6DA,#9CCC65)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+#wh{width:100%;max-width:340px;display:block;margin:auto;filter:drop-shadow(0 0 18px #FFD54F)}
+#arm{transform-origin:150px 150px;transition:transform 4s cubic-bezier(.12,.7,.1,1)}
+.sec{stroke:#fff;stroke-width:2}.win{stroke:#fff;stroke-width:7;filter:brightness(1.35)}
+.fav{animation:pu .8s infinite alternate}@keyframes pu{to{stroke:#FFD54F;stroke-width:6}}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 4px}.fr i{font-style:normal;padding:0 5px}.fr i:first-child{border-bottom:2px solid #fff}
+.st{background:rgba(0,0,0,.25);border-left:5px solid var(--y);border-radius:10px;padding:8px 12px;margin:8px 0;animation:pp .4s}@keyframes pp{from{transform:scale(.8);opacity:0}}
+.sx{flex:1;min-width:110px;background:rgba(0,0,0,.25);border-radius:12px;padding:8px;text-align:center;font-size:.85rem}.sx b{display:block;font-size:1.4rem;color:var(--y)}
+.gr{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:.85rem}.gr span{width:42%}.gb{flex:1;height:14px;background:rgba(0,0,0,.3);border-radius:8px;overflow:hidden}.gb div{height:100%;width:0;background:var(--p);transition:width .5s}.gb .t{background:var(--y)}
+.bc{display:flex;gap:4px;height:170px;margin:10px 0}.col{flex:1;display:flex;flex-direction:column;align-items:center;font-size:.75rem}.bw{flex:1;display:flex;align-items:flex-end;width:100%}.bar{width:100%;height:0;min-height:2px;border-radius:6px 6px 0 0;transition:height .6s}
+.col.fav small{color:var(--y);font-weight:800}.col.fav .bar{outline:2px solid #fff}
+#cv{width:100%;height:200px;background:rgba(0,0,0,.2);border-radius:12px}
+.ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}.ops .ok{background:#2E7D32}.ops .no{background:#C62828}
+.qt{font-size:1.15rem}.stars{font-size:1.6rem;color:var(--y)}
+#toast{position:fixed;left:50%;top:70px;transform:translateX(-50%) scale(0);background:#fff;color:#1B1464;font-weight:800;font-size:1.3rem;padding:14px 24px;border-radius:20px;box-shadow:0 0 30px var(--y);transition:.3s;z-index:9;text-align:center}#toast.show{transform:translateX(-50%) scale(1)}
+.cf{position:fixed;top:-20px;width:10px;height:14px;z-index:9;animation:f 3s linear forwards}@keyframes f{to{transform:translateY(110vh) rotate(720deg)}}
+footer{text-align:center;padding:10px 0 20px}
+.bd{display:inline-block;padding:12px 22px;border-radius:30px;font-weight:800;border:3px solid transparent;background:linear-gradient(#2a1a7a,#2a1a7a) padding-box,linear-gradient(90deg,#FFD54F,#FF4081,#26C6DA) border-box;box-shadow:0 0 20px var(--p)}
+</style></head><body>
+<div class="mq"><div id="mq"></div></div>
+<div class="w">
+<div class="hd"><div><h1 data-t="title"></h1><b data-t="sub"></b></div><div><button id="lg">தமிழ் | English</button> <button id="sn">🔊</button></div></div>
+<p class="cd" data-t="q"></p>
+<div class="g">
+<div class="cd"><svg id="wh" viewBox="0 0 300 300"></svg><div style="text-align:center"><button class="big" id="sp" data-t="spin"></button></div></div>
+<div class="cd"><div id="evb" class="row"></div><div id="cg" class="row"></div><h3 data-t="soln"></h3><div id="sol"></div><button id="nx" data-t="next"></button></div>
+</div>
+<div class="cd"><h2 data-t="lab"></h2><div id="bk" class="row"></div><div id="stt" class="row"></div>
+<div class="gr"><span data-t="expp"></span><div class="gb"><div id="gx"></div></div></div>
+<div class="gr"><span data-t="theo"></span><div class="gb"><div id="gt" class="t"></div></div></div>
+<small data-t="freq"></small><div class="bc" id="bc"></div>
+<canvas id="cv"></canvas><p data-t="lln"></p></div>
+<div class="cd" id="qz"></div>
+<footer><div class="bd" id="ft"></div></footer>
+</div>
+<div id="toast"></div>
+<script>
+const $=i=>document.getElementById(i),P=["#FF7043","#FFD54F","#26C6DA","#FF4081","#9CCC65","#7E57C2","#FFA726","#29B6F6","#EC407A","#66BB6A","#FFCA28","#AB47BC"];
+const D={
+title:["Probability Spinner Lab","நிகழ்தகவு சுழல் ஆய்வகம்"],sub:["Grade 10 Maths","பத்தாம் வகுப்பு கணிதம்"],
+mq:["GHSS KANIYAMBADI","அரசு மேல்நிலைப் பள்ளி, கணியம்பாடி (GHSS KANIYAMBADI)"],
+q:["Example 8.24: The arrow is equally likely to stop on any number from 1 to 12. Find the probability of (i) 7 (ii) a prime number (iii) a composite number.","எடுத்துக்காட்டு 8.24: அம்பு 1 முதல் 12 வரை ஏதேனும் ஓர் எண்ணில் சம வாய்ப்புடன் நிற்கிறது. (i) 7 (ii) பகா எண் (iii) பகு எண் கிடைக்கும் நிகழ்தகவு காண்க."],
+spin:["SPIN","சுழற்று"],sp:["Spin ×","சுழற்று ×"],reset:["Reset","மீட்டமை"],
+ev0:["(i) Pointing to 7","(i) 7-ல் நிற்பது"],ev1:["(ii) Prime number","(ii) பகா எண்"],ev2:["(iii) Composite number","(iii) பகு எண்"],ev3:["Custom event","விருப்ப நிகழ்ச்சி"],
+soln:["Solution","தீர்வு"],next:["Next step ▶","அடுத்த படி ▶"],ss:["Sample space","கூறுவெளி"],evn:["Event","நிகழ்ச்சி"],
+hint:["Hint: 1 is neither prime nor composite.","குறிப்பு: 1 பகா எண்ணும் அல்ல, பகு எண்ணும் அல்ல."],
+fav:["Favourable outcomes","சாதகமான விளைவுகள்"],tot:["Total spins","மொத்த சுழற்சிகள்"],theo:["Theoretical probability","கோட்பாட்டு நிகழ்தகவு"],expp:["Experimental probability","சோதனை நிகழ்தகவு"],
+freq:["Frequency of each number (1–12)","ஒவ்வோர் எண்ணின் நிகழ்வெண் (1–12)"],lab:["Experiment: Theory vs Practice","சோதனை: கோட்பாடு vs நடைமுறை"],
+lln:["As spins increase, the experimental probability (pink) gets closer to the theoretical probability (yellow line).","சுழற்சிகள் அதிகரிக்க, சோதனை நிகழ்தகவு (இளஞ்சிவப்பு) கோட்பாட்டு நிகழ்தகவை (மஞ்சள் கோடு) நெருங்குகிறது."],
+prime:["Prime number","பகா எண்"],comp:["Composite number","பகு எண்"],neither:["Neither prime nor composite","பகா எண்ணும் அல்ல, பகு எண்ணும் அல்ல"],
+quiz:["Test Yourself","வினாடி வினா"],correct:["Correct! 🎉","சரி! 🎉"],wrong:["Not quite. Answer:","தவறு. விடை:"],qn:["Next ▶","அடுத்து ▶"],score:["Your score","உங்கள் மதிப்பெண்"],
+hi:["Excellent work!","மிகச் சிறப்பு!"],lo:["Good try! Practise again.","நல்ல முயற்சி! மீண்டும் பயிற்சி செய்க."],again:["Try again","மீண்டும் முயற்சி செய்"],
+rem:["Remember: 0 ≤ P(E) ≤ 1 and P(E) + P(not E) = 1","நினைவில் கொள்க: 0 ≤ P(E) ≤ 1 மற்றும் P(E) + P(E அல்ல) = 1"],
+ft:["K. SANKAR, BT Assistant, GHSS KANIYAMBADI","கு. சங்கர், கணித ஆசிரியர், அரசு மேல்நிலைப் பள்ளி, கணியம்பாடி"]};
+const Q=[
+["an even number","ஓர் இரட்டை எண்","1/2","{2,4,6,8,10,12} → 6/12 = 1/2",["1/3","5/12","1/4"]],
+["a multiple of 3","3-ன் மடங்கு","1/3","{3,6,9,12} → 4/12 = 1/3",["1/4","1/2","5/12"]],
+["a number greater than 8","8-ஐ விடப் பெரிய எண்","1/3","{9,10,11,12} → 4/12 = 1/3",["1/4","2/3","3/4"]],
+["a perfect square","ஒரு முழு வர்க்க எண்","1/4","{1,4,9} → 3/12 = 1/4",["1/3","1/6","1/2"]],
+["a factor of 12","12-ன் காரணி","1/2","{1,2,3,4,6,12} → 6/12 = 1/2",["1/3","5/12","1/4"]],
+["an odd prime number","ஓர் ஒற்றைப்படை பகா எண்","1/3","{3,5,7,11} → 4/12 = 1/3",["5/12","1/2","1/4"]],
+["a number that is neither prime nor composite","பகா எண்ணும் அல்ல, பகு எண்ணும் அல்ல என்ற எண்","1/12","{1} → 1/12",["0","1/6","1/2"]],
+["any number except 7","7 தவிர்த்த ஏதேனும் ஓர் எண்","11/12","1 − 1/12 = 11/12",["1/12","5/6","1/2"]],
+["a number less than 1","1-ஐ விடச் சிறிய எண்","0","{ } → 0/12 = 0",["1/12","1","1/2"]],
+["a number from 1 to 12","1 முதல் 12 வரையிலான ஓர் எண்","1","12/12 = 1",["0","1/2","12"]]];
+let L=0,ev=0,cu=[],step=1,cnt=Array(12).fill(0),out=[],rot=0,busy=0,mute=0,ac,tm,qi=0,sc=0,pk=-1,op=[];
+const t=k=>D[k][L],PR=[2,3,5,7,11],EV=[[7],PR,[4,6,8,9,10,12]],LT=["A","B","C","E"];
+const E=()=>ev<3?EV[ev]:cu.slice().sort((a,b)=>a-b),gcd=(a,b)=>b?gcd(b,a%b):a;
+const fr=(n,d)=>d==1?n:`<span class="fr"><i>${n}</i><i>${d}</i></span>`;
+const cls=n=>n==1?"neither":PR.includes(n)?"prime":"comp";
+// wheel
+const pt=(r,a)=>[150+r*Math.sin(a*Math.PI/180),150-r*Math.cos(a*Math.PI/180)];
+let w="";for(let n=1;n<=12;n++){const a=n*30,p=pt(138,a-15),q=pt(138,a+15),m=pt(106,a);
+w+=`<path class="sec" id="s${n}" fill="${P[n-1]}" d="M150 150L${p}A138 138 0 0 1 ${q}Z"/><text x="${m[0]}" y="${m[1]}" text-anchor="middle" dominant-baseline="central" font-size="22" font-weight="800" fill="#1B1464" pointer-events="none">${n}</text>`}
+w+=`<circle cx="150" cy="150" r="143" fill="none" stroke="#FFD54F" stroke-width="6"/><g id="arm"><line x1="150" y1="150" x2="150" y2="44" stroke="#1B1464" stroke-width="10" stroke-linecap="round"/><line x1="150" y1="150" x2="150" y2="44" stroke="#fff" stroke-width="5" stroke-linecap="round"/><polygon points="150,14 136,50 164,50" fill="#fff" stroke="#1B1464" stroke-width="3"/></g><circle cx="150" cy="150" r="14" fill="#FFD54F" stroke="#1B1464" stroke-width="4"/>`;
+$("wh").innerHTML=w;
+$("bc").innerHTML=P.map((c,i)=>`<div class="col" id="c${i}"><small id="n${i}">0</small><div class="bw"><div class="bar" id="b${i}" style="background:${c}"></div></div><small>${i+1}</small></div>`).join("");
+// sound + toast
+function tick(f){if(mute)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.05;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.04)}catch(e){}}
+function toast(s){const e=$("toast");e.innerHTML=s;e.classList.add("show");clearTimeout(tm);tm=setTimeout(()=>e.classList.remove("show"),2400)}
+function conf(){for(let i=0;i<70;i++){const d=document.createElement("i");d.className="cf";d.style.cssText=`left:${Math.random()*100}vw;background:${P[i%12]};animation-duration:${2+Math.random()*2}s`;document.body.appendChild(d);setTimeout(()=>d.remove(),4200)}}
+// spin
+function spin(){if(busy)return;busy=1;$("sp").disabled=true;document.querySelectorAll(".win").forEach(s=>s.classList.remove("win"));
+const k=1+Math.floor(Math.random()*12),d=(k*30+Math.random()*20-10+360)%360;
+rot+=((d-rot%360)+360)%360+360*(5+Math.floor(Math.random()*3));$("arm").style.transform=`rotate(${rot}deg)`;
+for(let i=0;i<=24;i++)setTimeout(()=>tick(600+i*10),4000*Math.pow(i/24,1.8));
+setTimeout(()=>{busy=0;$("sp").disabled=false;$("s"+k).classList.add("win");cnt[k-1]++;out.push(k);tick(1100);
+toast(`🎯 ${k} — ${t(cls(k))} ${E().includes(k)?"✅":"❌"}`);rex();drw()},4100)}
+function bk(n){for(let i=0;i<n;i++){const k=1+Math.floor(Math.random()*12);cnt[k-1]++;out.push(k)}rex();drw()}
+function rs(){cnt.fill(0);out=[];document.querySelectorAll(".win").forEach(s=>s.classList.remove("win"));rex();drw()}
+// events + solution
+function sev(i){ev=i;step=1;up()}
+function tg(n){cu=cu.includes(n)?cu.filter(x=>x!=n):[...cu,n];up()}
+function rsol(){const e=E(),k=e.length,X=LT[ev],g=gcd(k,12),S=[
+`${t("ss")}: S = {1, 2, …, 12}; n(S) = 12`,
+`${t("evn")} ${X}: ${X} = {${e.join(", ")}}; n(${X}) = ${k}`+(ev==1||ev==2?`<br><small>${t("hint")}</small>`:""),
+`P(${X}) = ${fr(`n(${X})`,"n(S)")} = ${fr(k,12)}`,
+`P(${X}) = ${fr(k/g,12/g)} = ${(k/12).toFixed(3)} = ${(k/.12).toFixed(1)}%`];
+$("sol").innerHTML=S.slice(0,step).map((s,i)=>`<div class="st">${i+1}. ${s}</div>`).join("");$("nx").style.display=step<4?"":"none"}
+function rex(){const e=E(),T=out.length,h=out.filter(x=>e.includes(x)).length,th=e.length/12,ex=T?h/T:0,m=Math.max(1,...cnt);
+$("stt").innerHTML=[[t("fav"),h],[t("tot"),T],[t("expp"),ex.toFixed(3)],[t("theo"),th.toFixed(3)]].map(a=>`<div class="sx">${a[0]}<b>${a[1]}</b></div>`).join("");
+$("gx").style.width=ex*100+"%";$("gt").style.width=th*100+"%";
+cnt.forEach((v,i)=>{$("b"+i).style.height=v/m*100+"%";$("n"+i).textContent=v;$("c"+i).classList.toggle("fav",e.includes(i+1))})}
+function drw(){const c=$("cv"),x=c.getContext("2d"),W=c.width=c.clientWidth*2,H=c.height=400,e=E(),th=e.length/12,T=out.length,l=50,B=H-40,tp=20,R=W-20,Y=v=>B-v*(B-tp),X=i=>l+(R-l)*i/Math.max(T,1);
+x.clearRect(0,0,W,H);x.font="22px sans-serif";x.fillStyle="#fff";x.strokeStyle="rgba(255,255,255,.5)";
+x.beginPath();x.moveTo(l,tp);x.lineTo(l,B);x.lineTo(R,B);x.stroke();x.fillText("1",20,tp+8);x.fillText("0",25,B);x.fillText(T,R-50,B+30);
+x.setLineDash([10,8]);x.strokeStyle="#FFD54F";x.lineWidth=3;x.beginPath();x.moveTo(l,Y(th));x.lineTo(R,Y(th));x.stroke();x.setLineDash([]);
+if(T){x.strokeStyle="#FF4081";x.beginPath();let h=0;const st=Math.max(1,Math.floor(T/500));
+out.forEach((v,i)=>{if(e.includes(v))h++;if(i%st==0||i==T-1){const a=X(i+1),b=Y(h/(i+1));i?x.lineTo(a,b):x.moveTo(a,b)}});x.stroke()}}
+function up(){const e=E();for(let n=1;n<=12;n++)$("s"+n).classList.toggle("fav",e.includes(n));
+$("evb").innerHTML=[0,1,2,3].map(i=>`<button class="${i==ev?"on":""}" onclick="sev(${i})">${t("ev"+i)}</button>`).join("");
+$("cg").innerHTML=ev==3?[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>`<button class="${cu.includes(n)?"on":""}" onclick="tg(${n})">${n}</button>`).join(""):"";
+rsol();rex();drw()}
+// quiz
+const sh=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+function qs(){qi=0;sc=0;pk=-1;op=Q.map(q=>sh([q[2],...q[4]]));rq()}
+function rq(){let h=`<h2>📝 ${t("quiz")}</h2>`;
+if(qi>=10)h+=`<h3>${t("score")}: ${sc}/10</h3><div class="stars">${"★".repeat(sc)}${"☆".repeat(10-sc)}</div><p>${t(sc>=8?"hi":"lo")}</p><div class="st">${t("rem")}</div><button onclick="qs()">${t("again")}</button>`;
+else{const q=Q[qi],c=q[2];h+=`<b>${qi+1}/10</b><p class="qt">${L?q[1]+" கிடைக்கும் நிகழ்தகவு என்ன?":"Probability of getting "+q[0]+"?"}</p><div class="ops">`+op[qi].map((o,j)=>`<button class="${pk<0?"":o==c?"ok":j==pk?"no":""}" ${pk<0?"":"disabled"} onclick="pc(${j})">${o}</button>`).join("")+`</div>`;
+if(pk>=0)h+=`<div class="st">${op[qi][pk]==c?t("correct"):t("wrong")+" "+c}<br><b>${q[3]}</b></div><button onclick="nq()">${t("qn")}</button>`}
+$("qz").innerHTML=h}
+function pc(j){pk=j;if(op[qi][j]==Q[qi][2])sc++;rq()}
+function nq(){qi++;pk=-1;rq();if(qi>=10&&sc>=8)conf()}
+// language
+function ap(){document.documentElement.lang=L?"ta":"en";document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
+$("mq").textContent=`★ ${t("mq")} ★ `.repeat(12);$("ft").textContent=t("ft");$("toast").classList.remove("show");
+$("bk").innerHTML=[1,10,50,100,1000].map(n=>`<button onclick="bk(${n})">${t("sp")}${n}</button>`).join("")+`<button onclick="rs()" style="background:#455A64">${t("reset")}</button>`;up();rq()}
+$("lg").onclick=()=>{L^=1;ap()};$("sn").onclick=()=>{mute^=1;$("sn").textContent=mute?"🔇":"🔊"};
+$("sp").onclick=spin;$("nx").onclick=()=>{step++;rsol()};addEventListener("resize",drw);
+qs();ap();
+</script></body></html>

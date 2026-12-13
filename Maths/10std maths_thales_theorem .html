@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<!-- Thales Theorem (BPT) interactive lab, Samacheer Class 10 Unit 4 – Created by K. SANKAR, BT Assistant, GHSS KANIYAMBADI -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thales Theorem – GHSS KANIYAMBADI</title>
+<style>
+:root{--blue:#1f4fb4;--green:#1c8a3a;--red:#e0412f;--pink:#d6336c;--orange:#e8590c;--teal:#0a9d7b;--grey:#eef0f4;--ink:#1b2340;--bg:#fff8e7}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans Tamil","Latha","Nirmala UI","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+.mq{overflow:hidden;white-space:nowrap;background:linear-gradient(90deg,#ff8a00,#e0267a,#6a1fd0);padding:6px 0}
+.mq .strip{display:inline-flex;animation:mq 26s linear infinite}
+.mq:hover .strip{animation-play-state:paused}
+.mq span{color:#fff;font-weight:800;font-size:clamp(13px,3.6vw,24px);letter-spacing:.06em;text-shadow:0 0 8px rgba(255,255,255,.7);padding-right:2em}
+@keyframes mq{to{transform:translateX(-50%)}}
+header{text-align:center;padding:12px 10px 4px}
+h1{margin:4px 0;color:var(--blue);font-size:clamp(20px,5vw,34px)}
+.school{font-weight:800;color:var(--pink);letter-spacing:.08em}
+.plate{display:inline-block;margin:6px auto;padding:4px 16px;border-radius:999px;background:#fff;border:2px solid var(--blue);color:var(--blue);font-weight:700;font-size:14px;box-shadow:0 2px 0 var(--blue)}
+.lang{display:flex;gap:6px;justify-content:center;margin:6px 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:10px 16px;min-height:44px;font-weight:700;color:#fff;background:linear-gradient(135deg,#2f6bff,#6a1fd0);transition:transform .15s}
+button:hover{transform:translateY(-1px)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
+button.alt{background:linear-gradient(135deg,#ff8a00,#e0267a)}
+button.on{box-shadow:0 0 0 3px #ffb703}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:8px;background:#fffffff2;border-bottom:3px solid var(--blue)}
+nav button{white-space:nowrap;background:var(--grey);color:var(--blue)}
+nav button.on{background:var(--blue);color:#fff;box-shadow:none}
+main{max-width:980px;margin:0 auto;padding:12px}
+section{display:none;background:#fff;border-radius:18px;padding:16px;box-shadow:0 6px 20px rgba(31,79,180,.15);border:2px solid #dfe6ff}
+section.on{display:block}
+h2{color:var(--blue);margin:0 0 8px}
+.hd-b{color:var(--blue);font-weight:800}.hd-g{color:var(--green);font-weight:800}.hd-r{color:var(--red);font-weight:800}
+svg{width:100%;height:auto;max-height:70vh;touch-action:none;background:#fbfdff;border-radius:14px;border:2px dashed #c9d6ff}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:8px 0}
+.card{background:var(--grey);border-radius:12px;padding:8px 10px;text-align:center;font-weight:700}
+.card b{display:block;font-size:20px}
+.badge{display:block;text-align:center;font-size:clamp(18px,4.5vw,28px);font-weight:900;padding:10px;border-radius:16px;color:#fff;background:linear-gradient(135deg,#0a9d7b,#1c8a3a);box-shadow:0 0 18px #0a9d7b99;transition:background .3s}
+.badge.bad{background:linear-gradient(135deg,#e0412f,#b3123a);box-shadow:0 0 18px #e0412f88}
+.bar{height:16px;border-radius:8px;background:#e3e7f3;margin:4px 0;overflow:hidden}.bar i{display:block;height:100%;transition:width .2s}
+table{width:100%;border-collapse:collapse;margin:8px 0}
+th{background:#e0267a;color:#fff;padding:8px;text-align:left}
+td{background:var(--grey);padding:8px;border-bottom:2px solid #fff;vertical-align:top}
+tr.in td{animation:fi .5s}
+@keyframes fi{from{opacity:0;background:#ffe08a}}
+.chip{display:inline-block;padding:2px 10px;border-radius:999px;background:#ffd8a8;color:#7a2e00;font-weight:700}
+.prog{height:12px;background:#e3e7f3;border-radius:6px;overflow:hidden}.prog i{display:block;height:100%;background:linear-gradient(90deg,#ff8a00,#e0267a);transition:width .3s}
+input[type=number],select{font:inherit;padding:8px;border-radius:10px;border:2px solid var(--blue);min-height:44px;width:130px}
+input[type=range]{width:100%}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;background:var(--grey);color:var(--ink)}
+.opt.ok{background:#b8f0c8}.opt.no{background:#ffc9c0}
+.pl{animation:pl 1.2s ease-in-out infinite}
+@keyframes pl{50%{stroke-width:7;opacity:.5}}
+.dash{animation:dash 1.2s linear infinite}@keyframes dash{to{stroke-dashoffset:-20}}
+.ov{animation:ov 3s ease-in-out infinite alternate}@keyframes ov{from{transform:scale(1)}to{transform:scale(var(--k))}}
+footer{text-align:center;padding:16px;color:#4a5272;font-size:14px}
+#cf{position:fixed;inset:0;pointer-events:none;z-index:9}
+@media(prefers-reduced-motion:reduce){.mq .strip,.pl,.dash,.ov,tr.in td{animation:none}}
+</style>
+</head>
+<body>
+<div class="mq" aria-hidden="true"><div class="strip">
+<span>GHSS KANIYAMBADI&nbsp; ★ &nbsp;GHSS KANIYAMBADI&nbsp; ★ &nbsp;GHSS KANIYAMBADI&nbsp; ★</span>
+<span>GHSS KANIYAMBADI&nbsp; ★ &nbsp;GHSS KANIYAMBADI&nbsp; ★ &nbsp;GHSS KANIYAMBADI&nbsp; ★</span></div></div>
+<header>
+<div class="lang" role="group" aria-label="Language">
+<button id="bEn" class="on" onclick="setLang('en')">English</button><button id="bTa" onclick="setLang('ta')">தமிழ்</button></div>
+<h1 data-i="title"></h1>
+<div class="school">GHSS KANIYAMBADI</div>
+<div class="plate">Created by K. SANKAR, BT Assistant, GHSS KANIYAMBADI</div>
+</header>
+<nav id="nav" aria-label="Simulations"></nav>
+<main>
+<section id="s0"><h2 data-i="thm"></h2>
+<p><span class="hd-b" data-i="stH"></span>: <span data-i="st"></span></p>
+<p><span class="hd-g" data-i="gvH"></span>: <span data-i="gv"></span></p>
+<p><span class="hd-b" data-i="ptH"></span>: AD/DB = AE/EC</p>
+<p><span class="hd-r" data-i="coH"></span>: <span data-i="co"></span></p>
+<svg id="f0" viewBox="0 0 600 420" role="img" aria-label="Fig. 4.29"></svg></section>
+
+<section id="s1"><h2 data-i="n1"></h2>
+<svg id="f1" viewBox="0 0 600 420" role="img" aria-label="Slide the line"></svg>
+<span class="badge" id="b1"></span>
+<div class="grid" id="g1"></div>
+<div class="bar"><i id="r1a" style="background:var(--orange)"></i></div><div class="bar"><i id="r1b" style="background:var(--teal)"></i></div>
+<div class="row"><button class="alt" onclick="S1.reset()" data-i="reset"></button><button class="alt" onclick="S1.rand()" data-i="rand"></button>
+<button onclick="S1.ang=!S1.ang;S1.draw()" data-i="angB"></button><button onclick="S1.lab=!S1.lab;S1.draw()" data-i="labB"></button></div>
+<p data-i="h1"></p></section>
+
+<section id="s2"><h2 data-i="n2"></h2>
+<svg id="f2" viewBox="0 0 600 420" role="img" aria-label="Proof figure"></svg>
+<div class="prog"><i id="pg"></i></div>
+<div class="row"><button onclick="S2.go(-1)" data-i="back"></button><button onclick="S2.go(1)" data-i="next"></button><button class="alt" id="ap" onclick="S2.auto()"></button></div>
+<table><thead><tr><th>No.</th><th data-i="stmt"></th><th data-i="reason"></th></tr></thead><tbody id="pt"></tbody></table>
+<div id="hp" class="badge" style="display:none" data-i="hence"></div></section>
+
+<section id="s3"><h2 data-i="n3"></h2>
+<svg id="f3" viewBox="0 0 600 420" role="img" aria-label="Drag E"></svg>
+<span class="badge" id="b3"></span><div class="grid" id="g3"></div><p data-i="h3"></p></section>
+
+<section id="s4"><h2 data-i="n4"></h2>
+<div class="row"><label><span data-i="lvl"></span> <select id="lvl" onchange="S4.gen()"><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></label>
+<span class="card" id="sc"></span></div>
+<svg id="f4" viewBox="0 0 600 420" role="img" aria-label="Find the missing length"></svg>
+<div class="row"><b id="qq"></b><input id="ans" type="number" step="any" aria-label="Answer"><button onclick="S4.check()" data-i="check"></button><button class="alt" onclick="S4.hint()" data-i="hint"></button><button onclick="S4.gen()" data-i="nextQ"></button></div>
+<div id="fb" aria-live="polite"></div></section>
+
+<section id="s5"><h2 data-i="n5"></h2>
+<svg id="f5" viewBox="0 0 600 420" role="img" aria-label="Ladder"></svg>
+<span class="badge" id="b5"></span><p data-i="h5"></p></section>
+
+<section id="s6"><h2 data-i="n6"></h2><div id="qz"></div></section>
+</main>
+<footer>© K. SANKAR, BT Assistant, GHSS KANIYAMBADI – For classroom use<br><span class="plate">Created by K. SANKAR, BT Assistant, GHSS KANIYAMBADI</span></footer>
+<canvas id="cf"></canvas>
+
+<script>
+"use strict";
+/* ===== 1. TRANSLATIONS (single object) ===== */
+const T={
+en:{title:"Thales Theorem (BPT) – Interactive Lab",tabs:["Home","Slide the Line","Proof Step-by-Step","Is DE ∥ BC?","Find the Length","Real life","Quiz"],
+thm:"Theorem 1: Basic Proportionality Theorem (BPT) or Thales Theorem",stH:"Statement",st:"A straight line drawn parallel to a side of a triangle intersecting the other two sides, divides the sides in the same ratio.",
+gvH:"Given",gv:"In ΔABC, D is a point on AB and E is a point on AC.",ptH:"To prove",coH:"Construction",co:"Draw a line DE ∥ BC.",
+n1:"Simulation 1 – Slide the Line",n2:"Simulation 2 – Proof Step-by-Step",n3:"Simulation 3 – Is DE parallel to BC?",n4:"Simulation 4 – Find the Missing Length",n5:"Real-life corner: the ladder",n6:"Quiz",
+reset:"Reset",rand:"Random triangle",angB:"Show/Hide angles",labB:"Show/Hide labels",h1:"Drag A, B, C or the point D. E moves so that DE stays parallel to BC.",
+back:"Back",next:"Next",play:"Auto-play",pause:"Pause",stmt:"Statement",reason:"Reason",hence:"Hence proved ✔",
+h3:"Drag E along AC. When the ratios become equal, DE snaps parallel to BC (this leads to Theorem 2, the converse of BPT).",
+eq:"Equal ✔ DE ∥ BC",ne:"Not equal ✘",ang:"Angle between DE and BC",lvl:"Level",check:"Check",hint:"Hint",nextQ:"New question",
+find:"Find",hintT:"Use AD/DB = AE/EC",score:"Score",streak:"Streak",right:"Correct! Well done.",wrong:"Not quite. See the solution:",
+sol:"In ΔABC, DE ∥ BC, so by BPT",h5:"Every rung is parallel to the base, so it divides both legs in the same ratio.",
+qOf:"Question",done:"Quiz complete!",good:"Excellent work!",ok:"Good try. Revise the proof and try again.",again:"Try again",
+rows:[["∠ABC = ∠ADE = ∠1","Corresponding angles are equal because DE ∥ BC"],["∠ACB = ∠AED = ∠2","Corresponding angles are equal because DE ∥ BC"],["∠DAE = ∠BAC = ∠3","Both triangles have a common angle"],["ΔABC ~ ΔADE","By AAA similarity"],["AB/AD = AC/AE","Corresponding sides are proportional"],["(AD+DB)/AD = (AE+EC)/AE","Split AB and AC using the points D and E"],["1 + DB/AD = 1 + EC/AE","On simplification"],["DB/AD = EC/AE","Cancelling 1 on both sides"],["AD/DB = AE/EC","Taking reciprocals"]],
+quiz:[["In ΔABC, DE ∥ BC, AD = 2, DB = 3, AE = 4. Find EC.",["4","5","6","8"],2],["BPT says a line parallel to one side divides the other two sides…",["in the same ratio","into equal halves","in different ratios","at right angles"],0],["Why is ∠ABC = ∠ADE?",["Corresponding angles","Alternate angles","Vertically opposite angles","Common angle"],0],["Which similarity proves ΔABC ~ ΔADE?",["AAA","SSA","RHS","None"],0],["If AD/DB = AE/EC, then…",["DE ∥ BC","DE = BC","DE ⟂ BC","DE bisects ∠A"],0]]},
+ta:{title:"தேல்ஸ் தேற்றம் (BPT) – செயல்முறை ஆய்வகம்",tabs:["முகப்பு","கோட்டை நகர்த்து","படிப்படியான நிரூபணம்","DE ∥ BC ஆ?","நீளம் காண்","நடைமுறை வாழ்க்கை","வினாடி வினா"],
+thm:"தேற்றம் 1: அடிப்படை விகிதசமத் தேற்றம் (BPT) அல்லது தேல்ஸ் தேற்றம்",stH:"கூற்று",st:"ஒரு முக்கோணத்தின் ஒரு பக்கத்திற்கு இணையாக வரையப்படும் நேர்க்கோடு மற்ற இரு பக்கங்களையும் வெட்டினால், அது அவ்விரு பக்கங்களையும் ஒரே விகிதத்தில் பிரிக்கும்.",
+gvH:"கொடுக்கப்பட்டது",gv:"ΔABC-ல், D என்பது AB மீதும் E என்பது AC மீதும் உள்ள புள்ளிகள்.",ptH:"நிரூபிக்க வேண்டியது",coH:"வரைதல்",co:"BC-க்கு இணையாக DE வரைக.",
+n1:"செயல்பாடு 1 – கோட்டை நகர்த்து",n2:"செயல்பாடு 2 – படிப்படியான நிரூபணம்",n3:"செயல்பாடு 3 – DE, BC-க்கு இணையா?",n4:"செயல்பாடு 4 – விடுபட்ட நீளம் காண்",n5:"நடைமுறை வாழ்க்கை: ஏணி",n6:"வினாடி வினா",
+reset:"மீட்டமை",rand:"சமவாய்ப்பு முக்கோணம்",angB:"கோணங்களைக் காட்டு/மறை",labB:"பெயர்களைக் காட்டு/மறை",h1:"A, B, C அல்லது D-ஐ இழுக்கவும். DE எப்போதும் BC-க்கு இணையாக இருக்கும்படி E நகரும்.",
+back:"பின்",next:"அடுத்து",play:"தானியங்கி",pause:"நிறுத்து",stmt:"கூற்று",reason:"காரணம்",hence:"எனவே நிரூபிக்கப்பட்டது ✔",
+h3:"E-ஐ AC வழியே இழுக்கவும். விகிதங்கள் சமமானால் DE, BC-க்கு இணையாகும் (இது தேற்றம் 2-க்கு, BPT-யின் மறுதலைக்கு, இட்டுச் செல்லும்).",
+eq:"சமம் ✔ DE ∥ BC",ne:"சமமில்லை ✘",ang:"DE, BC இடையேயான கோணம்",lvl:"நிலை",check:"சரிபார்",hint:"குறிப்பு",nextQ:"புதிய கணக்கு",
+find:"காண்க",hintT:"AD/DB = AE/EC ஐப் பயன்படுத்துக",score:"மதிப்பெண்",streak:"தொடர்",right:"சரி! நன்று.",wrong:"சரியில்லை. தீர்வைப் பாருங்கள்:",
+sol:"ΔABC-ல் DE ∥ BC; எனவே BPT படி",h5:"ஒவ்வொரு படியும் அடிப்பக்கத்திற்கு இணை; எனவே இரு கால்களையும் ஒரே விகிதத்தில் பிரிக்கிறது.",
+qOf:"கேள்வி",done:"வினாடி வினா முடிந்தது!",good:"அருமை! சிறப்பான முயற்சி!",ok:"நல்ல முயற்சி. நிரூபணத்தை மீண்டும் படித்து முயலுங்கள்.",again:"மீண்டும் முயல்",
+rows:[["∠ABC = ∠ADE = ∠1","DE ∥ BC ஆதலால் ஒத்த கோணங்கள் சமம்"],["∠ACB = ∠AED = ∠2","DE ∥ BC ஆதலால் ஒத்த கோணங்கள் சமம்"],["∠DAE = ∠BAC = ∠3","இரு முக்கோணங்களுக்கும் பொதுவான கோணம்"],["ΔABC ~ ΔADE","AAA ஒத்த தன்மையால்"],["AB/AD = AC/AE","ஒத்த பக்கங்கள் விகிதசமம்"],["(AD+DB)/AD = (AE+EC)/AE","D, E புள்ளிகளால் AB, AC-ஐப் பிரித்தல்"],["1 + DB/AD = 1 + EC/AE","சுருக்குவதால்"],["DB/AD = EC/AE","இருபுறமும் 1-ஐ நீக்குவதால்"],["AD/DB = AE/EC","தலைகீழி எடுக்க"]],
+quiz:[["ΔABC-ல் DE ∥ BC, AD = 2, DB = 3, AE = 4 எனில் EC காண்க.",["4","5","6","8"],2],["ஒரு பக்கத்திற்கு இணையான கோடு மற்ற இரு பக்கங்களையும்…",["ஒரே விகிதத்தில் பிரிக்கும்","சம பாதியாகப் பிரிக்கும்","வெவ்வேறு விகிதத்தில் பிரிக்கும்","செங்கோணத்தில் வெட்டும்"],0],["∠ABC = ∠ADE ஏன்?",["ஒத்த கோணங்கள்","ஒன்றுவிட்ட கோணங்கள்","குத்தெதிர் கோணங்கள்","பொதுக் கோணம்"],0],["ΔABC ~ ΔADE என நிரூபிக்கும் ஒத்த தன்மை எது?",["AAA","SSA","RHS","எதுவுமில்லை"],0],["AD/DB = AE/EC எனில்…",["DE ∥ BC","DE = BC","DE ⟂ BC","DE, ∠A-ஐ இருசமக்கூறிடும்"],0]]}};
+let L="en";const tr=k=>T[L][k];
+const $=s=>document.querySelector(s);
+
+/* ===== 2. GEOMETRY HELPERS ===== */
+const U=30,EPS=0.02;
+const cl=(v,a,b)=>Math.min(b,Math.max(a,v));
+const lerp=(p,q,t)=>[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t];
+const dist=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]);
+const f1=n=>n.toFixed(1),f2=n=>n.toFixed(2);
+const P0=()=>({A:[300,55],B:[85,365],C:[520,365]});
+const area=P=>Math.abs((P.B[0]-P.A[0])*(P.C[1]-P.A[1])-(P.C[0]-P.A[0])*(P.B[1]-P.A[1]))/2;
+function projT(p,a,b){const dx=b[0]-a[0],dy=b[1]-a[1];return ((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy||1);}
+function svgPt(svg,e){const m=svg.createSVGPoint();m.x=e.clientX;m.y=e.clientY;const r=m.matrixTransform(svg.getScreenCTM().inverse());return [r.x,r.y];}
+
+/* ===== 3. RENDERING ===== */
+function arc(V,P,Q,r,col,cls){
+  const a1=Math.atan2(P[1]-V[1],P[0]-V[0]),a2=Math.atan2(Q[1]-V[1],Q[0]-V[0]);
+  let d=a2-a1;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;
+  return `<path class="${cls}" d="M${V[0]+r*Math.cos(a1)} ${V[1]+r*Math.sin(a1)} A${r} ${r} 0 0 ${d>0?1:0} ${V[0]+r*Math.cos(a2)} ${V[1]+r*Math.sin(a2)}" fill="none" stroke="${col}" stroke-width="4"/>`;}
+function chev(a,b){ // parallel arrow mark at middle of segment
+  const m=lerp(a,b,.5),ang=Math.atan2(b[1]-a[1],b[0]-a[0]),c=Math.cos(ang),s=Math.sin(ang);
+  const p=(x,y)=>`${m[0]+x*c-y*s},${m[1]+x*s+y*c}`;
+  return `<polyline points="${p(-8,-7)} ${p(2,0)} ${p(-8,7)}" fill="none" stroke="var(--red)" stroke-width="3"/>`;}
+/* tri(): returns SVG markup. o: lab, ang, pulse(1-3), sim, txt{AD,DB,AE,EC}, h(handles), rungs */
+function tri(P,t,s,o={}){
+  const {A,B,C}=P,D=lerp(A,B,t),E=lerp(A,C,s),pt=q=>q.join(",");
+  const par=Math.abs(t-s)<EPS;
+  let h=`<polygon points="${pt(A)} ${pt(B)} ${pt(C)}" fill="#e8f0ff" stroke="var(--blue)" stroke-width="4" stroke-linejoin="round"/>`;
+  if(o.sim)h+=`<polygon class="ov" style="--k:${(1/t).toFixed(3)};transform-origin:${A[0]}px ${A[1]}px" points="${pt(A)} ${pt(D)} ${pt(E)}" fill="#ff8fb355" stroke="var(--pink)" stroke-width="3"/>`;
+  else if(o.tint)h+=`<polygon points="${pt(A)} ${pt(D)} ${pt(E)}" fill="#ffd8e655"/>`;
+  h+=`<line x1="${A[0]}" y1="${A[1]}" x2="${D[0]}" y2="${D[1]}" stroke="var(--orange)" stroke-width="6"/><line x1="${A[0]}" y1="${A[1]}" x2="${E[0]}" y2="${E[1]}" stroke="var(--orange)" stroke-width="6"/>`;
+  h+=`<line x1="${D[0]}" y1="${D[1]}" x2="${B[0]}" y2="${B[1]}" stroke="var(--teal)" stroke-width="6"/><line x1="${E[0]}" y1="${E[1]}" x2="${C[0]}" y2="${C[1]}" stroke="var(--teal)" stroke-width="6"/>`;
+  h+=`<line class="dash" x1="${D[0]}" y1="${D[1]}" x2="${E[0]}" y2="${E[1]}" stroke="${par?'var(--pink)':'var(--red)'}" stroke-width="4" stroke-dasharray="10 6"/>`;
+  if(par)h+=chev(D,E)+chev(B,C);
+  if(o.ang){const k=n=>o.pulse==n?"pl":"";
+    h+=arc(B,A,C,32,"#1c8a3a",k(1))+arc(D,A,E,32,"#1c8a3a",k(1))+arc(C,A,B,32,"#7b2cbf",k(2))+arc(E,A,D,32,"#7b2cbf",k(2))+arc(A,B,C,40,"#e8590c",k(3));
+    h+=`<g font-weight="800" font-size="16"><text x="${B[0]+38}" y="${B[1]-8}" fill="#1c8a3a">1</text><text x="${C[0]-48}" y="${C[1]-8}" fill="#7b2cbf">2</text><text x="${A[0]-4}" y="${A[1]+58}" fill="#e8590c">3</text></g>`;}
+  if(o.txt){const m=(a,b)=>lerp(a,b,.5),T_=o.txt;
+    const tx=(p,dx,v,c)=>`<text x="${p[0]+dx}" y="${p[1]}" font-size="19" font-weight="800" fill="${c}" text-anchor="middle">${v}</text>`;
+    h+=tx(m(A,D),-24,T_.AD,"var(--orange)")+tx(m(D,B),-24,T_.DB,"var(--teal)")+tx(m(A,E),24,T_.AE,"var(--orange)")+tx(m(E,C),24,T_.EC,"var(--teal)");}
+  if(o.lab!==false){const lb=(p,x,y,n)=>`<text x="${p[0]+x}" y="${p[1]+y}" font-size="24" font-weight="900" fill="var(--ink)" text-anchor="middle">${n}</text>`;
+    h+=lb(A,0,-12,"A")+lb(B,-16,20,"B")+lb(C,16,20,"C")+lb(D,-16,-6,"D")+lb(E,16,-6,"E");}
+  if(o.h){const hd=(p,id,c)=>`<g data-h="${id}" style="cursor:grab"><circle cx="${p[0]}" cy="${p[1]}" r="24" fill="transparent"/><circle cx="${p[0]}" cy="${p[1]}" r="9" fill="${c}" stroke="#fff" stroke-width="3"/></g>`;
+    h+=(o.h.v?hd(A,"A","#1f4fb4")+hd(B,"B","#1f4fb4")+hd(C,"C","#1f4fb4"):"")+(o.h.d?hd(D,"D","#e8590c"):"")+(o.h.e?hd(E,"E","#d6336c"):"");}
+  return h;}
+function drag(svg,fn){let h=null;
+  svg.addEventListener("pointerdown",e=>{const g=e.target.closest("[data-h]");if(!g)return;h=g.dataset.h;svg.setPointerCapture(e.pointerId);e.preventDefault();});
+  svg.addEventListener("pointermove",e=>{if(h)fn(h,svgPt(svg,e));});
+  ["pointerup","pointercancel"].forEach(n=>svg.addEventListener(n,()=>h=null));}
+const ratios=(P,t,s)=>{const AB=dist(P.A,P.B),AC=dist(P.A,P.C);return{AD:AB*t/U,DB:AB*(1-t)/U,AE:AC*s/U,EC:AC*(1-s)/U};};
+
+/* ===== 4. SIMULATIONS ===== */
+const S1={P:P0(),t:.45,ang:false,lab:true,
+ draw(){const R=ratios(this.P,this.t,this.t),a=R.AD/R.DB,b=R.AE/R.EC;
+  $("#f1").innerHTML=tri(this.P,this.t,this.t,{lab:this.lab,ang:this.ang,h:{v:1,d:1}});
+  $("#b1").textContent=`AD/DB = AE/EC ${Math.abs(a-b)<.005?"✔":""}`;
+  $("#g1").innerHTML=["AD","DB","AE","EC"].map(k=>`<div class="card">${k}<b>${f1(R[k])} cm</b></div>`).join("")+`<div class="card">AD/DB<b>${f2(a)}</b></div><div class="card">AE/EC<b>${f2(b)}</b></div>`;
+  $("#r1a").style.width=Math.min(100,a*25)+"%";$("#r1b").style.width=Math.min(100,b*25)+"%";},
+ reset(){this.P=P0();this.t=.45;this.draw();},
+ rand(){const r=(a,b)=>a+Math.random()*(b-a);let P;do{P={A:[r(180,420),r(40,120)],B:[r(40,200),r(300,385)],C:[r(400,560),r(300,385)]};}while(area(P)<9000);
+  this.P=P;this.t=r(.25,.7);this.draw();},
+ move(h,p){p=[cl(p[0],25,575),cl(p[1],25,395)];
+  if(h==="D"){this.t=cl(projT(p,this.P.A,this.P.B),.1,.9);}
+  else{const Q={...this.P,[h]:p};if(area(Q)<7000)return;this.P=Q;}this.draw();}};
+const S3={P:P0(),t:.4,s:.7,
+ draw(){const par=Math.abs(this.t-this.s)<EPS;if(par)this.s=this.t;
+  $("#f3").innerHTML=tri(this.P,this.t,this.s,{h:{e:1}});
+  const R=ratios(this.P,this.t,this.s),a=R.AD/R.DB,b=R.AE/R.EC;
+  const D=lerp(this.P.A,this.P.B,this.t),E=lerp(this.P.A,this.P.C,this.s);
+  let ang=Math.abs(Math.atan2(E[1]-D[1],E[0]-D[0])*180/Math.PI);ang=Math.min(ang,180-ang);
+  const bd=$("#b3");bd.textContent=par?tr("eq"):tr("ne");bd.classList.toggle("bad",!par);
+  $("#g3").innerHTML=`<div class="card">AD/DB<b>${f2(a)}</b></div><div class="card">AE/EC<b>${f2(b)}</b></div><div class="card">${tr("ang")}<b>${par?"0°":f1(ang)+"°"}</b></div>`;},
+ move(h,p){this.s=cl(projT(p,this.P.A,this.P.C),.1,.9);this.draw();}};
+const S2={n:0,timer:null,
+ draw(){const R=tr("rows"),n=this.n;
+  $("#pt").innerHTML=R.slice(0,Math.min(n+1,8)).map((r,i)=>{const num=[1,2,3,4][i]&&i<4?i+1:"";
+   return `<tr class="${i===n?'in':''}"><td>${num}</td><td>${r[0]}</td><td><span class="chip">${r[1]}</span></td></tr>`;}).join("")
+   +(n>=8?`<tr class="in"><td></td><td>${R[8][0]}</td><td><span class="chip">${R[8][1]}</span></td></tr>`:"");
+  $("#pg").style.width=(n+1)/9*100+"%";$("#hp").style.display=n>=8?"block":"none";
+  $("#f2").innerHTML=tri(P0(),.45,.45,{ang:true,tint:n>=3,sim:n===3,pulse:n<3?n+1:0});
+  $("#ap").textContent=this.timer?tr("pause"):tr("play");},
+ go(d){const m=cl(this.n+d,0,8);if(m===8&&this.n!==8)confetti();this.n=m;this.draw();},
+ auto(){if(this.timer){this.stop();this.draw();return;}if(this.n>=8)this.n=-1;
+  this.timer=setInterval(()=>{if(this.n>=8)this.stop();else this.go(1);this.draw();},2600);this.go(1);},
+ stop(){clearInterval(this.timer);this.timer=null;}};
+const S4={cur:null,score:0,streak:0,
+ gen(){const lv=+$("#lvl").value,ri=(x,y)=>x+Math.floor(Math.random()*(y-x+1));let a,b,k;
+  if(lv===1){a=ri(1,6);b=ri(1,6);k=ri(2,3);}else if(lv===2){a=ri(2,9);b=ri(2,9);k=[1.5,2,2.5,3,4][ri(0,4)];}else{a=ri(15,60)/10;b=ri(15,60)/10;k=[1.5,2,2.5][ri(0,2)];}
+  const v={AD:a,DB:b,AE:+(a*k).toFixed(2),EC:+(b*k).toFixed(2)},keys=["AD","DB","AE","EC"],m=keys[ri(0,3)];
+  this.cur={v,m,ans:v[m],t:a/(a+b)};$("#ans").value="";$("#fb").innerHTML="";this.draw();},
+ draw(){const c=this.cur;if(!c)return;const txt={};["AD","DB","AE","EC"].forEach(k=>txt[k]=k===c.m?"?":c.v[k]);
+  $("#f4").innerHTML=tri(P0(),c.t,c.t,{txt});$("#qq").textContent=`${tr("find")} ${c.m}`;
+  $("#sc").textContent=`${tr("score")}: ${this.score}  ·  ${tr("streak")}: ${this.streak}`;},
+ hint(){$("#fb").innerHTML=`<p class="chip">${tr("hintT")}</p>`;},
+ check(){const c=this.cur,x=parseFloat($("#ans").value);if(isNaN(x))return;const ok=Math.abs(x-c.ans)<.05;
+  if(ok){this.score++;this.streak++;}else this.streak=0;
+  const v=c.v,n=k=>k===c.m?"x":v[k],e=c.m==="AD"||c.m==="DB"?"":"";
+  $("#fb").innerHTML=`<p><b style="color:${ok?'var(--green)':'var(--red)'}">${ok?tr("right"):tr("wrong")}</b></p><p>${tr("sol")} AD/DB = AE/EC<br>${n("AD")}/${n("DB")} = ${n("AE")}/${n("EC")}<br>${c.m} = ${+c.ans.toFixed(2)}</p>`;this.draw();}};
+const S5={raf:0,stop(){cancelAnimationFrame(this.raf);this.raf=0;},
+ run(){const P=P0(),step=ms=>{const t=.5+.32*Math.sin(ms/1200);let h=tri(P,t,t,{lab:true});
+  [.15,.3,.7,.85].forEach(r=>{const a=lerp(P.A,P.B,r),b=lerp(P.A,P.C,r);h+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#8d6e63" stroke-width="5"/>`;});
+  $("#f5").innerHTML=h;$("#b5").textContent=`AD/DB = AE/EC = ${f2(t/(1-t))}`;this.raf=requestAnimationFrame(step);};this.raf=requestAnimationFrame(step);}};
+const Q={i:0,sc:0,
+ draw(){const q=tr("quiz"),el=$("#qz");
+  if(this.i>=q.length){const g=this.sc>=4;el.innerHTML=`<div class="badge ${g?'':'bad'}">${tr("done")} ${this.sc}/${q.length}<br>${g?tr("good"):tr("ok")}<br>GHSS KANIYAMBADI</div><div class="row"><button onclick="Q.i=0;Q.sc=0;Q.draw()">${tr("again")}</button></div>`;if(g)confetti();return;}
+  const it=q[this.i];el.innerHTML=`<h3>${tr("qOf")} ${this.i+1}/${q.length}</h3><p><b>${it[0]}</b></p>`+it[1].map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join("")+`<div id="qf"></div>`;
+  el.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const j=+b.dataset.j,ok=j===it[2];if(ok)this.sc++;
+   el.querySelectorAll(".opt").forEach((x,k)=>{x.disabled=true;if(k===it[2])x.classList.add("ok");});if(!ok)b.classList.add("no");
+   $("#qf").innerHTML=`<p><b>${ok?tr("right"):tr("wrong")+" "+it[1][it[2]]}</b></p><button onclick="Q.i++;Q.draw()">${tr("next")}</button>`;});}};
+
+/* ===== 5. CONFETTI (canvas, no libraries) ===== */
+function confetti(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  const c=$("#cf"),x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;
+  const ps=Array.from({length:120},()=>({x:Math.random()*c.width,y:-20,vx:Math.random()*4-2,vy:Math.random()*3+2,c:`hsl(${Math.random()*360},90%,55%)`}));let n=0;
+  (function f(){x.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;x.fillStyle=p.c;x.fillRect(p.x,p.y,8,12);});
+   if(++n<160)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height);})();}
+
+/* ===== 6. TABS & LANGUAGE ===== */
+let tab=0;
+function show(i){tab=i;S2.stop();S5.stop();
+  document.querySelectorAll("section").forEach((s,k)=>s.classList.toggle("on",k===i));
+  document.querySelectorAll("#nav button").forEach((b,k)=>b.classList.toggle("on",k===i));
+  if(i===1)S1.draw();if(i===2)S2.draw();if(i===3)S3.draw();if(i===4){if(!S4.cur)S4.gen();else S4.draw();}if(i===5)S5.run();if(i===6)Q.draw();}
+function setLang(l){L=l;document.documentElement.lang=l==="ta"?"ta":"en";
+  $("#bEn").classList.toggle("on",l==="en");$("#bTa").classList.toggle("on",l==="ta");
+  document.querySelectorAll("[data-i]").forEach(e=>e.textContent=tr(e.dataset.i));
+  $("#nav").innerHTML=tr("tabs").map((t,i)=>`<button onclick="show(${i})">${t}</button>`).join("");
+  $("#f0").innerHTML=tri(P0(),.45,.45,{ang:true,tint:true});show(tab);}
+drag($("#f1"),(h,p)=>S1.move(h,p));drag($("#f3"),(h,p)=>S3.move(h,p));
+addEventListener("pagehide",()=>{S2.stop();S5.stop();});
+setLang("en");
+</script>
+</body>
+</html>

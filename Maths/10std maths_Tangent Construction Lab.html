@@ -1,0 +1,102 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Tangent Construction Lab</title>
+<meta name="claude:search" content="Interactive step-by-step geometry simulation for 10th Standard Mathematics Exercise 4.4 questions 12 to 16: tangent by alternate segment theorem and pair of tangents from an external point. Animated compass and arcs, English and Tamil medium, mobile friendly.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--b1:#ffe3f1;--b2:#dcecff;--card:#fff;--tx:#1d2340;--mu:#4b5380;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--b1:#2b1740;--b2:#10264d;--card:#1d2244;--tx:#f2f3ff;--mu:#b6bce6}}
+:root[data-theme="dark"]{--b1:#2b1740;--b2:#10264d;--card:#1d2244;--tx:#f2f3ff;--mu:#b6bce6}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:linear-gradient(160deg,var(--b1),var(--b2));color:var(--tx);font:17px/1.5 system-ui,"Noto Sans Tamil","Latha",sans-serif;min-height:100vh;padding:0 10px 24px}
+.mq{overflow:hidden;white-space:nowrap;background:linear-gradient(90deg,#7c3aed,#ec4899,#f59e0b);color:#fff;font-weight:800;font-size:18px;padding:8px 0;margin:0 -10px}
+.mq span{display:inline-block;padding-left:100%;animation:m 60s linear infinite}
+@keyframes m{to{transform:translateX(-100%)}}
+h1{margin:12px 0 0;text-align:center;font-size:25px;background:linear-gradient(90deg,#7c3aed,#ec4899,#f59e0b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{text-align:center;margin:2px 0 10px;color:var(--mu);font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}
+button{font:inherit;font-weight:800;font-size:18px;min-height:48px;padding:6px 16px;border:0;border-radius:14px;color:#fff;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.22)}
+button:active{transform:translateY(2px);box-shadow:none}
+.lg button{background:#64748b}.lg button.on{background:#0ea5e9}
+.tb button{background:#94a3b8;min-width:58px}.tb button.on{background:linear-gradient(135deg,#f97316,#ec4899)}
+.q{background:var(--card);border-left:6px solid #f59e0b;border-radius:14px;padding:10px 14px;font-weight:600;max-width:760px;margin:8px auto}
+.cw{max-width:760px;margin:8px auto;background:#fffdf3;border:4px solid #8b5cf6;border-radius:18px;overflow:hidden}
+canvas{display:block;width:100%}
+.ctl button:nth-child(1){background:#6366f1}.ctl button:nth-child(2){background:#16a34a;flex:1;max-width:220px;font-size:20px}.ctl button:nth-child(3){background:#f59e0b}.ctl button:nth-child(4){background:#ef4444}
+.dots{display:flex;gap:6px;justify-content:center;margin:6px 0}.dots i{width:14px;height:14px;border-radius:50%;background:#cbd5e1}.dots i.on{background:#ec4899;transform:scale(1.3)}.dots i.dn{background:#22c55e}
+.ex{background:var(--card);border-radius:16px;padding:12px 16px;max-width:760px;margin:8px auto;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.12);border-top:6px solid #22c55e}
+.ex b{color:#7c3aed;font-size:20px}
+.id{max-width:760px;margin:14px auto 0;text-align:center;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;border-radius:16px;padding:12px;font-weight:800}
+.id small{display:block;font-weight:600;opacity:.9}
+</style></head><body>
+<div class="mq"><span id="mq"></span></div>
+<h1 id="ti"></h1><p class="sub" id="sub"></p>
+<div class="row lg" id="lg"><button data-l="en">English</button><button data-l="ta">தமிழ்</button></div>
+<div class="row tb" id="tb"></div>
+<div class="q" id="q"></div>
+<div class="cw"><canvas id="cv"></canvas></div>
+<div class="row ctl"><button id="bb"></button><button id="bn"></button><button id="ba"></button><button id="br"></button></div>
+<div class="dots" id="dots"></div>
+<div class="ex" id="ex"></div>
+<div class="id" id="idc"></div>
+<script>
+const $=i=>document.getElementById(i),cv=$('cv'),ctx=cv.getContext('2d');
+const rad=a=>a*Math.PI/180,deg=r=>r*180/Math.PI,cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),nrm=a=>((a%360)+540)%360-180;
+const ang=(a,b)=>deg(Math.atan2(b.y-a.y,b.x-a.x)),pol=(c,r,a)=>({x:c.x+r*Math.cos(rad(a)),y:c.y+r*Math.sin(rad(a))});
+const G='#16a34a',RD='#e11d48',BL='#2563eb',OR='#ea580c',PU='#7c3aed',PK='#db2777',DG='#475569';
+let lang='en',pk='4.29',si=-1,t=1,playing=false,raf,W,H,S,X,Y,cmp,bb;
+function view(){S=Math.min((W-24)/(bb[1]-bb[0]),(H-24)/(bb[3]-bb[2]));X=x=>W/2+(x-(bb[0]+bb[1])/2)*S;Y=y=>H/2-(y-(bb[2]+bb[3])/2)*S}
+function ln(a,b,t,col,w=3,d){if(t<=0)return;ctx.save();ctx.strokeStyle=col;ctx.lineWidth=w;ctx.setLineDash(d||[]);ctx.lineCap='round';ctx.beginPath();ctx.moveTo(X(a.x),Y(a.y));ctx.lineTo(X(a.x+(b.x-a.x)*t),Y(a.y+(b.y-a.y)*t));ctx.stroke();ctx.restore()}
+function arc(c,r,a0,a1,t,col,cur){const a=a0+(a1-a0)*t,n=Math.max(2,Math.ceil(Math.abs(a-a0)/3));ctx.save();ctx.strokeStyle=col;ctx.lineWidth=3;ctx.beginPath();for(let i=0;i<=n;i++){const p=pol(c,r,a0+(a-a0)*i/n);i?ctx.lineTo(X(p.x),Y(p.y)):ctx.moveTo(X(p.x),Y(p.y))}ctx.stroke();ctx.restore();if(cur)cmp={c,r,a}}
+function arcs(L,t,col,cur){const n=L.length,ac=Math.min(n-1,Math.floor(t*n));L.forEach((s,i)=>{const ti=cl(t*n-i);if(ti>0)arc(s[0],s[1],s[2],s[3],ti,col,cur&&i==ac)})}
+function pt(p,s,dx=8,dy=-8,col='#1d2340'){ctx.fillStyle=col;ctx.beginPath();ctx.arc(X(p.x),Y(p.y),4.5,0,7);ctx.fill();if(s){ctx.font='bold 18px sans-serif';ctx.fillText(s,X(p.x)+dx,Y(p.y)+dy)}}
+function wedge(c,r,a0,a1,col){ctx.save();ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(X(c.x),Y(c.y));for(let i=0;i<=20;i++){const p=pol(c,r,a0+(a1-a0)*i/20);ctx.lineTo(X(p.x),Y(p.y))}ctx.fill();ctx.restore()}
+function sq(v,a1,a2,s=.35){const p=pol(v,s,a1),q=pol(v,s,a2),m={x:p.x+q.x-v.x,y:p.y+q.y-v.y};ctx.save();ctx.strokeStyle=DG;ctx.lineWidth=2;ctx.beginPath();[p,m,q].forEach((z,i)=>i?ctx.lineTo(X(z.x),Y(z.y)):ctx.moveTo(X(z.x),Y(z.y)));ctx.stroke();ctx.restore()}
+function compass(){const{c,r,a}=cmp,p=pol(c,r,a),x0=X(c.x),y0=Y(c.y),x1=X(p.x),y1=Y(p.y),dx=x1-x0,dy=y1-y0,d=Math.hypot(dx,dy)||1,L=Math.max(d*.8,120),h=Math.sqrt(Math.max(0,L*L-d*d/4));let nx=dy/d,ny=-dx/d;if(ny>0){nx=-nx;ny=-ny}const hx=(x0+x1)/2+nx*h,hy=(y0+y1)/2+ny*h;
+ctx.save();ctx.lineCap='round';const leg=(ax,ay,col)=>{ctx.strokeStyle='#64748b';ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(hx,hy);ctx.lineTo(ax,ay);ctx.stroke();ctx.strokeStyle=col;ctx.lineWidth=3;ctx.stroke()};leg(x0,y0,'#cbd5e1');leg(x1,y1,'#fde68a');
+const k=(ax,ay,u)=>{const m=Math.hypot(ax-hx,ay-hy);return[ax+(hx-ax)/m*u,ay+(hy-ay)/m*u]};const[qx,qy]=k(x1,y1,26);ctx.strokeStyle='#f97316';ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(qx,qy);ctx.stroke();
+ctx.strokeStyle='#334155';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(hx,hy);ctx.lineTo(hx+nx*26,hy+ny*26);ctx.stroke();ctx.fillStyle='#ec4899';ctx.beginPath();ctx.arc(hx,hy,9,0,7);ctx.fill();ctx.fillStyle='#ef4444';ctx.beginPath();ctx.arc(x0,y0,5,0,7);ctx.fill();ctx.restore()}
+const E=['','⭕','📏','🧭','🧭','➗','🌀','✏️','✅'];
+function TP(r,d,R){const O={x:0,y:0},P={x:d,y:0},M={x:d/2,y:0},q=r*r/d,ay=Math.sqrt(r*r-q*q),A={x:q,y:ay},B={x:q,y:-ay},f=deg(Math.acos(d/2/R)),h=Math.sqrt(R*R-d*d/4),tl=Math.sqrt(d*d-r*r),v=d*d-r*r,m=Math.max(d/2,r)+.8;
+const e=[`With centre O and compass opened to ${r} cm, draw the circle.`,`Mark P so that OP = ${d} cm. Join OP.`,`Open the compass more than half of OP (${R} cm). With O as centre draw arcs above and below OP.`,`Keep the same radius. With P as centre draw arcs above and below to cut the first arcs.`,`Join the two crossing points. This is the perpendicular bisector of OP; it meets OP at M, the midpoint.`,`With M as centre and MO = ${d/2} cm as radius, draw a circle. It cuts the first circle at A and B (angle in a semicircle = 90°).`,`Join PA and PB. These are the required tangents.`,`Check: ∠OAP = 90°. In right ΔOAP, PA² = OP² − OA² = ${d}² − ${r}² = ${v.toFixed(2)}, so PA = √${v} ≈ ${tl.toFixed(2)} cm. PA = PB = ${tl.toFixed(1)} cm 🎉`];
+const ta=[`O-வை மையமாகக் கொண்டு கவராயத்தை ${r} செ.மீ-க்கு விரித்து வட்டம் வரைக.`,`OP = ${d} செ.மீ ஆகுமாறு P-ஐக் குறிக்கவும். OP-ஐ இணைக்கவும்.`,`கவராயத்தை OP-இன் பாதிக்கு மேல் (${R} செ.மீ) விரிக்கவும். O-வை மையமாகக் கொண்டு OP-க்கு மேலும் கீழும் வில் வரைக.`,`அதே ஆரத்துடன் P-ஐ மையமாகக் கொண்டு மேலும் கீழும் வில் வரைந்து முந்தைய வில்களை வெட்டுக.`,`வில்கள் வெட்டும் புள்ளிகளை இணைக்கவும். இது OP-இன் மையக்குத்துக்கோடு; OP-ஐ நடுப்புள்ளி M-இல் சந்திக்கும்.`,`M-ஐ மையமாகவும் MO = ${d/2} செ.மீ-ஐ ஆரமாகவும் கொண்டு வட்டம் வரைக. இது முதல் வட்டத்தை A, B-இல் வெட்டும் (அரைவட்டக் கோணம் = 90°).`,`PA, PB-ஐ இணைக்கவும். இவையே தேவையான தொடுகோடுகள்.`,`சரிபார்த்தல்: ∠OAP = 90°. செங்கோண ΔOAP-இல் PA² = OP² − OA² = ${d}² − ${r}² = ${v.toFixed(2)}; PA = √${v} ≈ ${tl.toFixed(2)} செ.மீ. PA = PB = ${tl.toFixed(1)} செ.மீ 🎉`];
+const F=[(t,c)=>{arc(O,r,0,360,t,G,c);pt(O,'O',-18,-8)},t=>{ln(O,P,t,RD);pt(P,'P',8,-8);if(t>.8){ctx.fillStyle=RD;ctx.font='bold 17px sans-serif';ctx.fillText(d+' cm',X(d/2)-22,Y(0)+22)}},(t,c)=>arcs([[O,R,f-16,f+16],[O,R,-f+16,-f-16]],t,BL,c),(t,c)=>arcs([[P,R,180-f+16,180-f-16],[P,R,180+f-16,180+f+16]],t,OR,c),t=>{ln({x:d/2,y:-h*1.12},{x:d/2,y:h*1.12},t,PK);if(t>.7){pt(M,'M',8,18);sq(M,0,90)}},(t,c)=>{arc(M,d/2,180,540,t,PU,c);if(t>.98){pt(A,'A',8,-8);pt(B,'B',8,20)}},t=>{ln(P,A,t,PU,4.5);ln(P,B,t,PU,4.5)},t=>{ln(O,A,t,DG,2,[6,5]);ln(O,B,t,DG,2,[6,5]);if(t>.7){sq(A,ang(A,O),ang(A,P));sq(B,ang(B,O),ang(B,P));ctx.fillStyle=PU;ctx.font='bold 18px sans-serif';ctx.fillText('PA = '+tl.toFixed(1)+' cm',X((A.x+P.x)/2)+6,Y((A.y+P.y)/2)-10)}}];
+return{bb:[-r-.7,d+1.3,-m,m],S:F.map((f,i)=>({i:E[i+1],t:[e[i],ta[i]],f}))}}
+function P12(r){const O={x:0,y:0},L=pol(O,r,-60),Mm=pol(O,r,40),N=pol(O,r,190),ro=1.3,aNL=ang(N,L),aNM=ang(N,Mm),sN=Math.sign(nrm(aNM-aNL)),aLM=ang(L,Mm),td=30,sL=Math.sign(nrm(td-aLM)),Y2=pol(L,ro,td),Xp=pol(L,ro,aLM),U=pol(N,ro,aNL),V=pol(N,ro,aNM),w=Math.hypot(U.x-V.x,U.y-V.y),aXY=ang(Xp,Y2),Tp=pol(L,3.6,td),Tm=pol(L,3.6,td+180);
+const e=[`With O as centre and compass opened to ${r} cm, draw the circle.`,'Take a point L on the circle. Through L draw any chord LM.','Take a point N on the major arc (different from L and M). Join LN and NM. ∠MNL is the angle in the alternate segment.','With N as centre and a small radius, draw an arc cutting NL at U and NM at V.','Keep the same radius. With L as centre draw an arc cutting LM at X and reaching the tangent side.','Measure UV with the compass. With X as centre and radius UV, cut the arc at Y.','Draw the line through L and Y. TT′ is the tangent at L because ∠TLM = ∠MNL (alternate segment theorem) 🎉'];
+const ta=[`O-வை மையமாகக் கொண்டு கவராயத்தை ${r} செ.மீ-க்கு விரித்து வட்டம் வரைக.`,'வட்டத்தின் மீது புள்ளி L-ஐக் குறிக்கவும். L வழியாக ஏதேனும் ஒரு நாண் LM வரைக.','பெருவில்லின் மீது L, M-இலிருந்து வேறான புள்ளி N-ஐக் குறிக்கவும். LN, NM-ஐ இணைக்கவும். ∠MNL என்பது மாற்றுத் துண்டுக் கோணம்.','N-ஐ மையமாகவும் சிறிய ஆரத்துடனும் NL-ஐ U-விலும் NM-ஐ V-யிலும் வெட்டும் வில் வரைக.','அதே ஆரத்துடன் L-ஐ மையமாகக் கொண்டு LM-ஐ X-இல் வெட்டுமாறு, தொடுகோடு பக்கம் வரை வில் வரைக.','கவராயத்தால் UV-ஐ அளக்கவும். X-ஐ மையமாகவும் UV-ஐ ஆரமாகவும் கொண்டு வில்லை Y-இல் வெட்டுக.','L, Y வழியாகக் கோடு வரைக. ∠TLM = ∠MNL என்பதால் (மாற்றுத் துண்டுக் கோட்பாடு) TT′ தேவையான தொடுகோடு 🎉'];
+const F=[(t,c)=>{arc(O,r,0,360,t,G,c);pt(O,'O',-18,-8)},t=>{ln(L,Mm,t,RD);if(t>.3){pt(L,'L',8,20);pt(Mm,'M',8,-8)}},t=>{ln(N,L,cl(t*2),RD);ln(N,Mm,cl(t*2-1),RD);if(t>.3)pt(N,'N',-20,-6);if(t>.9)wedge(N,.9,aNL,aNL+nrm(aNM-aNL),'rgba(245,158,11,.5)')},(t,c)=>{arc(N,ro,aNL-8*sN,aNM+8*sN,t,BL,c);if(t>.98){pt(U,'',0,0,BL);pt(V,'',0,0,BL)}},(t,c)=>{arc(L,ro,aLM-8*sL,td+8*sL,t,OR,c);if(t>.98)pt(Xp,'X',-18,-4,OR)},(t,c)=>{arc(Xp,w,aXY-20,aXY+20,t,PU,c);if(t>.98)pt(Y2,'Y',6,-8,PU)},t=>{ln(Tm,Tp,t,PU,4.5);if(t>.8){wedge(L,1,aLM,aLM+nrm(td-aLM),'rgba(245,158,11,.5)');pt(Tp,'T',6,-6);pt(Tm,'T′',-24,18)}}];
+return{bb:[-r-1,r+2.1,-r-1.7,r+.8],S:F.map((f,i)=>({i:E[i+1],t:[e[i],ta[i]],f}))}}
+function P429(){const r=3,u=-60,O={x:0,y:0},P=pol(O,r,u),U=pol(P,1.2,u+180),V=pol(P,1.2,u),Z=pol(P,1.6,30),Tp=pol(P,3.2,30),Tm=pol(P,3.2,210),Ex=pol(P,2,u),ic=['⭕','📏','🧭','🧭','✏️'];
+const e=['With O as centre, draw a circle of radius 3 cm.','Take a point P on the circle. Join OP and extend it beyond P.','With P as centre and a small radius, cut the line OP at U and V on both sides of P.','With U and V as centres and a larger radius (2 cm), draw arcs cutting each other at Z.','Join P and Z and extend both ways. TT′ ⟂ OP at P, so TT′ is the tangent at P 🎉'];
+const ta=['O-வை மையமாகக் கொண்டு 3 செ.மீ ஆரமுள்ள வட்டம் வரைக.','வட்டத்தின் மீது P-ஐக் குறிக்கவும். OP-ஐ இணைத்து P-ஐத் தாண்டி நீட்டவும்.','P-ஐ மையமாகக் கொண்டு சிறிய ஆரத்தில் P-இன் இருபுறமும் OP-ஐ U, V-இல் வெட்டுக.','U, V-ஐ மையங்களாகக் கொண்டு பெரிய ஆரத்தில் (2 செ.மீ) வில்கள் வரைந்து Z-இல் வெட்டுக.','PZ-ஐ இருபுறமும் நீட்டவும். TT′ ⟂ OP என்பதால் TT′ புள்ளி P-இல் தொடுகோடு 🎉'];
+const F=[(t,c)=>{arc(O,r,0,360,t,G,c);pt(O,'O',-18,-8)},t=>{ln(O,Ex,t,RD);if(t>.3)pt(P,'P',8,18);if(t>.8){ctx.fillStyle=RD;ctx.font='bold 17px sans-serif';ctx.fillText('3 cm',X(P.x/2)-46,Y(P.y/2))}},(t,c)=>{arcs([[P,1.2,u+180-22,u+180+22],[P,1.2,u-22,u+22]],t,BL,c);if(t>.98){pt(U,'U',-20,6,BL);pt(V,'V',8,18,BL)}},(t,c)=>{arcs([[U,2,ang(U,Z)-18,ang(U,Z)+18],[V,2,ang(V,Z)-18,ang(V,Z)+18]],t,OR,c);if(t>.98)pt(Z,'Z',6,-8,OR)},t=>{ln(Tm,Tp,t,PU,4.5);if(t>.7){sq(P,u+180,30);pt(Tp,'T',6,-6);pt(Tm,'T′',-24,18)}}];
+return{bb:[-3.6,5.2,-5,3.6],S:F.map((f,i)=>({i:ic[i],t:[e[i],ta[i]],f}))}}
+const PR={'4.29':{q:['Example 4.29: Draw a circle of radius 3 cm. Take a point P on this circle and draw a tangent at P.','எடுத்துக்காட்டு 4.29: 3 செ.மீ ஆரமுள்ள வட்டம் வரைக. அதன் மீது புள்ளி P-ஐக் குறித்து P-இல் தொடுகோடு வரைக.'],b:P429},
+'4.30':{q:['Example 4.30: Draw a circle of radius 4 cm. At a point L on it draw a tangent to the circle using the alternate segment.','எடுத்துக்காட்டு 4.30: 4 செ.மீ ஆரமுள்ள வட்டம் வரைக. அதன் மீதுள்ள புள்ளி L-இல் மாற்றுத் துண்டைப் பயன்படுத்தித் தொடுகோடு வரைக.'],b:()=>P12(4)},
+'4.31':{q:['Example 4.31: Draw a circle of diameter 6 cm from a point P, which is 8 cm away from its centre. Draw the two tangents PA and PB to the circle and measure their lengths.','எடுத்துக்காட்டு 4.31: 6 செ.மீ விட்டமுள்ள வட்டம் வரைக. மையத்திலிருந்து 8 செ.மீ தொலைவில் உள்ள புள்ளி P-யிலிருந்து PA, PB தொடுகோடுகள் வரைந்து நீளங்களை அளக்க.'],b:()=>TP(3,8,5)},
+12:{q:['Draw a circle of radius 4.5 cm. Take a point on the circle. Draw the tangent at that point using the alternate segment theorem.','4.5 செ.மீ ஆரமுள்ள வட்டம் வரைக. வட்டத்தின் மீது ஒரு புள்ளியைக் குறித்து, மாற்றுத் துண்டுக் கோட்பாட்டைப் பயன்படுத்தி அப்புள்ளியில் தொடுகோடு வரைக.'],b:()=>P12(4.5)},
+13:{q:['Draw the two tangents from a point which is 10 cm away from the centre of a circle of radius 5 cm. Also, measure the lengths of the tangents.','5 செ.மீ ஆரமுள்ள வட்டத்தின் மையத்திலிருந்து 10 செ.மீ தொலைவில் உள்ள புள்ளியிலிருந்து இரு தொடுகோடுகள் வரைக. தொடுகோடுகளின் நீளங்களையும் அளந்து எழுதுக.'],b:()=>TP(5,10,6)},
+14:{q:['Take a point which is 11 cm away from the centre of a circle of radius 4 cm and draw the two tangents to the circle from that point.','4 செ.மீ ஆரமுள்ள வட்டத்தின் மையத்திலிருந்து 11 செ.மீ தொலைவில் ஒரு புள்ளியைக் குறித்து, அப்புள்ளியிலிருந்து வட்டத்திற்கு இரு தொடுகோடுகள் வரைக.'],b:()=>TP(4,11,7)},
+15:{q:['Draw the two tangents from a point which is 5 cm away from the centre of a circle of diameter 6 cm. Also, measure the lengths of the tangents.','6 செ.மீ விட்டமுள்ள வட்டத்தின் மையத்திலிருந்து 5 செ.மீ தொலைவில் உள்ள புள்ளியிலிருந்து இரு தொடுகோடுகள் வரைக. தொடுகோடுகளின் நீளங்களை அளந்து எழுதுக.'],b:()=>TP(3,5,4)},
+16:{q:['Draw a tangent to the circle from the point P having radius 3.6 cm, and centre at O. Point P is at a distance 7.2 cm from the centre.','O-வை மையமாகக் கொண்ட 3.6 செ.மீ ஆரமுள்ள வட்டத்திற்கு, மையத்திலிருந்து 7.2 செ.மீ தொலைவில் உள்ள புள்ளி P-யிலிருந்து தொடுகோடு வரைக.'],b:()=>TP(3.6,7.2,4.5)}};
+const UI={en:{n:'Next ▶',b:'◀ Back',a:'⏯ Auto',r:'↺ Reset',s:'Step',i:'Tap “Next ▶” to start building the construction!',ti:'Tangent Construction Lab',sub:'10th Standard Maths · Examples 4.29–4.31 · Exercise 4.4 Q12–16',id:'K. SANKAR<small>BT ASSISTANT · GHSS KANIYAMBADI · VELLORE DIST</small>',mq:'🌟 K. SANKAR · BT ASSISTANT · GHSS KANIYAMBADI · VELLORE DIST 🌟 — 10th Standard Mathematics · Geometry · Construction of Tangents ✨ Learn it, draw it, enjoy it! ✨'},
+ta:{n:'அடுத்து ▶',b:'◀ பின்',a:'⏯ தானியங்கி',r:'↺ மீளமை',s:'படி',i:'வரைபடத்தைத் தொடங்க “அடுத்து ▶” தட்டவும்!',ti:'தொடுகோடு வரை ஆய்வகம்',sub:'10-ஆம் வகுப்பு கணிதம் · எடுத்துக்காட்டு 4.29–4.31 · பயிற்சி 4.4 வினா 12–16',id:'கு.சங்கர்<small>கணித பட்டதாரி ஆசிரியர் · அ.மே.நி.பள்ளி, கணியம்பாடி · வேலூர் மாவட்டம்</small>',mq:'🌟 கு.சங்கர் · கணித பட்டதாரி ஆசிரியர் · அ.மே.நி.பள்ளி, கணியம்பாடி · வேலூர் மாவட்டம் 🌟 — 10-ஆம் வகுப்பு கணிதம் · வடிவியல் · தொடுகோடு வரைதல் ✨ கற்போம், வரைவோம், மகிழ்வோம்! ✨'}};
+let cur;
+function load(){cancelAnimationFrame(raf);playing=false;cur=PR[pk].b();bb=cur.bb;si=-1;t=1;ui();draw()}
+function ui(){const u=UI[lang],k=lang=='en'?0:1;document.documentElement.lang=lang=='en'?'en':'ta';$('ti').textContent=u.ti;$('sub').textContent=u.sub;$('mq').textContent=u.mq;$('idc').innerHTML=u.id;$('bn').textContent=u.n;$('bb').textContent=u.b;$('ba').textContent=playing?'⏸':u.a;$('br').textContent=u.r;$('q').innerHTML='<b>'+(pk<12?'Ex ':'Q')+pk+'.</b> '+PR[pk].q[k];
+$('ex').innerHTML=si<0?u.i:'<b>'+cur.S[si].i+' '+u.s+' '+(si+1)+'/'+cur.S.length+'</b><br>'+cur.S[si].t[k];
+$('dots').innerHTML=cur.S.map((_,i)=>'<i class="'+(i==si?'on':i<si?'dn':'')+'"></i>').join('');
+document.querySelectorAll('#lg button').forEach(b=>b.classList.toggle('on',b.dataset.l==lang));document.querySelectorAll('#tb button').forEach(b=>b.classList.toggle('on',b.dataset.p==pk))}
+function size(){W=cv.parentElement.clientWidth;H=Math.min(Math.round(W*1.05),520);const d=devicePixelRatio||1;cv.width=W*d;cv.height=H*d;cv.style.height=H+'px';ctx.setTransform(d,0,0,d,0,0);draw()}
+function draw(){if(!cur)return;ctx.clearRect(0,0,W,H);view();cmp=null;ctx.fillStyle='#fffdf3';ctx.fillRect(0,0,W,H);ctx.strokeStyle='rgba(99,102,241,.08)';ctx.lineWidth=1;for(let x=0;x<W;x+=S/2){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}for(let y=0;y<H;y+=S/2){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+const e=t<.5?2*t*t:1-2*(1-t)*(1-t);for(let i=0;i<=si;i++)cur.S[i].f(i<si?1:e,i==si);if(cmp)compass()}
+function go(){cancelAnimationFrame(raf);const t0=performance.now();const fr=n=>{t=cl((n-t0)/2600);draw();if(t<1)raf=requestAnimationFrame(fr);else if(playing){if(si<cur.S.length-1)setTimeout(()=>playing&&next(),1200);else{playing=false;ui()}}};raf=requestAnimationFrame(fr)}
+function next(){if(si<cur.S.length-1){si++;ui();go()}else{playing=false;ui()}}
+$('bn').onclick=()=>{playing=false;if(t<1){cancelAnimationFrame(raf);t=1;draw()}else next();ui()};
+$('bb').onclick=()=>{playing=false;cancelAnimationFrame(raf);if(si>-1)si--;t=1;ui();draw()};
+$('br').onclick=()=>load();
+$('ba').onclick=()=>{playing=!playing;if(playing){if(si>=cur.S.length-1){si=-1}t=1;next()}ui()};
+document.querySelectorAll('#lg button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;ui()});
+$('tb').innerHTML=['4.29','4.30','4.31','12','13','14','15','16'].map(k=>'<button data-p="'+k+'">'+(k<12?'Ex ':'Q')+k+'</button>').join('');
+document.querySelectorAll('#tb button').forEach(b=>b.onclick=()=>{pk=b.dataset.p;load()});
+addEventListener('resize',size);size();load();
+</script></body></html>

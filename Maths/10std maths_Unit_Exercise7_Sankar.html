@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unit Exercise 7 - K. Sankar</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,"Noto Sans Tamil",Latha,sans-serif;background:linear-gradient(135deg,#065f46,#1d4ed8,#a21caf) #1e3a8a;color:#1f2340;line-height:1.6}
+.mq{overflow:hidden;white-space:nowrap;background:#111b4d;color:#fde047;font-weight:700;padding:8px 0}
+.mq span{display:inline-block;padding-left:100%;animation:mq 60s linear infinite}
+.mq.b{background:#9d174d;color:#fff}.mq.b span{animation-duration:70s}
+@keyframes mq{to{transform:translateX(-100%)}}
+header{text-align:center;color:#fff;padding:12px}h1{font-size:1.3rem}
+.id{display:inline-block;background:#fff;color:#4f1d96;border:3px solid #fde047;border-radius:16px;padding:6px 14px;font-size:.85rem;margin-top:6px}
+main{max-width:900px;margin:auto;padding:0 10px 14px}
+.row{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}
+button{border:0;border-radius:20px;padding:9px 14px;font-weight:700;cursor:pointer;color:#fff;background:#2563eb;font-size:.9rem;font-family:inherit}
+#tabs button{background:#fff;color:#4f1d96}#tabs button.on{background:#fde047}
+.card{background:#fff;border-radius:18px;padding:12px;margin:10px 0;box-shadow:0 8px 24px #0004}
+h2{color:#be185d;font-size:1.05rem}
+canvas{width:100%;display:block;border-radius:12px;touch-action:pan-y;cursor:grab}
+.step{border-left:6px solid;border-radius:10px;padding:8px 10px;margin:8px 0;animation:in .5s;cursor:pointer}
+@keyframes in{from{opacity:0;transform:translateX(-30px)}}
+.w{font-weight:600;background:#fff;border-radius:8px;padding:6px;margin-top:4px;overflow-x:auto;line-height:2.4}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.3;margin:0 3px}
+.fr span:first-child{border-bottom:2px solid;padding:0 4px}
+.tip{background:#fef9c3;border:2px dashed #ca8a04;border-radius:10px;padding:8px;margin-top:8px}
+input{padding:8px;border-radius:10px;border:2px solid #7c3aed;width:130px;font-size:1rem}
+table{width:100%;border-collapse:collapse;font-size:.85rem}td,th{border:1px solid #c4b5fd;padding:5px;text-align:center}th{background:#ede9fe}
+.f{position:fixed;top:-10px;width:9px;height:14px;animation:fall 2.5s linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+</style></head><body>
+<div class="mq"><span>🏫 GHSS KANIYAMBADI VELLORE DIST ★ K. SANKAR, BT ASSISTANT ★ 10th Maths · Mensuration · Unit Exercise 7 🧊</span></div>
+<header><h1 id="h1"></h1><div class="id"><b>K. Sankar</b>, BT Assistant · <b>கு.சங்கர்</b>, பட்டதாரி ஆசிரியர்<br>GHSS Kaniyambadi, Vellore Dist</div></header>
+<main>
+<div class="row"><button id="en">English Medium</button><button id="ta">தமிழ் வழி</button></div>
+<div class="row" id="tabs"></div>
+<div class="card"><h2 id="title"></h2><p id="q"></p></div>
+<div class="card"><canvas id="cv"></canvas><p id="drag" style="text-align:center;font-size:.8rem;color:#64748b"></p>
+<div class="row"><button id="sep" style="background:#7c3aed"></button><button id="spin" style="background:#0891b2"></button></div></div>
+<div class="card"><h2 id="th"></h2><div id="sol"></div><div class="row"><button id="next" style="background:#059669"></button><button id="all" style="background:#ea580c"></button></div><div class="tip" id="tip" hidden></div></div>
+<div class="card" style="text-align:center"><h2 id="yh"></h2><p id="ask"></p><div class="row"><input type="number" step="any" id="ans"><button id="chk"></button></div><p id="fb"></p></div>
+<div class="card"><h2 id="fh"></h2><div id="ft"></div></div>
+</main>
+<div class="mq b"><span>🌟 அரசு மேல்நிலைப் பள்ளி, கணியம்பாடி, வேலூர் மாவட்டம் ★ கு.சங்கர், பட்டதாரி ஆசிரியர் ★ கணிதம் கற்போம், மகிழ்வோம்! 🌟</span></div>
+<script>
+const F=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`,pi=F("22","7");
+const N=36,ang=i=>i*2*Math.PI/N;
+function rev(prof){const q=[];for(let j=0;j<prof.length-1;j++)for(let i=0;i<N;i++){const p=(k,m)=>[prof[m][0]*Math.cos(ang(k)),prof[m][1],prof[m][0]*Math.sin(ang(k))];q.push([p(i,j),p(i+1,j),p(i+1,j+1),p(i,j+1)])}return q}
+const cyl=(r,a,b)=>rev([[r,a],[r,b]]),cone=(r,base,tip)=>rev([[r,base],[0,tip]]),dome=(r,c,s)=>rev([...Array(9)].map((_,k)=>[r*Math.cos(k*Math.PI/16),c+s*r*Math.sin(k*Math.PI/16)]));
+const RED="244,63,94",BLUE="14,165,233",GREEN="34,197,94",GOLD="245,158,11",VIO="139,92,246";
+const part=(id,col,q,lift=0,al=.75)=>({id,col,q,lift,al});
+const st=(en,ta,w,h)=>[[en,ta],w,h];
+const P=[
+{n:["Q1","வி1"],t:["Fountain pen ink","மை நிரப்பும் பேனா"],
+q:["The barrel of a fountain pen, cylindrical in shape, is 7 cm long and 5 mm in diameter. A full barrel of ink is used for writing 330 words on average. How many words can be written using a bottle containing one fifth of a litre of ink?","உருளை வடிவப் பேனாவின் குழாய் 7 செ.மீ நீளமும் 5 மி.மீ விட்டமும் கொண்டது. ஒரு குழாய் நிறைய மை சராசரியாக 330 சொற்கள் எழுதப் பயன்படும். 1/5 லிட்டர் மை உள்ள புட்டியால் எத்தனை சொற்கள் எழுதலாம்?"],
+parts:()=>[part("cy",GOLD,cyl(2.5,0,70)),part("cap",RED,cone(2.5,70,80),6)],lab:[[35,"l = 70 mm"],[5,"r = 2.5 mm"]],
+s:[st("First make all units equal. Work in cm. Radius = half of 5 mm = 2.5 mm = 0.25 cm.","முதலில் அலகுகளை ஒன்றாக்குவோம். செ.மீ-ல் வேலை செய்வோம். ஆரம் = 5 மி.மீ-ல் பாதி = 0.25 செ.மீ.","r = 0.25 cm, h = 7 cm"),
+st("Ink in one barrel = volume of the cylinder.","ஒரு குழாய் மை = உருளையின் கனஅளவு.",`πr²h = ${pi} × 0.25 × 0.25 × 7 = 1.375 cm³`,"cy"),
+st("1 litre = 1000 cm³. So one fifth of a litre is 200 cm³.","1 லிட்டர் = 1000 செ.மீ³. எனவே 1/5 லிட்டர் = 200 செ.மீ³.",`${F("1","5")} × 1000 = 200 cm³`),
+st("How many barrels can the bottle fill?","புட்டியால் எத்தனை குழாய்கள் நிரப்பலாம்?",`${F("200","1.375")} = ${F("1600","11")} barrels`),
+st("Each barrel writes 330 words. Multiply.","ஒரு குழாய்க்கு 330 சொற்கள். பெருக்குக.",`${F("1600","11")} × 330 = <b>48000 words</b>`)],
+tip:["Convert litre to cm³ first: 1 L = 1000 cm³.","முதலில் லிட்டரை செ.மீ³-ஆக மாற்றுக: 1 L = 1000 செ.மீ³."],ans:48000,u:["Number of words","சொற்களின் எண்ணிக்கை"]},
+{n:["Q2","வி2"],t:["Emptying the tank","தொட்டியைக் காலி செய்தல்"],
+q:["A hemispherical tank of radius 1.75 m is full of water. A pipe empties it at 7 litre per second. How much time will it take to empty the tank completely?","1.75 மீ ஆரமுள்ள அரைக்கோள வடிவத் தொட்டி நீர் நிரம்பியுள்ளது. ஒரு குழாய் வினாடிக்கு 7 லிட்டர் வீதம் நீரை வெளியேற்றுகிறது. தொட்டி முழுவதும் காலியாக எவ்வளவு நேரம் ஆகும்?"],
+parts:()=>[part("he",BLUE,dome(1.75,1.75,-1),0,.45),part("wa",VIO,dome(1.65,1.75,-1),0,.7)],lab:[[1.4,"r = 1.75 m"]],
+s:[st("Capacity of the tank = volume of the hemisphere.","தொட்டியின் கொள்ளளவு = அரைக்கோளத்தின் கனஅளவு.",`V = ${F("2","3")}πr³`,"he"),
+st("Substitute r = 1.75 m.","r = 1.75 மீ எனப் பிரதியிடுக.",`${F("2","3")} × ${pi} × 1.75³ = 11.229 m³`,"wa"),
+st("1 m³ = 1000 litres. Convert to litres.","1 மீ³ = 1000 லிட்டர். லிட்டராக மாற்றுக.","11.229 × 1000 = 11229.17 litres"),
+st("Time = quantity ÷ rate.","நேரம் = அளவு ÷ வீதம்.",`${F("11229.17","7")} = <b>1604.17 seconds</b>`),
+st("In minutes: 1604.17 ÷ 60 ≈ 26.7 minutes (about 26 min 44 s).","நிமிடங்களில்: 1604.17 ÷ 60 ≈ 26.7 நிமிடம் (சுமார் 26 நி 44 வி).","≈ 26 min 44 s")],
+tip:["m³ → litre: multiply by 1000.","மீ³ → லிட்டர்: 1000 ஆல் பெருக்குக."],ans:1604.17,u:["Time (seconds)","நேரம் (வினாடி)"]},
+{n:["Q3","வி3"],t:["Biggest cone in a hemisphere","அரைக்கோளத்தில் பெரிய கூம்பு"],
+q:["Find the maximum volume of a cone that can be carved out of a solid hemisphere of radius r units.","r அலகு ஆரமுள்ள திண்ம அரைக்கோளத்திலிருந்து குடைந்தெடுக்கக்கூடிய கூம்பின் பெருமக் கனஅளவைக் காண்க."],
+parts:()=>[part("he",BLUE,dome(5,0,1),0,.3),part("co",RED,cone(5,0,5),7,.85)],lab:[[2.5,"h = r"],[0,"r"]],
+s:[st("The biggest cone sits on the flat face of the hemisphere with its tip at the top.","மிகப்பெரிய கூம்பு, அரைக்கோளத்தின் தட்டை முகத்தின் மீது நுனி மேலே இருக்குமாறு அமையும்.","Press 'Separate parts' to see it","co"),
+st("Its base radius equals the hemisphere's radius.","அடிப்பக்க ஆரம் = அரைக்கோள ஆரம்.","cone radius = r"),
+st("Its height equals the radius too (tip touches the top).","உயரமும் ஆரத்திற்குச் சமம் (நுனி உச்சியைத் தொடும்).","cone height h = r"),
+st("Use the cone volume formula.","கூம்பின் கனஅளவுச் சூத்திரம்.",`V = ${F("1","3")}πr²h = ${F("1","3")}πr²(r)`),
+st("Simplify.","சுருக்குக.",`<b>V = ${F("πr³","3")} cu. units</b>`)],
+tip:["Note: this is exactly half of the hemisphere's volume (2πr³/3).","கவனிக்க: இது அரைக்கோளக் கனஅளவின் (2πr³/3) சரிபாதி."],ans:28.29,u:["If r = 3 cm, volume (cm³, π = 22/7)","r = 3 செ.மீ எனில் கனஅளவு (செ.மீ³, π = 22/7)"]},
+{n:["Q4","வி4"],t:["Oil funnel","எண்ணெய்ப் புனல்"],
+q:["An oil funnel of tin sheet consists of a cylindrical portion 10 cm long attached to a frustum of a cone. The total height is 22 cm, the diameter of the cylindrical portion is 8 cm and the diameter of the top of the funnel is 18 cm. Find the area of tin sheet required.","தகரத்தாலான எண்ணெய்ப் புனல், 10 செ.மீ நீளமுள்ள உருளையுடன் இணைந்த கூம்பின் இடைக்கண்ட வடிவில் உள்ளது. மொத்த உயரம் 22 செ.மீ, உருளையின் விட்டம் 8 செ.மீ, புனலின் மேற்புற விட்டம் 18 செ.மீ எனில், தேவையான தகரத்தின் பரப்பைக் காண்க."],
+parts:()=>[part("cy",BLUE,cyl(4,0,10)),part("fr",GOLD,rev([[4,10],[9,22]]),6)],lab:[[5,"h₂ = 10 cm"],[16,"h₁ = 12 cm"],[22.5,"R = 9"],[10,"r = 4"]],
+s:[st("Radii are half of the diameters.","ஆரம் = விட்டத்தில் பாதி.","r = 4 cm, R = 9 cm, h₂ = 10 cm"),
+st("Height of the frustum = total − cylinder.","இடைக்கண்ட உயரம் = மொத்தம் − உருளை.","h₁ = 22 − 10 = 12 cm","fr"),
+st("Slant height of the frustum.","இடைக்கண்டத்தின் சாயுயரம்.","l = √((R−r)² + h₁²) = √(25 + 144) = √169 = <b>13 cm</b>","fr"),
+st("A funnel has no lids, so tin sheet = curved areas only.","புனலுக்கு மூடிகள் இல்லை; தகரம் = வளைபரப்புகள் மட்டும்.","Area = 2πrh₂ + π(R + r)l","cy"),
+st("Substitute.","பிரதியிடுக.","= π[(2×4×10) + (13×13)] = π[80 + 169] = 249π"),
+st("Multiply by 22/7.","22/7 ஆல் பெருக்குக.",`${pi} × 249 = <b>782.57 cm²</b>`)],
+tip:["Slant height uses (R − r), not (R + r).","சாயுயரத்தில் (R − r) பயன்படுத்துக; (R + r) அல்ல."],ans:782.57,u:["Tin sheet area (cm²)","தகரப் பரப்பு (செ.மீ²)"]},
+{n:["Q5","வி5"],t:["Melting coins","நாணயங்களை உருக்குதல்"],
+q:["Find the number of coins, 1.5 cm in diameter and 2 mm thick, to be melted to form a right circular cylinder of height 10 cm and diameter 4.5 cm.","1.5 செ.மீ விட்டமும் 2 மி.மீ தடிமனும் கொண்ட எத்தனை நாணயங்களை உருக்கினால் 10 செ.மீ உயரமும் 4.5 செ.மீ விட்டமும் உள்ள நேர்வட்ட உருளை கிடைக்கும்?"],
+parts:()=>[part("cy",BLUE,cyl(2.25,0,10),0,.6),part("coin",GOLD,[...cyl(.75,0,.2),...cone(.75,.2,.2)],12,.95)],lab:[[5,"h = 10 cm"],[0,"R = 2.25"]],
+s:[st("Melting does not change the volume. So: n × (volume of one coin) = volume of the big cylinder.","உருக்கும்போது கனஅளவு மாறாது. n × (ஒரு நாணயக் கனஅளவு) = பெரிய உருளையின் கனஅளவு.","n × V(coin) = V(cylinder)"),
+st("A coin is a very short cylinder. Convert 2 mm = 0.2 cm. Radius = 0.75 cm.","நாணயம் மிகக் குட்டை உருளை. 2 மி.மீ = 0.2 செ.மீ. ஆரம் = 0.75 செ.மீ.","r = 0.75 cm, h = 0.2 cm","coin"),
+st("The big cylinder: R = 4.5 ÷ 2 = 2.25 cm, H = 10 cm.","பெரிய உருளை: R = 4.5 ÷ 2 = 2.25 செ.மீ, H = 10 செ.மீ.","R = 2.25 cm, H = 10 cm","cy"),
+st("Write the equation. π cancels on both sides.","சமன்பாடு எழுதுக. இருபுறமும் π நீங்கும்.",`n × π(0.75)²(0.2) = π(2.25)²(10)`),
+st("Make n the subject.","n-ஐத் தனியாக்குக.",`n = ${F("2.25 × 2.25 × 10","0.75 × 0.75 × 0.2")} = ${F("50.625","0.1125")}`),
+st("Divide.","வகுக்க.","<b>n = 450 coins</b>")],
+tip:["Shortcut: 2.25 = 3 × 0.75, so the ratio is 3 × 3 × 50 = 450.","குறுக்குவழி: 2.25 = 3 × 0.75; எனவே 3 × 3 × 50 = 450."],ans:450,u:["Number of coins","நாணயங்களின் எண்ணிக்கை"]},
+{n:["Q6","வி6"],t:["Hollow cylinder recast","உள்ளீடற்ற உருளை உருக்கம்"],
+q:["A hollow metallic cylinder whose external radius is 4.3 cm and internal radius is 1.1 cm and whole length is 4 cm is melted and recast into a solid cylinder of 12 cm long. Find the diameter of the solid cylinder.","வெளிஆரம் 4.3 செ.மீ, உள்ஆரம் 1.1 செ.மீ, நீளம் 4 செ.மீ கொண்ட உள்ளீடற்ற உலோக உருளை உருக்கி 12 செ.மீ நீளமுள்ள திண்ம உருளையாக மாற்றப்படுகிறது. திண்ம உருளையின் விட்டம் காண்க."],
+parts:()=>[part("out",BLUE,cyl(4.3,0,4),0,.6),part("in",RED,cyl(1.1,0,4),0,.9)],lab:[[2,"h = 4 cm"],[4.3,"R = 4.3"]],
+s:[st("Volume stays the same after melting.","உருக்கிய பின் கனஅளவு மாறாது.","V(hollow) = V(solid)"),
+st("Hollow cylinder volume = outer cylinder − inner empty cylinder.","உள்ளீடற்ற உருளையின் கனஅளவு = வெளி உருளை − உள் வெற்றிடம்.","πR²h − πr²h = π(R² − r²)h","out"),
+st("Substitute R = 4.3, r = 1.1, h = 4.","பிரதியிடுக.","π(18.49 − 1.21)(4) = π × 17.28 × 4 = 69.12π","in"),
+st("Solid cylinder of length 12 and unknown radius x.","12 செ.மீ நீளமும் x ஆரமும் கொண்ட திண்ம உருளை.","πx² × 12 = 69.12π"),
+st("Solve for x².","x²-ஐக் காண்க.",`x² = ${F("69.12","12")} = 5.76 ⇒ x = 2.4 cm`),
+st("The question asks for the diameter.","விட்டம் கேட்கப்பட்டுள்ளது.","d = 2 × 2.4 = <b>4.8 cm</b>")],
+tip:["Do not stop at the radius 2.4. Double it.","ஆரம் 2.4-இல் நிறுத்தாதீர்; இரு மடங்காக்குக."],ans:4.8,u:["Diameter (cm)","விட்டம் (செ.மீ)"]},
+{n:["Q7","வி7"],t:["Painting a frustum","இடைக்கண்டத்திற்கு வண்ணம்"],
+q:["The slant height of a frustum of a cone is 4 m and the perimeters of its circular ends are 18 m and 16 m. Find the cost of painting its curved surface at ₹100 per sq. m.","ஒரு கூம்பின் இடைக்கண்டத்தின் சாயுயரம் 4 மீ; வட்ட முனைகளின் சுற்றளவுகள் 18 மீ, 16 மீ. வளைபரப்புக்கு ச.மீ-க்கு ₹100 வீதம் வண்ணம் பூசச் செலவு காண்க."],
+parts:()=>[part("fr",GOLD,rev([[2.546,0],[2.865,3.987]]))],lab:[[2,"l = 4 m"],[4,"2πR = 18"],[0,"2πr = 16"]],
+s:[st("Perimeters are given, not radii: 2πR = 18 and 2πr = 16.","ஆரங்கள் அல்ல, சுற்றளவுகள் கொடுக்கப்பட்டுள்ளன: 2πR = 18, 2πr = 16.","2πR = 18, 2πr = 16, l = 4","fr"),
+st("Curved surface area = π(R + r)l. Rewrite it using perimeters.","வளைபரப்பு = π(R + r)l. சுற்றளவுகளால் எழுதுக.",`π(R + r)l = ${F("1","2")}(2πR + 2πr) × l`),
+st("Substitute the perimeters. No need to find R and r!","சுற்றளவுகளைப் பிரதியிடுக. R, r காணத் தேவையில்லை!",`${F("1","2")} × (18 + 16) × 4`),
+st("Multiply.","பெருக்குக.",`${F("1","2")} × 34 × 4 = <b>68 m²</b>`),
+st("Cost = area × rate.","செலவு = பரப்பு × வீதம்.","68 × 100 = <b>₹ 6800</b>")],
+tip:["Half of (sum of perimeters) × slant height.","(சுற்றளவுகளின் கூடுதல்)/2 × சாயுயரம்."],ans:6800,u:["Cost (₹)","செலவு (₹)"]},
+{n:["Q8","வி8"],t:["Hollow hemispherical bowl","உள்ளீடற்ற அரைக்கோளக் கிண்ணம்"],
+q:["A hemispherical hollow bowl has material of volume 436π/3 cubic cm. Its external diameter is 14 cm. Find its thickness.","ஓர் உள்ளீடற்ற அரைக்கோளக் கிண்ணத்தின் பொருளின் கனஅளவு 436π/3 க.செ.மீ. அதன் வெளிவிட்டம் 14 செ.மீ எனில், அதன் தடிமனைக் காண்க."],
+parts:()=>[part("out",BLUE,dome(7,7,-1),0,.5),part("in",RED,dome(5,7,-1),0,.85)],lab:[[3,"R = 7 cm"],[5,"r = ?"]],
+s:[st("External radius R = 14 ÷ 2 = 7 cm. Let the inner radius be r.","வெளிஆரம் R = 14 ÷ 2 = 7 செ.மீ. உள்ஆரம் r என்க.","R = 7 cm","out"),
+st("Material = outer hemisphere − inner hemisphere.","பொருள் = வெளி அரைக்கோளம் − உள் அரைக்கோளம்.",`${F("2","3")}π(R³ − r³) = ${F("436π","3")}`,"in"),
+st("Cancel π/3 on both sides.","இருபுறமும் π/3 நீக்குக.","2(343 − r³) = 436"),
+st("Divide by 2.","2 ஆல் வகுக்க.","343 − r³ = 218 ⇒ r³ = 125"),
+st("Cube root.","கனமூலம்.","r = 5 cm"),
+st("Thickness = R − r.","தடிமன் = R − r.","7 − 5 = <b>2 cm</b>")],
+tip:["Thickness is the difference of the radii.","தடிமன் = ஆரங்களின் வேறுபாடு."],ans:2,u:["Thickness (cm)","தடிமன் (செ.மீ)"]},
+{n:["Q9","வி9"],t:["Slant height of a cone","கூம்பின் சாயுயரம்"],
+q:["The volume of a cone is 1005 5/7 cu. cm. The area of its base is 201 1/7 sq. cm. Find the slant height of the cone.","ஒரு கூம்பின் கனஅளவு 1005 5/7 க.செ.மீ. அதன் அடிப்பரப்பு 201 1/7 ச.செ.மீ. கூம்பின் சாயுயரம் காண்க."],
+parts:()=>[part("co",RED,cone(8,0,15),0,.8)],lab:[[7,"h = 15 cm"],[0,"r = 8 cm"]],
+s:[st("Convert mixed fractions to improper fractions.","கலப்பு பின்னங்களைத் தகாப் பின்னங்களாக்குக.",`V = 1005${F("5","7")} = ${F("7040","7")},  πr² = 201${F("1","7")} = ${F("1408","7")}`),
+st("Find r from the base area.","அடிப்பரப்பிலிருந்து r காண்க.",`${pi}r² = ${F("1408","7")} ⇒ r² = 64 ⇒ <b>r = 8 cm</b>`,"co"),
+st("V = ⅓ × (base area) × h, so h = 3V ÷ base area.","V = ⅓ × அடிப்பரப்பு × h; எனவே h = 3V ÷ அடிப்பரப்பு.",`h = ${F("3 × 7040/7","1408/7")} = 3 × 5 = <b>15 cm</b>`),
+st("Now the slant height by Pythagoras.","பித்தகோரஸ் மூலம் சாயுயரம்.","l = √(r² + h²) = √(64 + 225) = √289"),
+st("Square root.","வர்க்கமூலம்.","<b>l = 17 cm</b>")],
+tip:["(8, 15, 17) is a Pythagorean triple.","(8, 15, 17) ஒரு பித்தகோரியன் மும்மை."],ans:17,u:["Slant height (cm)","சாயுயரம் (செ.மீ)"]},
+{n:["Q10","வி10"],t:["Sector rolled into a cone","வட்டக்கோணப்பகுதி → கூம்பு"],
+q:["A metallic sheet in the form of a sector of a circle of radius 21 cm has central angle 216°. The sector is made into a cone by bringing the bounding radii together. Find the volume of the cone formed.","21 செ.மீ ஆரமும் 216° மையக்கோணமும் கொண்ட வட்டக்கோணப்பகுதி வடிவ உலோகத்தகடு, எல்லை ஆரங்களை இணைத்துக் கூம்பாக்கப்படுகிறது. உருவாகும் கூம்பின் கனஅளவு காண்க."],
+parts:()=>[part("co",RED,cone(12.6,0,16.8),0,.8)],lab:[[8,"h = 16.8 cm"],[0,"r = 12.6 cm"]],
+s:[st("The radius of the sector becomes the slant height of the cone, and the arc becomes the base circle.","வட்டக்கோணப்பகுதியின் ஆரம் கூம்பின் சாயுயரமாகும்; வில் அடிவட்டச் சுற்றாகும்.","l = 21 cm","co"),
+st("Length of the arc = (θ/360) × 2πl.","வில்லின் நீளம் = (θ/360) × 2πl.",`${F("216","360")} × 2π × 21 = 25.2π`),
+st("This arc equals the base circumference 2πr.","இவ்வில் அடிச்சுற்று 2πr-க்குச் சமம்.",`2πr = 25.2π ⇒ <b>r = 12.6 cm</b>`),
+st("Height by Pythagoras.","பித்தகோரஸ் மூலம் உயரம்.","h = √(l² − r²) = √(441 − 158.76) = √282.24 = <b>16.8 cm</b>"),
+st("Volume of the cone.","கூம்பின் கனஅளவு.",`${F("1","3")}πr²h = ${F("1","3")} × ${pi} × 158.76 × 16.8`),
+st("Calculate.","கணக்கிடுக.","= <b>2794.18 cm³</b>")],
+tip:["Short way: r = (216/360) × 21 = 12.6.","குறுக்குவழி: r = (216/360) × 21 = 12.6."],ans:2794.18,u:["Volume (cm³)","கனஅளவு (செ.மீ³)"]}
+];
+
+const $=i=>document.getElementById(i),cv=$('cv'),c=cv.getContext('2d'),cols=["#2563eb","#7c3aed","#db2777","#ea580c","#059669","#0891b2"];
+let lang=0,cur=0,shown=0,hi=null,W,H,parts,yaw=.6,sep=0,sepTo=0,spin=true,drag=null,t0=0,last=0;
+const L=a=>a[lang];
+const U=s=>lang?s.replace(/cm³/g,"செ.மீ³").replace(/cm²/g,"செ.மீ²").replace(/mm³/g,"மி.மீ³").replace(/m³/g,"மீ³").replace(/m²/g,"மீ²").replace(/\bcm\b/g,"செ.மீ").replace(/\bmm\b/g,"மி.மீ").replace(/\bm\b/g,"மீ").replace(/sq\. units/g,"ச.அலகுகள்").replace(/litres?/g,"லிட்டர்").replace(/seconds/g,"வினாடி").replace(/words/g,"சொற்கள்").replace(/barrels/g,"குழாய்கள்").replace(/coins/g,"நாணயங்கள்").replace(/cu\. units/g,"க.அலகுகள்").replace(/Water out/,"வெளியேறும் நீர்").replace(/Volume/g,"கனஅளவு").replace(/Area/g,"பரப்பு").replace(/\(cylinder\)/g,"(உருளை)").replace(/\(cone\)/g,"(கூம்பு)").replace(/\(hemisphere\)/g,"(அரைக்கோளம்)").replace(/side/g,"பக்கம்"):s;
+function size(){W=cv.clientWidth;H=Math.max(320,Math.min(440,W*.85));const r=devicePixelRatio||1;cv.width=W*r;cv.height=H*r;cv.style.height=H+"px";c.setTransform(r,0,0,r,0,0)}
+function draw(now){requestAnimationFrame(draw);const dt=last?Math.min(.05,(now-last)/1000):0;last=now;if(!parts)return;
+ if(spin&&drag===null)yaw+=dt*.5;sep+=(sepTo-sep)*Math.min(1,dt*4);
+ const p=P[cur],T=(now-t0)/1000,tilt=.36,ct=Math.cos(tilt),stn=Math.sin(tilt);
+ let r=0,lo=1e9,hiY=-1e9;parts.forEach(a=>a.q.forEach(q=>q.forEach(v=>{r=Math.max(r,Math.hypot(v[0],v[2]));lo=Math.min(lo,v[1],v[1]+a.lift);hiY=Math.max(hiY,v[1],v[1]+a.lift)})));
+ if(p.dip)hiY=34;
+ const s=Math.min((W-170)/(2*r),(H-50)/((hiY-lo)*ct+2*r*stn)),mid=(lo+hiY)/2,cx=(W-80)/2,cy=H/2;
+ const proj=v=>{const x=v[0]*Math.cos(yaw)-v[2]*Math.sin(yaw),z=v[0]*Math.sin(yaw)+v[2]*Math.cos(yaw),y=v[1]-mid;return[cx+x*s,cy-(y*ct-z*stn)*s,z*ct+y*stn]};
+ const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,"#e0f2fe");g.addColorStop(1,"#fdf4ff");c.fillStyle=g;c.fillRect(0,0,W,H);
+ /* Q4: lower the solid into the tank */
+ const dip=p.dip?Math.max(0,1-Math.max(0,T-1)/4):0;
+ const faces=[];parts.forEach(a=>{const off=p.dip?(a.id=="tank"?0:Math.max(dip*16,sep*16)):a.lift*sep;
+  a.q.forEach(q=>{const pts=q.map(v=>proj([v[0],v[1]+off,v[2]]));const A=q[0],B=q[1],C=q[2],D=q[3],u=[C[0]-A[0],C[1]-A[1],C[2]-A[2]],w=[D[0]-B[0],D[1]-B[1],D[2]-B[2]],n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]],len=Math.hypot(...n)||1,nx=(n[0]*Math.cos(yaw)-n[2]*Math.sin(yaw))/len;
+   faces.push({pts,z:pts.reduce((m,v)=>m+v[2],0)/4,a,light:.72+.28*Math.abs(nx*.8+n[1]/len*.5)})})});
+ faces.sort((a,b)=>a.z-b.z).forEach(f=>{const on=hi==f.a.id,dim=hi&&!on,col=f.a.col.split(",").map(v=>Math.min(255,v*f.light|0));
+  c.beginPath();f.pts.forEach((v,i)=>c[i?'lineTo':'moveTo'](v[0],v[1]));c.closePath();c.fillStyle=`rgba(${col},${dim?f.a.al*.3:on?Math.min(1,f.a.al+.15+.1*Math.sin(now/200)):f.a.al})`;c.fill();
+  c.strokeStyle=`rgba(${col},${f.a.al*.35})`;c.lineWidth=.6;c.stroke()});
+ if(p.dip){const out=1-dip,topY=proj([0,18,0])[1];if(out>0&&out<1)for(let i=0;i<14;i++){const k=(now/700+i/14)%1,side=i%2?1:-1;c.beginPath();c.fillStyle="#0ea5e9";c.arc(cx+side*(r*s+6+k*18),topY+k*k*(H-topY-20),4,0,7);c.fill()}
+  c.font="bold 14px system-ui";c.textAlign="left";c.fillStyle="#0369a1";c.fillText("💧 "+(out*905.14).toFixed(0)+(lang?" செ.மீ³":" cm³"),10,22)}
+ if(sep<.15&&dip==0){c.font="bold 13px system-ui";c.textAlign="left";c.textBaseline="middle";p.lab.forEach(([y,t])=>{const Y=cy-(y-mid)*ct*s,X=cx+r*s+14;c.strokeStyle="#64748b";c.setLineDash([4,4]);c.lineWidth=1;c.beginPath();c.moveTo(cx,Y);c.lineTo(X,Y);c.stroke();c.setLineDash([]);c.fillStyle="#9f1239";c.fillText(U(t),X+4,Y)});c.textBaseline="alphabetic"}
+ if(false){c.font="14px system-ui";c.textAlign="left";c.fillText("🧍🧍🧍🧍🧍 × 30 = 150",8,H-10)}}
+function step(){const p=P[cur];if(shown>=p.s.length)return;const [say,work,h]=p.s[shown],i=shown++,d=document.createElement('div');d.className='step';d.style.borderColor=cols[i%6];d.style.background=cols[i%6]+"18";
+ d.innerHTML=`<b>${L(["Step","படி"])} ${i+1}</b> 👨‍🏫 ${L(say)}<div class="w">${U(work)}</div>`;d.onclick=()=>hi=h||null;$('sol').appendChild(d);hi=h||null;if(shown==p.s.length)$('tip').hidden=false}
+function labels(){$('sep').textContent=sepTo?L(["🧩 Join parts","🧩 பகுதிகளை இணை"]):L(["✂️ Separate parts","✂️ பகுதிகளைப் பிரி"]);$('spin').textContent=spin?L(["⏸ Stop rotating","⏸ சுழற்சி நிறுத்து"]):L(["🔄 Rotate","🔄 சுழற்று"]);
+ if(P[cur].dip)$('sep').textContent=sepTo?L(["⬇ Dip again","⬇ மீண்டும் மூழ்கடி"]):L(["⬆ Lift solid","⬆ திண்மத்தை உயர்த்து"])}
+function load(i){cur=i;shown=0;hi=null;sep=sepTo=0;t0=performance.now();const p=P[i];parts=p.parts();
+ [...$('tabs').children].forEach((b,j)=>{b.className=j==i?'on':'';b.textContent=L(P[j].n)});
+ const set=(id,a)=>$(id).textContent=L(a);
+ set('h1',["🧊 Unit Exercise 7 Challenge","🧊 அலகுப் பயிற்சி 7 சவால்"]);
+ $('title').textContent=L(p.n)+": "+L(p.t);set('q',p.q);set('drag',["👆 Swipe the solid sideways to turn it","👆 திண்மத்தைத் திருப்ப பக்கவாட்டில் நகர்த்துங்கள்"]);
+ set('th',["👨‍🏫 Teacher's step by step explanation","👨‍🏫 ஆசிரியரின் படிப்படியான விளக்கம்"]);set('next',["Next step ➡","அடுத்த படி ➡"]);set('all',["Show all","அனைத்தும் காட்டு"]);set('yh',["🎯 Your turn","🎯 உங்கள் முறை"]);set('chk',["Check ✔","சரிபார் ✔"]);set('ask',p.u);
+ set('fh',["📘 Formula box","📘 சூத்திரப் பெட்டி"]);
+ const rows=[[["Cylinder","உருளை"],"2πrh","πr²h"],[["Cone","கூம்பு"],"πrl",F("1","3")+"πr²h"],[["Hemisphere","அரைக்கோளம்"],"2πr²",F("2","3")+"πr³"],[["Sphere","கோளம்"],"4πr²",F("4","3")+"πr³"],[["Frustum","இடைக்கண்டம்"],"π(R+r)l",F("1","3")+"πh(R²+Rr+r²)"]];
+ $('ft').innerHTML=`<table><tr><th>${L(["Solid","திண்மம்"])}</th><th>${L(["Curved area","வளைபரப்பு"])}</th><th>${L(["Volume","கனஅளவு"])}</th></tr>`+rows.map(([n,a,v])=>`<tr><td>${L(n)}</td><td>${a}</td><td>${v}</td></tr>`).join("")+"</table>";
+ $('tip').textContent="💡 "+L(p.tip);$('tip').hidden=true;$('sol').innerHTML="";$('ans').value="";$('fb').textContent="";
+ $('en').style.background=lang?"#64748b":"#059669";$('ta').style.background=lang?"#059669":"#64748b";document.documentElement.lang=lang?"ta":"en";labels();size()}
+function party(){for(let i=0;i<60;i++){const e=document.createElement('div');e.className='f';e.style.left=Math.random()*100+"vw";e.style.background=`hsl(${Math.random()*360},90%,55%)`;e.style.animationDelay=Math.random()+"s";document.body.appendChild(e);setTimeout(()=>e.remove(),3800)}}
+P.forEach((p,i)=>{const b=document.createElement('button');b.onclick=()=>load(i);$('tabs').appendChild(b)});
+$('en').onclick=()=>{lang=0;load(cur)};$('ta').onclick=()=>{lang=1;load(cur)};
+$('next').onclick=step;$('all').onclick=()=>{while(shown<P[cur].s.length)step()};
+$('sep').onclick=()=>{if(P[cur].dip){t0=sepTo?performance.now():-1e9}sepTo=1-sepTo;labels()};
+$('spin').onclick=()=>{spin=!spin;labels()};
+cv.onpointerdown=e=>{drag=e.clientX;cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(drag!==null){yaw+=(e.clientX-drag)*.012;drag=e.clientX}};cv.onpointerup=cv.onpointercancel=()=>drag=null;
+$('chk').onclick=()=>{const a=P[cur].ans,ok=Math.abs(parseFloat($('ans').value)-a)<=Math.max(.02,a*.001);$('fb').textContent=ok?L(["🎉 Excellent! Correct!","🎉 அருமை! சரியான விடை!"]):L(["🤔 Try again!","🤔 மீண்டும் முயற்சி செய்!"]);$('fb').style.color=ok?"#059669":"#dc2626";if(ok)party()};
+addEventListener('resize',size);load(0);requestAnimationFrame(draw);
+</script></body></html>

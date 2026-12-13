@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Angle of Depression - K. Sankar</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,"Noto Sans Tamil",Latha,sans-serif;background:linear-gradient(135deg,#4f1d96,#be185d,#ea580c);background-attachment:fixed;color:#1f2340;padding-bottom:20px}
+.mq{overflow:hidden;white-space:nowrap;background:#111b4d;color:#fde047;font-weight:700;padding:8px 0}
+.mq span{display:inline-block;padding-left:100%;animation:mq 55s linear infinite}
+.mq.ta{background:#065f46;color:#fff}.mq.ta span{animation-duration:65s}
+@keyframes mq{to{transform:translateX(-100%)}}
+header{text-align:center;color:#fff;padding:12px}
+h1{font-size:1.4rem;text-shadow:0 2px 6px #0006}
+.id{display:inline-block;margin-top:8px;background:#fff;color:#4f1d96;border-radius:16px;padding:6px 16px;font-size:.85rem;border:3px solid #fde047}
+main{max-width:900px;margin:auto;padding:0 10px}
+.tabs,.row{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}
+button{border:0;border-radius:20px;padding:9px 14px;font-weight:700;cursor:pointer;color:#fff;background:#2563eb;font-size:.9rem}
+.tabs button{background:#fff;color:#4f1d96}.tabs button.on{background:#fde047;transform:scale(1.07)}
+.card{background:#fff;border-radius:18px;padding:12px;margin:10px 0;box-shadow:0 8px 24px #0004}
+canvas{width:100%;display:block;border-radius:12px}
+h2{color:#be185d;font-size:1.05rem;margin-bottom:5px}
+.step{padding:8px 10px;border-radius:10px;margin:6px 0;border-left:6px solid;animation:in .5s;line-height:1.7}
+@keyframes in{from{opacity:0;transform:translateX(-30px)}}
+input[type=range]{width:100%}
+input[type=number]{padding:8px;border-radius:10px;border:2px solid #7c3aed;width:130px;font-size:1rem}
+#fb{text-align:center;font-weight:700;min-height:1.4em}
+.f{position:fixed;top:-10px;width:9px;height:14px;pointer-events:none;animation:fall 2.5s linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+</style>
+</head>
+<body>
+<div class="mq"><span>🏫 GHSS KANIYAMBADI VELLORE DIST &nbsp;★&nbsp; K. SANKAR, BT ASSISTANT &nbsp;★&nbsp; 10th Maths · Trigonometry · Angle of Depression 📐</span></div>
+<header>
+<h1 id="h1"></h1>
+<div class="id"><b>K. Sankar</b>, BT Assistant · <b>கு.சங்கர்</b>, பட்டதாரி ஆசிரியர்<br>GHSS Kaniyambadi, Vellore Dist</div>
+</header>
+<main>
+<div class="row"><button id="en">English Medium</button><button id="tm">தமிழ் வழி</button></div>
+<div class="tabs" id="tabs"></div>
+<div class="card"><h2 id="title"></h2><p id="q"></p></div>
+<div class="card">
+<canvas id="cv"></canvas>
+<div class="row"><button id="play">⏸ Pause</button><button id="re" style="background:#7c3aed">🔄 Replay</button></div>
+<div id="lab" hidden>
+<label><span id="hl"></span>: <b id="hv"></b> <span id="mu"></span><input type="range" id="h" min="20" max="120" value="60"></label>
+<label><span id="al"></span>: <b id="av"></b>°<input type="range" id="a" min="20" max="70" value="45"></label>
+</div>
+</div>
+<div class="card" id="solCard"><h2 id="solH"></h2><div id="sol"></div>
+<div class="row"><button id="next" style="background:#059669">Next step ➡</button><button id="all" style="background:#ea580c">Show all</button></div></div>
+<div class="card" id="quiz"><h2 id="quizH"></h2><p id="ask" style="text-align:center"></p>
+<div class="row"><input type="number" id="ans" step="any" placeholder="Answer"><button id="chk">Check ✔</button></div><p id="fb"></p></div>
+</main>
+<div class="mq ta"><span>🌟 அரசு மேல்நிலைப் பள்ளி, கணியம்பாடி, வேலூர் மாவட்டம் &nbsp;★&nbsp; கு.சங்கர், பட்டதாரி ஆசிரியர் &nbsp;★&nbsp; கணிதம் கற்போம், மகிழ்வோம்! 🌟</span></div>
+<script>
+const $=id=>document.getElementById(id),R=Math.PI/180,S3=1.732;
+const P=[
+{n:"Ex 6.29",t:"Two ships and a lighthouse",q:"From the top of a 60 m lighthouse, the angles of depression of two ships (one behind the other) are 28° and 45°. Find the distance between the ships. (tan 28° = 0.5317)",
+s:["CD = 60 m. Alternate angles: ∠DBC = 45°, ∠DAC = 28°","△DCB: tan 45° = 60 / BC ⇒ BC = 60 m","△DCA: tan 28° = 60 / AC ⇒ AC = 60 / 0.5317 = 112.85 m","✅ AB = AC − BC = <b>52.85 m</b>"],ans:52.85,u:"Distance AB (m)"},
+{n:"Ex 6.30",t:"The speeding boat",q:"A boat moves away from a tower. When 200 m away its angle of depression is 60°. After 10 seconds it is 45°. Find its speed in km/hr. (√3 = 1.732)",
+s:["△ABC: tan 60° = AB / 200 ⇒ AB = 200√3","△ABD: tan 45° = AB / BD ⇒ BD = 200√3","CD = BD − BC = 200(√3 − 1) = 146.4 m","Speed = 146.4 / 10 = 14.64 m/s","✅ 14.64 × 3600/1000 = <b>52.704 km/hr</b>"],ans:52.704,u:"Speed (km/hr)"},
+{n:"6.3 Q1",t:"Car seen from a rock",q:"From the top of a rock 50√3 m high, the angle of depression of a car is 30°. Find the distance of the car from the rock.",
+s:["Height AB = 50√3 m, ∠ACB = 30°","tan 30° = AB / BC ⇒ 1/√3 = 50√3 / BC","✅ BC = 50 × 3 = <b>150 m</b>"],ans:150,u:"Distance (m)"},
+{n:"6.3 Q2",t:"Two buildings",q:"Two buildings are 70 m apart. From the top of the second (120 m), the angle of depression of the top of the first is 45°. Find the height of the first building.",
+s:["Draw CE horizontal from the top C of the first building. CE = 70 m","△AEC: tan 45° = AE / 70 ⇒ AE = 70 m","✅ Height = 120 − 70 = <b>50 m</b>"],ans:50,u:"Height (m)"},
+{n:"6.3 Q3",t:"Tower and lamp post",q:"From the top of a 60 m tower, the angles of depression of the top and bottom of a lamp post are 38° and 60°. Find the height of the lamp post. (tan 38° = 0.7813, √3 = 1.732)",
+s:["Bottom: tan 60° = 60 / d ⇒ d = 60/√3 = 20√3 = 34.64 m","Top: tan 38° = AE / 34.64 ⇒ AE = 34.64 × 0.7813 = 27.06 m","✅ Lamp post = 60 − 27.06 = <b>32.94 m</b>"],ans:32.94,u:"Height (m)"},
+{n:"6.3 Q4",t:"Aeroplane and two boats",q:"An aeroplane at 1800 m sees two boats sailing towards it in the same direction. Their angles of depression are 60° and 30°. Find the distance between the boats. (√3 = 1.732)",
+s:["Near boat: tan 60° = 1800 / BC ⇒ BC = 600√3 m","Far boat: tan 30° = 1800 / BD ⇒ BD = 1800√3 m","✅ CD = BD − BC = 1200√3 = <b>2078.4 m</b>"],ans:2078.4,u:"Distance (m)"},
+{n:"6.3 Q5",t:"Ships on opposite sides",q:"From the top of a lighthouse of height h m, the angles of depression of two ships on opposite sides are 30° and 60°. Show that the distance between them is 4h/√3 m.",
+s:["Left ship C: tan 30° = h / BC ⇒ BC = h√3","Right ship D: tan 60° = h / BD ⇒ BD = h/√3","CD = BC + BD = h√3 + h/√3","✅ CD = (3h + h)/√3 = <b>4h/√3 m</b>. Proved!"],ans:400,u:"If h = 100√3 m, find CD (m)"},
+{n:"6.3 Q6",t:"The glass lift",q:"A lift descends from the top of a 90 ft building. At the top, the angle of depression of a fountain is 60°. Two minutes later it is 30°. The fountain is 30√3 ft from the lift entrance. Find the speed of the lift.",
+s:["At top: height = 30√3 × tan 60° = 90 ft ✔","After 2 min: height = 30√3 × tan 30° = 30 ft","Distance descended = 90 − 30 = 60 ft","✅ Speed = 60/2 = <b>30 ft/min = 0.5 ft/s</b>"],ans:30,u:"Speed (ft/min)"},
+{n:"🧪 Lab",t:"Explore freely",q:"Move the sliders. See how the distance changes when the height or angle changes."}
+];
+const TA=[
+{t:"இரு கப்பல்களும் கலங்கரை விளக்கமும்",q:"கடல் மட்டத்திலிருந்து 60 மீ உயரமுள்ள கலங்கரை விளக்கின் உச்சியிலிருந்து, ஒன்றன் பின் ஒன்றாக உள்ள இரு கப்பல்களின் இறக்கக்கோணங்கள் 28° மற்றும் 45°. இரு கப்பல்களுக்கும் இடையே உள்ள தொலைவைக் காண்க. (tan 28° = 0.5317)",
+s:["CD = 60 மீ. ஒன்றுவிட்ட கோணங்கள்: ∠DBC = 45°, ∠DAC = 28°","செங்கோண △DCB-ல்: tan 45° = 60 / BC ⇒ BC = 60 மீ","செங்கோண △DCA-ல்: tan 28° = 60 / AC ⇒ AC = 60 / 0.5317 = 112.85 மீ","✅ AB = AC − BC = <b>52.85 மீ</b>"],u:"தொலைவு AB (மீ)"},
+{t:"வேகமாகச் செல்லும் படகு",q:"ஒரு கோபுரத்தின் உச்சியிலிருந்து ஒருவர் விலகிச் செல்லும் படகைப் பார்க்கிறார். படகு 200 மீ தொலைவில் உள்ளபோது இறக்கக்கோணம் 60°. 10 வினாடிகள் கழித்து அது 45° ஆகிறது. படகின் வேகத்தை கி.மீ/மணியில் காண்க. (√3 = 1.732)",
+s:["△ABC-ல்: tan 60° = AB / 200 ⇒ AB = 200√3","△ABD-ல்: tan 45° = AB / BD ⇒ BD = 200√3","CD = BD − BC = 200(√3 − 1) = 146.4 மீ","வேகம் = 146.4 / 10 = 14.64 மீ/வி","✅ 14.64 × 3600/1000 = <b>52.704 கி.மீ/மணி</b>"],u:"வேகம் (கி.மீ/மணி)"},
+{t:"பாறையிலிருந்து மகிழுந்து",q:"50√3 மீ உயரமுள்ள ஒரு பாறையின் உச்சியிலிருந்து தரையில் உள்ள ஒரு மகிழுந்தின் இறக்கக்கோணம் 30°. பாறையிலிருந்து மகிழுந்து உள்ள தொலைவைக் காண்க.",
+s:["உயரம் AB = 50√3 மீ, ∠ACB = 30°","tan 30° = AB / BC ⇒ 1/√3 = 50√3 / BC","✅ BC = 50 × 3 = <b>150 மீ</b>"],u:"தொலைவு (மீ)"},
+{t:"இரு கட்டடங்கள்",q:"இரு கட்டடங்களுக்கு இடையே உள்ள கிடைமட்டத் தொலைவு 70 மீ. 120 மீ உயரமுள்ள இரண்டாவது கட்டடத்தின் உச்சியிலிருந்து முதல் கட்டடத்தின் உச்சியின் இறக்கக்கோணம் 45°. முதல் கட்டடத்தின் உயரம் காண்க.",
+s:["முதல் கட்டடத்தின் உச்சி C-யிலிருந்து கிடைக்கோடு CE வரைக. CE = 70 மீ","△AEC-ல்: tan 45° = AE / 70 ⇒ AE = 70 மீ","✅ உயரம் = 120 − 70 = <b>50 மீ</b>"],u:"உயரம் (மீ)"},
+{t:"கோபுரமும் விளக்குக் கம்பமும்",q:"60 மீ உயரமுள்ள கோபுரத்தின் உச்சியிலிருந்து ஒரு செங்குத்தான விளக்குக் கம்பத்தின் உச்சி மற்றும் அடியின் இறக்கக்கோணங்கள் முறையே 38° மற்றும் 60°. விளக்குக் கம்பத்தின் உயரம் காண்க. (tan 38° = 0.7813, √3 = 1.732)",
+s:["அடிக்கு: tan 60° = 60 / d ⇒ d = 60/√3 = 20√3 = 34.64 மீ","உச்சிக்கு: tan 38° = AE / 34.64 ⇒ AE = 34.64 × 0.7813 = 27.06 மீ","✅ கம்பத்தின் உயரம் = 60 − 27.06 = <b>32.94 மீ</b>"],u:"உயரம் (மீ)"},
+{t:"வானூர்தியும் இரு படகுகளும்",q:"1800 மீ உயரத்தில் பறக்கும் வானூர்தியிலிருந்து, ஒரே திசையில் அதை நோக்கி வரும் இரு படகுகளின் இறக்கக்கோணங்கள் 60° மற்றும் 30°. இரு படகுகளுக்கும் இடையே உள்ள தொலைவைக் காண்க. (√3 = 1.732)",
+s:["அருகிலுள்ள படகு: tan 60° = 1800 / BC ⇒ BC = 600√3 மீ","தொலைவிலுள்ள படகு: tan 30° = 1800 / BD ⇒ BD = 1800√3 மீ","✅ CD = BD − BC = 1200√3 = <b>2078.4 மீ</b>"],u:"தொலைவு (மீ)"},
+{t:"எதிரெதிர்ப் பக்கங்களில் கப்பல்கள்",q:"h மீ உயரமுள்ள கலங்கரை விளக்கின் உச்சியிலிருந்து எதிரெதிர்ப் பக்கங்களில் உள்ள இரு கப்பல்களின் இறக்கக்கோணங்கள் 30° மற்றும் 60°. கப்பல்களை இணைக்கும் கோடு விளக்கின் அடி வழியே செல்கிறது எனில், அவற்றுக்கு இடையே உள்ள தொலைவு 4h/√3 மீ என நிறுவுக.",
+s:["இடப்புறக் கப்பல் C: tan 30° = h / BC ⇒ BC = h√3","வலப்புறக் கப்பல் D: tan 60° = h / BD ⇒ BD = h/√3","CD = BC + BD = h√3 + h/√3","✅ CD = (3h + h)/√3 = <b>4h/√3 மீ</b>. நிறுவப்பட்டது!"],u:"h = 100√3 மீ எனில், CD (மீ) காண்க"},
+{t:"கண்ணாடி மின்தூக்கி",q:"90 அடி உயரமுள்ள கட்டடத்தின் உச்சியிலிருந்து ஒளி ஊடுருவும் கண்ணாடிச் சுவர் கொண்ட மின்தூக்கி கீழே இறங்குகிறது. உச்சியில் உள்ளபோது தோட்டத்தில் உள்ள நீரூற்றின் இறக்கக்கோணம் 60°. இரண்டு நிமிடங்கள் கழித்து அது 30° ஆகக் குறைகிறது. மின்தூக்கியின் நுழைவு வாயிலிலிருந்து நீரூற்று 30√3 அடி தொலைவில் உள்ளது எனில், மின்தூக்கி இறங்கும் வேகத்தைக் காண்க.",
+s:["உச்சியில்: உயரம் = 30√3 × tan 60° = 90 அடி ✔","2 நிமிடங்களுக்குப் பின்: உயரம் = 30√3 × tan 30° = 30 அடி","இறங்கிய தொலைவு = 90 − 30 = 60 அடி","✅ வேகம் = 60/2 = <b>30 அடி/நிமிடம் = 0.5 அடி/வி</b>"],u:"வேகம் (அடி/நிமிடம்)"},
+{t:"நீங்களே ஆராயுங்கள்",q:"நகர்த்திகளை நகர்த்துங்கள். உயரம் அல்லது கோணம் மாறும்போது தொலைவு எப்படி மாறுகிறது என்று பாருங்கள்."}
+];
+let lang="en";
+const L=(en,ta)=>lang=="ta"?ta:en;
+const info=i=>lang=="ta"?{...P[i],...TA[i],n:["எ.கா 6.29","எ.கா 6.30","6.3 வி1","6.3 வி2","6.3 வி3","6.3 வி4","6.3 வி5","6.3 வி6","🧪 ஆய்வகம்"][i]}:P[i];
+/* translate the words drawn inside the diagrams */
+const tr=v=>lang=="ta"?String(v).replace(/height/g,"உயரம்").replace(/distance/g,"தொலைவு").replace(/\bmin\b/g,"நிமி").replace(/\bft\b/g,"அடி").replace(/\bm\b/g,"மீ").replace(/\bs\b/g,"வி"):v;
+let cur=0,T=0,playing=true,shown=0,last=0;
+const cv=$('cv'),c=cv.getContext('2d');let W,H,sc,ox,gy;
+function fit(xmin,xmax,ymax){sc=Math.min((W-50)/(xmax-xmin),(H-85)/ymax);ox=(W-(xmax-xmin)*sc)/2-xmin*sc;gy=H-45}
+const X=x=>ox+x*sc,Y=y=>gy-y*sc,cl=v=>Math.max(0,Math.min(1,v)),ease=v=>v*v*(3-2*v),ph=(a,b)=>ease(cl((T-a)/(b-a)));
+function line(x1,y1,x2,y2,col,p=1,dash){if(p<=0)return;c.beginPath();c.setLineDash(dash?[6,5]:[]);c.strokeStyle=col;c.lineWidth=2.5;c.moveTo(X(x1),Y(y1));c.lineTo(X(x1+(x2-x1)*p),Y(y1+(y2-y1)*p));c.stroke();c.setLineDash([])}
+function text(s,x,y,col="#111",size=13){s=tr(s);c.font="bold "+size+"px system-ui";c.textAlign="center";c.textBaseline="middle";const w=c.measureText(s).width+8;x=Math.max(w/2,Math.min(W-w/2,x));c.fillStyle="#fffd";c.fillRect(x-w/2,y-9,w,18);c.fillStyle=col;c.fillText(s,x,y)}
+const pt=(s,x,y,dx=0,dy=0)=>text(s,X(x)+dx,Y(y)+dy,"#4f1d96",14);
+function emo(e,x,y,s=28){c.font=s+"px system-ui";c.textAlign="center";c.textBaseline="alphabetic";c.fillStyle="#000";c.fillText(e,X(x),Y(y)+4)}
+/* angle of depression at observer O to target Q, plus equal alternate angle at Q */
+function sight(ox_,oy,qx,qy,deg,col,a,b,r){
+ const p=ph(a,b);line(ox_,oy,qx,qy,col,p);if(p<1)return;
+ const d=qx>ox_?1:-1,A=deg*R;
+ const arc=(x,y,s,e,rr)=>{c.beginPath();c.strokeStyle=col;c.lineWidth=2;c.arc(X(x),Y(y),rr,Math.min(s,e),Math.max(s,e));c.stroke()};
+ arc(ox_,oy,d>0?0:Math.PI,d>0?A:Math.PI-A,r);
+ text(deg+"°",X(ox_)+d*(r+16)*Math.cos(A/2),Y(oy)+(r+16)*Math.sin(A/2),col);
+ arc(qx,qy,d>0?Math.PI:0,d>0?Math.PI+A:-A,22);
+ text(deg+"°",X(qx)-d*39*Math.cos(A/2),Y(qy)-39*Math.sin(A/2),col);
+}
+function tower(x,h,col="#ef4444"){
+ const w=Math.max(8,Math.min(18,W/35));
+ for(let i=0;i<6;i++){const a=i/6,b=(i+1)/6;c.fillStyle=i%2?"#fff":col;c.beginPath();
+ c.moveTo(X(x)-w*(1-.4*a),Y(h*a));c.lineTo(X(x)+w*(1-.4*a),Y(h*a));c.lineTo(X(x)+w*(1-.4*b),Y(h*b));c.lineTo(X(x)-w*(1-.4*b),Y(h*b));c.fill()}
+ line(x,0,x,h,"#111",1,true);c.fillStyle="#facc15";c.beginPath();c.arc(X(x),Y(h),6,0,7);c.fill()
+}
+function sky(water){
+ let g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,"#7dd3fc");g.addColorStop(1,"#fef9c3");c.fillStyle=g;c.fillRect(0,0,W,H);
+ c.font="26px system-ui";c.textAlign="center";c.fillText("☀️",24,30);
+ c.fillText("☁️",(T*18+W*.3)%(W+60)-30,28);
+ c.fillStyle=water?"#0ea5e9":"#4ade80";c.fillRect(0,gy,W,H-gy);
+ if(water){c.strokeStyle="#fff9";c.lineWidth=2;for(let k=0;k<3;k++){c.beginPath();for(let x=0;x<=W;x+=6)c.lineTo(x,gy+10+k*12+3*Math.sin(x/18+T*2+k));c.stroke()}}
+}
+const horiz=(x,y,x2)=>line(x,y,x2,y,"#334155",ph(0,.8),true);
+const dim=(x1,x2,s,off=20)=>text("↔ "+s,(X(x1)+X(x2))/2,gy+off,"#9a3412");
+const vlab=(s,x,y)=>text(s,X(x),Y(y),"#b91c1c");
+const D=[
+()=>{fit(0,113,64);sky(1);tower(0,60);horiz(0,60,113);sight(0,60,112.85,0,28,"#7c3aed",.8,2,52);sight(0,60,60,0,45,"#dc2626",2,3.2,28);emo("🚢",60,0);emo("🛳️",112.85,0);vlab("60 m",0,30);pt("D",0,60,-14,-8);pt("C",0,0,-18,10);pt("B",60,0,0,14);pt("A",112.85,0,0,14);if(T>3.5)dim(60,112.85,"AB = ?",33)},
+()=>{const h=200*S3;fit(-h,0,h);sky(1);tower(0,h);horiz(0,h,-h);const m=ph(2,7),x=-200-(h-200)*m;sight(0,h,-200,0,60,"#dc2626",.8,2,30);if(T>=7)sight(0,h,-h,0,45,"#7c3aed",7,7.8,54);else line(0,h,x,0,"#7c3aed",T>2?1:0);emo("⛵",x,0);pt("A",0,h,14,-8);pt("B",0,0,18,10);pt("C",-200,0,0,14);pt("D",-h,0,0,14);dim(-200,0,"200 m",33);if(T>2)text("⏱ "+(10*cl((T-2)/5)).toFixed(1)+" s",W/2,16,"#be185d",15)},
+()=>{const h=50*S3;fit(0,150,h);sky(0);c.fillStyle="#a16207";c.beginPath();c.moveTo(X(0),Y(h));c.lineTo(X(0)-30,Y(0));c.lineTo(X(0),Y(0));c.fill();line(0,0,0,h,"#78350f");horiz(0,h,150);sight(0,h,150,0,30,"#dc2626",.8,2.5,45);emo("🚗",150,0);vlab("50√3 m",8,h/2);pt("A",0,h,-12,-8);pt("B",0,0,0,14);pt("C",150,0,0,14);dim(0,150,"? m",33)},
+()=>{fit(0,70,124);sky(0);const bw=16;c.fillStyle="#f97316";c.fillRect(X(0)-bw,Y(50),bw,50*sc);c.fillStyle="#8b5cf6";c.fillRect(X(70),Y(120),bw,120*sc);horiz(70,120,0);line(0,50,70,50,"#334155",ph(.5,1.5),true);sight(70,120,0,50,45,"#dc2626",1.5,3,32);vlab("120 m",70,25);vlab("? m",0,25);pt("A",70,120,12,-8);pt("C",0,50,-10,-12);pt("E",70,50,22,0);pt("D",0,0,0,14);pt("B",70,0,0,14);dim(0,70,"70 m",33)},
+()=>{const d=20*S3,h=60-d*.7813;fit(-10,45,64);sky(0);tower(0,60,"#2563eb");horiz(0,60,d);line(d,0,d,h,"#475569");line(0,h,d,h,"#334155",ph(.5,1.5),true);sight(0,60,d,h,38,"#7c3aed",.8,2,50);sight(0,60,d,0,60,"#dc2626",2,3.2,26);emo("💡",d,h,22);vlab("60 m",0,16);vlab("? m",d,h/2);pt("A",0,60,-14,-8);pt("E",0,h,-22,0);pt("D",d,h,18,0);pt("B",0,0,-18,10);pt("C",d,0,0,14)},
+()=>{const a=600*S3,b=1800*S3;fit(0,b,1900);sky(1);const m=ph(0,.8);horiz(0,1800,b);line(0,0,0,1800,"#111",m,true);sight(0,1800,a,0,60,"#dc2626",.8,2,28);sight(0,1800,b,0,30,"#7c3aed",2,3.2,55);emo("✈️",0,1800,32);const s=T>4?Math.sin(T*3)*20:0;emo("⛵",a+s,0);emo("🚤",b+s,0);vlab("1800 m",0,900);pt("A",0,1800,-18,-12);pt("B",0,0,-14,12);pt("C",a,0,0,14);pt("D",b,0,0,14);if(T>3.5)dim(a,b,"CD = ?",33)},
+()=>{const h=100,l=-h*S3,r=h/S3;fit(l,r,106);sky(1);tower(0,h);horiz(l,h,r);sight(0,h,l,0,30,"#7c3aed",.8,2,48);sight(0,h,r,0,60,"#dc2626",2,3.2,28);emo("🚢",l,0);emo("🛳️",r,0);vlab("h",0,45);pt("A",0,h,0,-16);pt("B",0,0,0,14);pt("C",l,0,0,14);pt("D",r,0,0,14);if(T>3.5){dim(l,0,"h√3",33);dim(0,r,"h/√3",33)}},
+()=>{const d=30*S3,m=ph(2.5,7.5),y=90-60*m;fit(-16,d,96);sky(0);c.fillStyle="#bae6fd";c.strokeStyle="#0369a1";c.fillRect(X(-14),Y(90),14*sc,90*sc);c.strokeRect(X(-14),Y(90),14*sc,90*sc);horiz(0,90,d);if(T<2.5)sight(0,90,d,0,60,"#dc2626",.8,2,28);else{line(0,90,d,0,"#dc262666");if(m<1)line(0,y,d,0,"#7c3aed");else{horiz(0,30,d);sight(0,30,d,0,30,"#7c3aed",0,0,40)}}c.fillStyle="#facc15";c.fillRect(X(0)-18,Y(y)-12,18,24);emo("🧍",-9/sc,y-9/sc,18);emo("⛲",d,0);vlab("height "+y.toFixed(0)+" ft",-7,Math.max(8,y/2));dim(0,d,"30√3 ft",33);if(T>2.5)text("⏱ "+(2*cl((T-2.5)/5)).toFixed(1)+" min",W/2,16,"#be185d",15)},
+()=>{const h=+$('h').value,a=+$('a').value,d=h/Math.tan(a*R);$('hv').textContent=h;$('av').textContent=a;fit(0,330,125);sky(1);tower(0,h);horiz(0,h,330);sight(0,h,d,0,a,"#dc2626",0,0,35);emo("⛵",d,0);vlab(h+" m",0,h/2);dim(0,d,d.toFixed(1)+" m",25);text("distance = "+h+" / tan "+a+"° = "+d.toFixed(1)+" m",W/2,16,"#4f1d96")}
+];
+function resize(){W=cv.clientWidth;H=Math.max(290,Math.min(430,W*.65));const r=devicePixelRatio||1;cv.width=W*r;cv.height=H*r;cv.style.height=H+"px";c.setTransform(r,0,0,r,0,0)}
+function frame(t){if(playing&&last)T+=Math.min(.05,(t-last)/1000);last=t;D[cur]();requestAnimationFrame(frame)}
+const cols=["#2563eb","#7c3aed","#db2777","#ea580c","#059669"];
+function step(){const s=info(cur).s;if(!s||shown>=s.length)return;const d=document.createElement('div');d.className='step';d.style.borderColor=cols[shown%5];d.style.background=cols[shown%5]+"18";d.innerHTML="<b>"+L("Step ","படி ")+(shown+1)+":</b> "+s[shown++];$('sol').appendChild(d)}
+const playLabel=()=>$('play').textContent=playing?L("⏸ Pause","⏸ நிறுத்து"):L("▶ Play","▶ இயக்கு");
+function restart(){T=0;playing=true;playLabel()}
+function load(i){cur=i;shown=0;restart();const p=info(i);[...$('tabs').children].forEach((b,j)=>{b.className=j==i?'on':'';b.textContent=info(j).n});labels();$('title').textContent=p.n+": "+p.t;$('q').textContent=p.q;$('sol').innerHTML="";const lab=!p.s;$('lab').hidden=!lab;$('solCard').hidden=$('quiz').hidden=lab;$('ask').textContent=p.u||"";$('ans').value="";$('fb').textContent=""}
+function labels(){
+const set=(id,en,ta)=>$(id).textContent=L(en,ta);
+set('h1',"🚢 Angle of Depression Adventure 🗼","🚢 இறக்கக்கோணப் பயணம் 🗼");
+set('solH',"📝 Solution","📝 தீர்வு");set('quizH',"🎯 Your turn","🎯 இப்போது உங்கள் முறை");
+set('next',"Next step ➡","அடுத்த படி ➡");set('all',"Show all","அனைத்தும் காட்டு");
+set('re',"🔄 Replay","🔄 மீண்டும்");set('chk',"Check ✔","சரிபார் ✔");
+set('hl',"Height","உயரம்");set('mu',"m","மீ");set('al',"Angle of depression","இறக்கக்கோணம்");
+$('ans').placeholder=L("Answer","விடை");document.documentElement.lang=lang;
+$('en').style.background=lang=="en"?"#059669":"#64748b";$('tm').style.background=lang=="ta"?"#059669":"#64748b";
+}
+function setLang(l){lang=l;load(cur)}
+$('en').onclick=()=>setLang("en");$('tm').onclick=()=>setLang("ta");
+function party(){for(let i=0;i<70;i++){const e=document.createElement('div');e.className='f';e.style.left=Math.random()*100+"vw";e.style.background=`hsl(${Math.random()*360},90%,55%)`;e.style.animationDelay=Math.random()+"s";document.body.appendChild(e);setTimeout(()=>e.remove(),3800)}}
+P.forEach((p,i)=>{const b=document.createElement('button');b.textContent=p.n;b.onclick=()=>load(i);$('tabs').appendChild(b)});
+$('play').onclick=()=>{playing=!playing;playLabel()};
+$('re').onclick=restart;$('next').onclick=step;
+$('all').onclick=()=>{while(shown<P[cur].s.length)step()};
+$('chk').onclick=()=>{const v=parseFloat($('ans').value),a=P[cur].ans,ok=Math.abs(v-a)<=.1;$('fb').textContent=ok?L("🎉 Super! Correct answer!","🎉 அருமை! சரியான விடை!"):L("🤔 Try again!","🤔 மீண்டும் முயற்சி செய்!");$('fb').style.color=ok?"#059669":"#dc2626";if(ok)party()};
+addEventListener('resize',resize);resize();load(0);requestAnimationFrame(frame);
+</script>
+</body>
+</html>

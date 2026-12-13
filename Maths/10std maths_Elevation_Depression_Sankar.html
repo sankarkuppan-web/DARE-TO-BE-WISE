@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elevation and Depression - K. Sankar</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,"Noto Sans Tamil",Latha,sans-serif;background:linear-gradient(135deg,#0e7490,#6d28d9,#db2777) #4c1d95;color:#1f2340;line-height:1.6}
+.mq{overflow:hidden;white-space:nowrap;background:#111b4d;color:#fde047;font-weight:700;padding:8px 0}
+.mq span{display:inline-block;padding-left:100%;animation:mq 60s linear infinite}
+.mq.b{background:#065f46;color:#fff}.mq.b span{animation-duration:70s}
+@keyframes mq{to{transform:translateX(-100%)}}
+header{text-align:center;color:#fff;padding:12px}h1{font-size:1.3rem}
+.id{display:inline-block;background:#fff;color:#4f1d96;border:3px solid #fde047;border-radius:16px;padding:6px 14px;font-size:.85rem;margin-top:6px}
+main{max-width:900px;margin:auto;padding:0 10px 14px}
+.row{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}
+button{border:0;border-radius:20px;padding:9px 14px;font-weight:700;cursor:pointer;color:#fff;background:#2563eb;font-size:.9rem;font-family:inherit}
+#tabs button{background:#fff;color:#4f1d96}#tabs button.on{background:#fde047}
+.card{background:#fff;border-radius:18px;padding:12px;margin:10px 0;box-shadow:0 8px 24px #0004}
+h2{color:#be185d;font-size:1.05rem}
+canvas{width:100%;display:block;border-radius:12px}
+.step{border-left:6px solid;border-radius:10px;padding:8px 10px;margin:8px 0;animation:in .5s;cursor:pointer}
+@keyframes in{from{opacity:0;transform:translateX(-30px)}}
+.w{font-weight:600;background:#fff;border-radius:8px;padding:6px;margin-top:4px;overflow-x:auto;line-height:2.4}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.3;margin:0 3px}
+.fr span:first-child{border-bottom:2px solid;padding:0 4px}
+.tip{background:#fef9c3;border:2px dashed #ca8a04;border-radius:10px;padding:8px;margin-top:8px}
+input{padding:8px;border-radius:10px;border:2px solid #7c3aed;width:130px;font-size:1rem}
+.pc{margin:12px 0}.pc button{background:#64748b;margin:4px 4px 0 0}
+.f{position:fixed;top:-10px;width:9px;height:14px;animation:fall 2.5s linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+</style></head><body>
+<div class="mq"><span>🏫 GHSS KANIYAMBADI VELLORE DIST ★ K. SANKAR, BT ASSISTANT ★ 10th Maths · Trigonometry · Elevation and Depression 📐</span></div>
+<header><h1 id="h1"></h1><div class="id"><b>K. Sankar</b>, BT Assistant · <b>கு.சங்கர்</b>, பட்டதாரி ஆசிரியர்<br>GHSS Kaniyambadi, Vellore Dist</div></header>
+<main>
+<div class="row"><button id="en">English Medium</button><button id="ta">தமிழ் வழி</button></div>
+<div class="row" id="tabs"></div>
+<div id="sum">
+<div class="card"><h2 id="title"></h2><p id="q"></p></div>
+<div class="card"><canvas id="cv"></canvas><div class="row"><button id="re"></button></div></div>
+<div class="card"><h2 id="th"></h2><div id="sol"></div><div class="row"><button id="next" style="background:#059669"></button><button id="all" style="background:#ea580c"></button></div><div class="tip" id="tip" hidden></div></div>
+<div class="card" style="text-align:center"><h2 id="yh"></h2><p id="ask"></p><div class="row"><input type="number" step="any" id="ans"><button id="chk"></button></div><p id="fb"></p></div>
+</div>
+<div class="card" id="pc" hidden></div>
+</main>
+<div class="mq b"><span>🌟 அரசு மேல்நிலைப் பள்ளி, கணியம்பாடி, வேலூர் மாவட்டம் ★ கு.சங்கர், பட்டதாரி ஆசிரியர் ★ கணிதம் கற்போம், மகிழ்வோம்! 🌟</span></div>
+<script>
+const r3=Math.sqrt(3),F=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+/* every text is [English, Tamil]; step = [teacher's explanation, working, highlighted triangle] */
+const P=[
+{n:["Ex 6.31","எ.கா 6.31"],t:["Cable tower","கம்பிவடக் கோபுரம்"],
+q:["From the top of a 12 m high building, the angle of elevation of the top of a cable tower is 60° and the angle of depression of its foot is 30°. Find the height of the tower.","12 மீ உயரமுள்ள கட்டடத்தின் உச்சியிலிருந்து ஒரு கம்பிவடக் கோபுரத்தின் உச்சியின் ஏற்றக்கோணம் 60° மற்றும் அதன் அடியின் இறக்கக்கோணம் 30° எனில், கோபுரத்தின் உயரத்தைக் காண்க."],
+pts:{O:[0,12],A:[0,0],M:[20.8,12],P:[20.8,48],"P'":[20.8,0]},
+solid:[["O","A"],["P","P'"],["A","P'"]],dash:[["O","M"]],sight:[["O","P"],["O","P'"]],ang:[["O","M","P","60°",34],["O","M","P'","30°",46]],lab:[[0,6,"12 m"],[20.8,30,"h − 12"],[20.8,6,"12 m"]],icon:[["👀","O"],["⚡","P"]],
+s:[[["First draw the figure. OA is the building, PP' the tower. Draw OM ⟂ PP'. Then OAP'M is a rectangle, so MP' = OA = 12 m. Let PP' = h.","முதலில் படம் வரைவோம். OA கட்டடம், PP' கோபுரம். OM ⟂ PP' வரைக. OAP'M ஒரு செவ்வகம்; எனவே MP' = OA = 12 மீ. PP' = h என்க."],"MP = h − 12"],
+[["In △OMP we know the angle 60°. MP is the opposite side and OM the adjacent side, so we use tan.","△OMP-ல் கோணம் 60° தெரியும். MP எதிர்ப்பக்கம், OM அடுத்துள்ள பக்கம்; எனவே tan பயன்படுத்துகிறோம்."],`tan 60° = ${F("MP","OM")} ⇒ √3 = ${F("h−12","OM")} ⇒ OM = ${F("h−12","√3")} …(1)`,["O","M","P"]],
+[["Now take the lower triangle OMP'. The angle of depression 30° is ∠MOP'.","இப்போது கீழ் முக்கோணம் OMP' எடுப்போம். இறக்கக்கோணம் 30° என்பது ∠MOP'."],`tan 30° = ${F("MP'","OM")} ⇒ ${F("1","√3")} = ${F("12","OM")} ⇒ OM = 12√3 …(2)`,["O","M","P'"]],
+[["OM is common to both triangles. So equate (1) and (2).","OM இரு முக்கோணங்களுக்கும் பொதுவானது. எனவே (1), (2)-ஐச் சமப்படுத்துக."],`${F("h−12","√3")} = 12√3 ⇒ h − 12 = 36 ⇒ <b>h = 48 m</b>`]],
+tip:["OM is not given. Find it from the triangle which has the known length (12 m).","OM கொடுக்கப்படவில்லை. தெரிந்த நீளம் (12 மீ) உள்ள முக்கோணத்திலிருந்து அதைக் காண்க."],ans:48,u:["Height (m)","உயரம் (மீ)"]},
+{n:["Ex 6.32","எ.கா 6.32"],t:["Pole on a tower","கோபுரத்தின் மேல் கம்பம்"],
+q:["A 5 m pole is fixed on the top of a tower. From a point A on the ground, the angle of elevation of the top of the pole is 60°. The angle of depression of A from the top of the tower is 45°. Find the height of the tower. (√3 = 1.732)","ஒரு கோபுரத்தின் உச்சியில் 5 மீ உயரமுள்ள கம்பம் பொருத்தப்பட்டுள்ளது. தரையில் உள்ள புள்ளி A-யிலிருந்து கம்பத்தின் உச்சியின் ஏற்றக்கோணம் 60°. கோபுரத்தின் உச்சியிலிருந்து A-யின் இறக்கக்கோணம் 45° எனில், கோபுரத்தின் உயரம் காண்க. (√3 = 1.732)"],
+pts:{B:[0,0],C:[0,6.83],D:[0,11.83],A:[6.83,0],X:[6.83,6.83]},
+solid:[["B","C"],["C","D"],["B","A"]],dash:[["C","X"]],sight:[["A","C"],["A","D"]],ang:[["A","B","C","45°",28],["A","B","D","60°",50],["C","X","A","45°",28]],lab:[[0,3.4,"x"],[0,9.3,"5 m"],[3.4,0,"y"]],icon:[["🧍","A"],["🚩","D"]],
+s:[[["Let tower BC = x and AB = y. The depression 45° at C equals ∠BAC, because they are alternate angles.","கோபுரம் BC = x, AB = y என்க. C-யில் உள்ள இறக்கக்கோணம் 45° = ∠BAC (ஒன்றுவிட்ட கோணங்கள்)."],"∠BAC = 45°, ∠BAD = 60°, CD = 5 m"],
+[["△ABC has the tower only. tan 45° is 1, so it is very easy.","△ABC-ல் கோபுரம் மட்டும் உள்ளது. tan 45° = 1; எனவே எளிது."],`tan 45° = ${F("x","y")} ⇒ y = x …(1)`,["A","B","C"]],
+[["△ABD has tower + pole, so the height is x + 5.","△ABD-ல் கோபுரமும் கம்பமும் உள்ளன; உயரம் x + 5."],`tan 60° = ${F("x+5","y")} ⇒ √3 y = x + 5`,["A","B","D"]],
+[["Put y = x from (1).","(1)-லிருந்து y = x எனப் பிரதியிடுக."],"√3 x − x = 5 ⇒ x(√3 − 1) = 5"],
+[["Remove the root from the denominator by multiplying with the conjugate (√3 + 1).","பகுதியில் உள்ள மூலத்தை நீக்க (√3 + 1) ஆல் பெருக்கி வகுக்க."],`x = ${F("5(√3+1)","(√3−1)(√3+1)")} = ${F("5 × 2.732","2")} = <b>6.83 m</b>`]],
+tip:["Use BD = x + 5 for the 60° angle, not 5 alone.","60° கோணத்திற்கு BD = x + 5 எடுக்க; 5 மட்டும் அல்ல."],ans:6.83,u:["Height of tower (m)","கோபுரத்தின் உயரம் (மீ)"]},
+{n:["Ex 6.33","எ.கா 6.33"],t:["House across the street","தெருவின் எதிர் வீடு"],
+q:["From a window, h metres above the ground, the angles of elevation and depression of the top and foot of a house on the opposite side of the street are θ₁ and θ₂. Show that the height of the opposite house is h(1 + cot θ₂ / cot θ₁).","ஒரு தெருவில் தரையிலிருந்து h மீ உயரத்தில் உள்ள சன்னலிலிருந்து, எதிர்ப்புறமுள்ள வீட்டின் உச்சி, அடி ஆகியவற்றின் ஏற்ற, இறக்கக் கோணங்கள் θ₁, θ₂ எனில், எதிர் வீட்டின் உயரம் h(1 + cot θ₂ / cot θ₁) என நிறுவுக."],
+pts:{R:[0,0],W:[0,6],Q:[9,0],A:[9,6],P:[9,15]},
+solid:[["R","W"],["Q","P"],["R","Q"]],dash:[["W","A"]],sight:[["W","P"],["W","Q"]],ang:[["W","A","P","θ₁",34],["W","A","Q","θ₂",46]],lab:[[0,3,"h"],[9,3,"h"],[9,10.5,"x"]],icon:[["🪟","W"],["🏠","P"]],
+s:[[["W is the window, PQ the opposite house, WA the width of the street. Height WR = AQ = h. Let PA = x.","W சன்னல், PQ எதிர் வீடு, WA தெருவின் அகலம். WR = AQ = h. PA = x என்க."],"PQ = x + h"],
+[["Upper triangle PAW: write the width AW using θ₁.","மேல் முக்கோணம் PAW: θ₁ பயன்படுத்தி AW எழுதுக."],`tan θ₁ = ${F("x","AW")} ⇒ AW = x cot θ₁ …(1)`,["W","A","P"]],
+[["Lower triangle QAW: write AW again using θ₂.","கீழ் முக்கோணம் QAW: θ₂ பயன்படுத்தி AW எழுதுக."],`tan θ₂ = ${F("h","AW")} ⇒ AW = h cot θ₂ …(2)`,["W","A","Q"]],
+[["Both are the same width. Equate them.","இரண்டும் ஒரே அகலம். சமப்படுத்துக."],`x cot θ₁ = h cot θ₂ ⇒ x = ${F("h cot θ₂","cot θ₁")}`],
+[["Add the lower part h to get the full height.","முழு உயரம் பெற கீழ்ப்பகுதி h-ஐக் கூட்டுக."],`PQ = x + h = <b>h(1 + ${F("cot θ₂","cot θ₁")})</b> ✔`]],
+tip:["Remember cot θ = 1 / tan θ. Check: if θ₁ = θ₂, the height is 2h.","cot θ = 1 / tan θ. சரிபார்ப்பு: θ₁ = θ₂ எனில் உயரம் 2h."],ans:20,u:["If h = 10 m and θ₁ = θ₂, find the height (m)","h = 10 மீ, θ₁ = θ₂ எனில் உயரம் (மீ)"]},
+{n:["6.4 Q1","6.4 வி1"],t:["Two trees","இரு மரங்கள்"],
+q:["From the top of a 13 m tree, the angles of elevation and depression of the top and bottom of another tree are 45° and 30°. Find the height of the second tree. (√3 = 1.732)","13 மீ உயரமுள்ள ஒரு மரத்தின் உச்சியிலிருந்து மற்றொரு மரத்தின் உச்சி, அடியின் ஏற்ற, இறக்கக் கோணங்கள் முறையே 45°, 30° எனில், இரண்டாவது மரத்தின் உயரம் காண்க. (√3 = 1.732)"],
+pts:{B:[0,0],A:[0,13],D:[22.5,0],E:[22.5,13],C:[22.5,35.5]},
+solid:[["B","A"],["D","C"],["B","D"]],dash:[["A","E"]],sight:[["A","C"],["A","D"]],ang:[["A","E","C","45°",34],["A","E","D","30°",48]],lab:[[0,6.5,"13 m"],[22.5,6.5,"13 m"],[22.5,24,"x"]],icon:[["🌳","A"],["🌴","C"]],
+s:[[["AB is the first tree, CD the second. Draw AE ⟂ CD. Then ED = AB = 13 m. Let CE = x.","AB முதல் மரம், CD இரண்டாம் மரம். AE ⟂ CD வரைக. ED = AB = 13 மீ. CE = x என்க."],"CD = x + 13"],
+[["Start with the lower triangle: it has the known side 13.","தெரிந்த பக்கம் 13 உள்ள கீழ் முக்கோணத்தில் தொடங்குக."],`tan 30° = ${F("13","AE")} ⇒ AE = 13√3`,["A","E","D"]],
+[["Upper triangle: tan 45° = 1, so the two sides are equal.","மேல் முக்கோணம்: tan 45° = 1; இரு பக்கங்களும் சமம்."],`tan 45° = ${F("x","AE")} ⇒ x = 13√3`,["A","E","C"]],
+[["Add both parts.","இரு பகுதிகளையும் கூட்டுக."],"CD = 13 + 13√3 = 13 × 2.732 = <b>35.52 m</b>"]],
+tip:["Do not forget to add the 13 m below the horizontal line.","கிடைக்கோட்டிற்குக் கீழுள்ள 13 மீ-ஐக் கூட்ட மறக்காதீர்."],ans:35.52,u:["Height (m)","உயரம் (மீ)"]},
+{n:["6.4 Q2","6.4 வி2"],t:["Ship and hill","கப்பலும் குன்றும்"],
+q:["A man on the deck of a ship, 40 m above water level, observes the angle of elevation of the top of a hill as 60° and the angle of depression of its base as 30°. Find the distance of the hill from the ship and the height of the hill. (√3 = 1.732)","நீர்மட்டத்திலிருந்து 40 மீ உயரத்தில் கப்பலின் மேல்தளத்தில் நிற்பவர், ஒரு குன்றின் உச்சியின் ஏற்றக்கோணம் 60°, அடியின் இறக்கக்கோணம் 30° எனக் காண்கிறார். கப்பலிலிருந்து குன்றின் தொலைவையும் குன்றின் உயரத்தையும் காண்க. (√3 = 1.732)"],
+sea:1,pts:{B:[0,0],A:[0,40],D:[69.3,0],E:[69.3,40],C:[69.3,160]},
+solid:[["B","A"],["D","C"],["B","D"]],dash:[["A","E"]],sight:[["A","C"],["A","D"]],ang:[["A","E","C","60°",30],["A","E","D","30°",44]],lab:[[0,20,"40 m"],[69.3,20,"40 m"],[69.3,100,"x"]],icon:[["🚢","B"],["⛰️","C"]],
+s:[[["AB = 40 m is the deck height, CD the hill. Draw AE ⟂ CD, so ED = 40 m. Let CE = x.","AB = 40 மீ மேல்தள உயரம், CD குன்று. AE ⟂ CD வரைக; ED = 40 மீ. CE = x என்க."],"CD = x + 40, BD = AE"],
+[["The depression triangle gives the distance.","இறக்கக்கோண முக்கோணம் தொலைவைத் தரும்."],`tan 30° = ${F("40","AE")} ⇒ AE = 40√3 = <b>69.28 m</b>`,["A","E","D"]],
+[["The elevation triangle gives the upper part.","ஏற்றக்கோண முக்கோணம் மேல்பகுதியைத் தரும்."],`tan 60° = ${F("x","40√3")} ⇒ x = 40√3 × √3 = 120 m`,["A","E","C"]],
+[["Height of hill = upper part + deck height.","குன்றின் உயரம் = மேல்பகுதி + மேல்தள உயரம்."],"CD = 120 + 40 = <b>160 m</b>"]],
+tip:["The question asks for two answers: distance and height.","இரண்டு விடைகள் வேண்டும்: தொலைவு, உயரம்."],ans:160,u:["Height of hill (m)","குன்றின் உயரம் (மீ)"]},
+{n:["6.4 Q3","6.4 வி3"],t:["Cloud and reflection","மேகமும் பிம்பமும்"],
+q:["The angle of elevation of a cloud from a point h metres above a lake is θ₁ and the angle of depression of its reflection is θ₂. Prove that the height of the cloud is h(tan θ₁ + tan θ₂) / (tan θ₂ − tan θ₁).","ஓர் ஏரியின் மேலே h மீ உயரத்தில் உள்ள புள்ளியிலிருந்து மேகத்தின் ஏற்றக்கோணம் θ₁, நீரில் அதன் பிம்பத்தின் இறக்கக்கோணம் θ₂ எனில், மேகத்தின் உயரம் h(tan θ₁ + tan θ₂) / (tan θ₂ − tan θ₁) என நிறுவுக."],
+sea:1,pts:{B:[0,0],A:[0,5],M:[20,5],N:[20,0],C:[20,15],"C'":[20,-15]},
+solid:[["B","A"],["C","N"],["B","N"]],dash:[["A","M"],["N","C'"]],sight:[["A","C"],["A","C'"]],ang:[["A","M","C","θ₁",44],["A","M","C'","θ₂",34]],lab:[[0,2.5,"h"],[20,10,"H − h"],[20,-9,"H"]],icon:[["🧍","A"],["☁️","C"],["☁️","C'"]],
+s:[[["Key idea: the reflection is as deep below the water as the cloud is high above it. So NC' = NC = H.","முக்கியக் கருத்து: மேகம் நீருக்கு மேல் எவ்வளவு உயரமோ, பிம்பம் அவ்வளவு ஆழத்தில் தெரியும். NC' = NC = H."],"MC = H − h, MC' = H + h"],
+[["Triangle with the cloud.","மேகம் உள்ள முக்கோணம்."],`tan θ₁ = ${F("H−h","AM")} ⇒ AM = ${F("H−h","tan θ₁")} …(1)`,["A","M","C"]],
+[["Triangle with the reflection.","பிம்பம் உள்ள முக்கோணம்."],`tan θ₂ = ${F("H+h","AM")} ⇒ AM = ${F("H+h","tan θ₂")} …(2)`,["A","M","C'"]],
+[["Equate (1) and (2) and cross multiply.","(1), (2)-ஐச் சமப்படுத்தி குறுக்குப் பெருக்கல் செய்க."],"(H − h) tan θ₂ = (H + h) tan θ₁"],
+[["Collect the H terms on one side.","H உள்ள உறுப்புகளை ஒரு பக்கம் சேர்க்க."],`H (tan θ₂ − tan θ₁) = h (tan θ₁ + tan θ₂)<br><b>H = ${F("h(tan θ₁ + tan θ₂)","tan θ₂ − tan θ₁")}</b> ✔`]],
+tip:["MC' is H + h, not H − h.","MC' = H + h; H − h அல்ல."],ans:20,u:["If h = 10 m, θ₁ = 30°, θ₂ = 60°, find H (m)","h = 10 மீ, θ₁ = 30°, θ₂ = 60° எனில் H (மீ)"]},
+{n:["6.4 Q4","6.4 வி4"],t:["Cell phone tower","அலைபேசிக் கோபுரம்"],
+q:["The angle of elevation of the top of a cell phone tower from the foot of an apartment is 60° and the angle of depression of the foot of the tower from the top of the apartment is 30°. The apartment is 50 m high. Find the height of the tower. The minimum height as per radiation norms is 120 m. Does this tower meet the norms?","ஓர் அடுக்குமாடிக் கட்டடத்தின் அடியிலிருந்து அலைபேசிக் கோபுர உச்சியின் ஏற்றக்கோணம் 60°. கட்டட உச்சியிலிருந்து கோபுர அடியின் இறக்கக்கோணம் 30°. கட்டடத்தின் உயரம் 50 மீ எனில் கோபுரத்தின் உயரம் காண்க. கதிர்வீச்சுக் கட்டுப்பாட்டு விதிப்படி கோபுரத்தின் குறைந்தபட்ச உயரம் 120 மீ. இக்கோபுரம் விதியை நிறைவு செய்கிறதா?"],
+pts:{B:[0,0],A:[0,50],D:[86.6,0],C:[86.6,150],X:[86.6,50]},
+solid:[["B","A"],["D","C"],["B","D"]],dash:[["A","X"]],sight:[["B","C"],["A","D"]],ang:[["B","D","C","60°",30],["A","X","D","30°",44],["D","B","A","30°",44]],lab:[[0,25,"50 m"],[86.6,90,"h"]],icon:[["🏢","A"],["📡","C"]],
+s:[[["AB is the apartment, CD the tower. The depression 30° at A equals ∠ADB (alternate angles).","AB கட்டடம், CD கோபுரம். A-யில் இறக்கக்கோணம் 30° = ∠ADB (ஒன்றுவிட்ட கோணங்கள்)."],"AB = 50 m, CD = h"],
+[["Find the distance BD first.","முதலில் தொலைவு BD காண்க."],`tan 30° = ${F("50","BD")} ⇒ BD = 50√3`,["A","B","D"]],
+[["Now use the 60° angle at B.","இப்போது B-யில் உள்ள 60° கோணத்தைப் பயன்படுத்துக."],`tan 60° = ${F("h","50√3")} ⇒ <b>h = 150 m</b>`,["B","D","C"]],
+[["Compare with the norm.","விதியுடன் ஒப்பிடுக."],"150 m > 120 m ⇒ <b>✅ Yes / ஆம்</b>"]],
+tip:["Write the final conclusion in words too.","இறுதி முடிவைச் சொற்களிலும் எழுதுக."],ans:150,u:["Height of tower (m)","கோபுரத்தின் உயரம் (மீ)"]},
+{n:["6.4 Q5","6.4 வி5"],t:["Lamp post and apartment","விளக்குக் கம்பமும் கட்டடமும்"],
+q:["From the top of a 66 m apartment, the angles of elevation and depression of the top and bottom of a lamp post are 60° and 30°. Find (i) the height of the lamp post (ii) the difference between the heights (iii) the distance between them. (√3 = 1.732)","66 மீ உயரமுள்ள அடுக்குமாடிக் கட்டடத்தின் உச்சியிலிருந்து ஒரு விளக்குக் கம்பத்தின் உச்சி, அடியின் ஏற்ற, இறக்கக் கோணங்கள் 60°, 30°. (i) விளக்குக் கம்பத்தின் உயரம் (ii) இரு உயரங்களின் வேறுபாடு (iii) இரண்டிற்கும் இடையே உள்ள தொலைவு காண்க. (√3 = 1.732)"],
+pts:{B:[0,0],A:[0,66],D:[114.3,0],E:[114.3,66],C:[114.3,264]},
+solid:[["B","A"],["D","C"],["B","D"]],dash:[["A","E"]],sight:[["A","C"],["A","D"]],ang:[["A","E","C","60°",30],["A","E","D","30°",44]],lab:[[0,33,"66 m"],[114.3,33,"66 m"],[114.3,165,"x"]],icon:[["🏢","A"],["💡","C"]],
+s:[[["AB is the apartment, CD the lamp post. Draw AE ⟂ CD, so ED = 66 m.","AB கட்டடம், CD விளக்குக் கம்பம். AE ⟂ CD வரைக; ED = 66 மீ."],"CE = x"],
+[["(iii) Distance comes from the lower triangle.","(iii) கீழ் முக்கோணத்திலிருந்து தொலைவு."],`tan 30° = ${F("66","AE")} ⇒ AE = 66√3 = <b>114.31 m</b>`,["A","E","D"]],
+[["Upper triangle.","மேல் முக்கோணம்."],`tan 60° = ${F("x","66√3")} ⇒ x = 66 × 3 = 198 m`,["A","E","C"]],
+[["(i) Total height of the lamp post.","(i) கம்பத்தின் மொத்த உயரம்."],"CD = 198 + 66 = <b>264 m</b>"],
+[["(ii) Difference of heights is just CE.","(ii) உயரங்களின் வேறுபாடு CE தான்."],"264 − 66 = <b>198 m</b>"]],
+tip:["Answer all three parts with units.","மூன்று பகுதிகளுக்கும் அலகுடன் விடை எழுதுக."],ans:264,u:["Height of lamp post (m)","கம்பத்தின் உயரம் (மீ)"]},
+{n:["6.4 Q6","6.4 வி6"],t:["Three villagers","மூன்று கிராமவாசிகள்"],
+q:["Villagers A, B and C see each other by telescope across a valley. The horizontal distance between A and B is 8 km and between B and C is 12 km. The angle of depression of B from A is 20° and the angle of elevation of C from B is 30°. Find the vertical height between (i) A and B (ii) B and C. (tan 20° = 0.3640, √3 = 1.732)","A, B, C என்ற மூன்று கிராமவாசிகள் ஒரு பள்ளத்தாக்கின் குறுக்கே தொலைநோக்கி மூலம் ஒருவரையொருவர் பார்க்கின்றனர். A, B இடையே கிடைமட்டத் தொலைவு 8 கி.மீ; B, C இடையே 12 கி.மீ. A-யிலிருந்து B-யின் இறக்கக்கோணம் 20°; B-யிலிருந்து C-யின் ஏற்றக்கோணம் 30°. (i) A, B (ii) B, C இடையே உள்ள செங்குத்து உயரம் காண்க. (tan 20° = 0.3640, √3 = 1.732)"],
+pts:{B:[0,0],D:[-8,0],A:[-8,2.91],E:[12,0],C:[12,6.93],X:[0,2.91]},
+solid:[["D","A"],["D","E"],["E","C"]],dash:[["A","X"]],sight:[["A","B"],["B","C"]],ang:[["A","X","B","20°",38],["B","D","A","20°",38],["B","E","C","30°",38]],lab:[[-4,-1.3,"8 km"],[6,-1.3,"12 km"]],icon:[["🧍","A"],["🧍","B"],["🧍","C"]],
+s:[[["Draw perpendiculars AD and CE to the horizontal line through B. Depression 20° at A = ∠ABD.","B வழியான கிடைக்கோட்டிற்கு AD, CE செங்குத்துகள் வரைக. A-யில் இறக்கக்கோணம் 20° = ∠ABD."],"DB = 8 km, BE = 12 km"],
+[["(i) Triangle ADB.","(i) முக்கோணம் ADB."],`tan 20° = ${F("AD","8")} ⇒ AD = 8 × 0.3640 = <b>2.91 km</b>`,["A","D","B"]],
+[["(ii) Triangle BEC.","(ii) முக்கோணம் BEC."],`tan 30° = ${F("CE","12")} ⇒ CE = ${F("12","√3")} = 4√3 = <b>6.93 km</b>`,["B","E","C"]]],
+tip:["Here the units are km, not m.","இங்கு அலகு கி.மீ; மீ அல்ல."],ans:6.93,u:["Height between B and C (km)","B, C இடையே உயரம் (கி.மீ)"]}
+];
+const PC=[
+[["The line from the observer's eye to the object is the ______.","காண்பவரின் கண்ணிலிருந்து பொருளுக்கு வரையப்படும் கோடு ______."],[["line of sight","பார்வைக் கோடு"],["horizontal line","கிடைநிலைக் கோடு"],["vertical line","செங்குத்துக் கோடு"]],0],
+[["Which instrument measures the angle between an object and the observer's eye?","பொருளுக்கும் காண்பவரின் கண்ணுக்கும் இடைப்பட்ட கோணத்தை அளக்கும் கருவி எது?"],[["Thermometer","வெப்பமானி"],["Clinometer","சாய்வுமானி (Clinometer)"],["Ruler","அளவுகோல்"]],1],
+[["Line of sight above the horizontal gives the angle of ______.","பார்வைக் கோடு கிடைமட்டத்திற்கு மேலே இருந்தால் உருவாவது ______."],[["depression","இறக்கக்கோணம்"],["elevation","ஏற்றக்கோணம்"],["rotation","சுழற்சிக் கோணம்"]],1],
+[["As we move towards the foot of a tower, the angle of elevation ______.","கோபுரத்தின் அடியை நோக்கி நகரும்போது ஏற்றக்கோணம் ______."],[["increases","அதிகரிக்கும்"],["decreases","குறையும்"],["stays same","மாறாது"]],0],
+[["Line of sight below the horizontal gives the angle of ______.","பார்வைக் கோடு கிடைமட்டத்திற்குக் கீழே இருந்தால் உருவாவது ______."],[["elevation","ஏற்றக்கோணம்"],["depression","இறக்கக்கோணம்"],["rotation","சுழற்சிக் கோணம்"]],1],
+[["Thinking Corner: minimum number of measurements needed to find a height or distance?","சிந்தனைக் களம்: உயரம் அல்லது தொலைவு காணத் தேவையான குறைந்தபட்ச அளவுகள் எத்தனை?"],[["1","1"],["2 (one length + one angle)","2 (ஒரு நீளம் + ஒரு கோணம்)"],["4","4"]],1]
+];
+
+const $=i=>document.getElementById(i),cv=$('cv'),c=cv.getContext('2d'),cols=["#2563eb","#7c3aed","#db2777","#ea580c","#059669"];
+let lang=0,cur=0,shown=0,hi=null,t0=0,W,H,M;
+const L=a=>a[lang],U=s=>lang?s.replace(/ km$/," கி.மீ").replace(/ m$/," மீ"):s;
+function size(){W=cv.clientWidth;H=Math.max(330,Math.min(460,W*.8));const r=devicePixelRatio||1;cv.width=W*r;cv.height=H*r;cv.style.height=H+"px";c.setTransform(r,0,0,r,0,0)}
+function map(p){const v=Object.values(p.pts),xs=v.map(a=>a[0]),ys=v.map(a=>a[1]),a=Math.min(...xs),b=Math.max(...xs),d=Math.min(0,...ys),e=Math.max(...ys);
+const s=Math.min((W-100)/(b-a),(H-80)/(e-d)),ox=(W-(b-a)*s)/2-a*s,oy=(H+(e-d)*s)/2+d*s;M=([x,y])=>[ox+x*s,oy-y*s]}
+function seg(a,b,col,k,w=3,dash){if(k<=0)return;c.beginPath();c.setLineDash(dash?[7,5]:[]);c.strokeStyle=col;c.lineWidth=w;c.moveTo(...a);c.lineTo(a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k);c.stroke();c.setLineDash([])}
+function tag(s,x,y,col){c.font="bold 13px system-ui";c.textAlign="center";c.textBaseline="middle";const w=c.measureText(s).width+8;c.fillStyle="#fffe";c.fillRect(x-w/2,y-9,w,18);c.fillStyle=col;c.fillText(s,x,y)}
+function draw(now){
+ requestAnimationFrame(draw);if(cur>=P.length||!W)return;
+ const p=P[cur],T=(now-t0)/1000,k=(a,b)=>Math.max(0,Math.min(1,(T-a)/(b-a)));map(p);
+ const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,"#bae6fd");g.addColorStop(1,"#fef9c3");c.fillStyle=g;c.fillRect(0,0,W,H);
+ const gy=M([0,0])[1];c.fillStyle=p.sea?"#38bdf8aa":"#86efac";c.fillRect(0,gy,W,H-gy);
+ c.font="24px system-ui";c.textAlign="center";c.textBaseline="middle";c.fillText("☀️",22,22);
+ const q=n=>M(p.pts[n]);
+ if(hi){c.beginPath();hi.forEach((n,i)=>c[i?'lineTo':'moveTo'](...q(n)));c.closePath();c.fillStyle=`rgba(250,204,21,${.45+.25*Math.sin(now/250)})`;c.fill()}
+ p.solid.forEach(([a,b])=>seg(q(a),q(b),"#334155",k(0,1),5));
+ p.dash.forEach(([a,b])=>seg(q(a),q(b),"#475569",k(.8,1.6),2,true));
+ p.sight.forEach(([a,b],i)=>{const s=1.6+i*1.2,col=["#dc2626","#7c3aed"][i];seg(q(a),q(b),col,k(s,s+1.2));
+  if(T>4){const m=(now/1800+i*.5)%1,A=q(a),B=q(b);c.beginPath();c.fillStyle=col;c.arc(A[0]+(B[0]-A[0])*m,A[1]+(B[1]-A[1])*m,5,0,7);c.fill()}});
+ if(T>4)p.ang.forEach(([v,a,b,s,r],i)=>{const V=q(v),dir=n=>Math.atan2(q(n)[1]-V[1],q(n)[0]-V[0]),x=dir(a);let d=dir(b)-x;d=Math.atan2(Math.sin(d),Math.cos(d));
+  const col=cols[(i+2)%5];c.beginPath();c.strokeStyle=col;c.lineWidth=2.5;c.arc(...V,r,x,x+d,d<0);c.stroke();tag(s,V[0]+(r+16)*Math.cos(x+d/2),V[1]+(r+16)*Math.sin(x+d/2),col)});
+ p.lab.forEach(([x,y,s])=>{const a=M([x,y]);tag(U(s),a[0],a[1],"#b91c1c")});
+ p.icon.forEach(([e,n])=>{const a=q(n);c.font="24px system-ui";c.textAlign="center";c.fillStyle="#000";c.fillText(e,a[0],a[1]-14+2*Math.sin(now/400))});
+ const cx=Object.keys(p.pts).reduce((s,n)=>s+q(n)[0],0)/Object.keys(p.pts).length;
+ Object.keys(p.pts).forEach(n=>{if(n=="X")return;const a=q(n);tag(n,a[0]+(a[0]<cx?-18:18),a[1]+(p.pts[n][1]==0?13:0),"#4f1d96")});
+}
+function step(){const p=P[cur];if(shown>=p.s.length)return;const [say,work,tri]=p.s[shown],i=shown++,d=document.createElement('div');d.className='step';d.style.borderColor=cols[i%5];d.style.background=cols[i%5]+"18";
+d.innerHTML=`<b>${L(["Step","படி"])} ${i+1}</b> 👨‍🏫 ${L(say)}<div class="w">${lang?work.replace(/ km\b/g," கி.மீ").replace(/ m\b/g," மீ").replace("Yes / ",""):work.replace(" / ஆம்","")}</div>`;
+d.onclick=()=>hi=tri||null;$('sol').appendChild(d);hi=tri||null;if(shown==p.s.length){$('tip').hidden=false}}
+function party(){for(let i=0;i<60;i++){const e=document.createElement('div');e.className='f';e.style.left=Math.random()*100+"vw";e.style.background=`hsl(${Math.random()*360},90%,55%)`;e.style.animationDelay=Math.random()+"s";document.body.appendChild(e);setTimeout(()=>e.remove(),3800)}}
+function progress(){const box=$('pc');box.innerHTML=`<h2>${L(["📊 Progress Check","📊 முன்னேற்றச் சோதனை"])}</h2>`;
+PC.forEach(([q,o,a],i)=>{const d=document.createElement('div');d.className='pc';d.innerHTML=`<b>${i+1}. ${L(q)}</b><br>`;o.forEach((x,j)=>{const b=document.createElement('button');b.textContent=L(x);b.onclick=()=>{b.style.background=j==a?"#059669":"#dc2626";b.textContent=L(x)+(j==a?" ✔":" ✘");if(j==a)party()};d.appendChild(b)});box.appendChild(d)})}
+function load(i){cur=i;shown=0;hi=null;t0=performance.now();
+[...$('tabs').children].forEach((b,j)=>{b.className=j==i?'on':'';b.textContent=j<P.length?L(P[j].n):L(["📊 Progress Check","📊 சோதனை"])});
+const set=(id,a)=>$(id).textContent=L(a);
+set('h1',["🔭 Elevation and Depression Fun Class","🔭 ஏற்ற, இறக்கக்கோண மகிழ்ச்சி வகுப்பு"]);
+set('th',["👨‍🏫 Teacher's Explanation","👨‍🏫 ஆசிரியர் விளக்கம்"]);set('next',["Next step ➡","அடுத்த படி ➡"]);set('all',["Show all","அனைத்தும் காட்டு"]);set('re',["🔄 Replay diagram","🔄 படத்தை மீண்டும் வரை"]);set('yh',["🎯 Your turn","🎯 உங்கள் முறை"]);set('chk',["Check ✔","சரிபார் ✔"]);
+$('en').style.background=lang?"#64748b":"#059669";$('ta').style.background=lang?"#059669":"#64748b";document.documentElement.lang=lang?"ta":"en";
+const isPC=i==P.length;$('sum').hidden=isPC;$('pc').hidden=!isPC;if(isPC){progress();return}
+const p=P[i];$('title').textContent=L(p.n)+": "+L(p.t);set('q',p.q);set('ask',p.u);$('tip').textContent="💡 "+L(p.tip);$('tip').hidden=true;$('sol').innerHTML="";$('ans').value="";$('fb').textContent="";size()}
+for(let i=0;i<=P.length;i++){const b=document.createElement('button');b.onclick=()=>load(i);$('tabs').appendChild(b)}
+$('en').onclick=()=>{lang=0;load(cur)};$('ta').onclick=()=>{lang=1;load(cur)};
+$('next').onclick=step;$('all').onclick=()=>{while(shown<P[cur].s.length)step()};$('re').onclick=()=>{t0=performance.now();hi=null};
+$('chk').onclick=()=>{const ok=Math.abs(parseFloat($('ans').value)-P[cur].ans)<=.05;$('fb').textContent=ok?L(["🎉 Excellent! Correct!","🎉 அருமை! சரியான விடை!"]):L(["🤔 Try again!","🤔 மீண்டும் முயற்சி செய்!"]);$('fb').style.color=ok?"#059669":"#dc2626";if(ok)party()};
+addEventListener('resize',()=>{if(cur<P.length)size()});load(0);requestAnimationFrame(draw);
+</script></body></html>

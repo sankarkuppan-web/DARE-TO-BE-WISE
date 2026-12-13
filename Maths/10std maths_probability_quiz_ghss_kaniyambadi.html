@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 10 Probability Quiz | GHSS KANIYAMBADI</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono for crisp math fractions -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f1f5f9;
+            color: #0f172a;
+        }
+        .font-math {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Smooth Continuous Marquee Banner */
+        @keyframes marqueeScroll {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marqueeScroll 28s linear infinite;
+        }
+        .marquee-wrapper:hover .marquee-track {
+            animation-play-state: paused;
+        }
+
+        /* Tactile Card & Button Transitions */
+        .option-btn {
+            transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .option-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px -4px rgba(30, 58, 138, 0.12);
+        }
+        .option-btn:active:not(:disabled) {
+            transform: translateY(0px);
+        }
+
+        /* Subtle Entrance Animation */
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-enter {
+            animation: fadeSlideUp 0.35s ease-out forwards;
+        }
+
+        /* Print Certificate Styling */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #certificate-area, #certificate-area * {
+                visibility: visible;
+            }
+            #certificate-area {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100%;
+                margin: 0;
+                padding: 24px;
+                box-shadow: none !important;
+                border: 6px double #1e3a8a !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-gradient-to-br from-slate-100 via-indigo-50/40 to-sky-100/50">
+
+    <!-- TOP CONTINUOUS SCROLLING MARQUEE BANNER -->
+    <div class="marquee-wrapper bg-gradient-to-r from-indigo-950 via-blue-900 to-indigo-950 text-white border-b-2 border-amber-400 overflow-hidden py-2 shadow-md z-40 sticky top-0 no-print">
+        <div class="marquee-track flex items-center">
+            <!-- Block 1 -->
+            <div class="flex items-center gap-6 px-6 whitespace-nowrap text-xs sm:text-sm tracking-wide">
+                <span class="inline-flex items-center gap-2 font-extrabold text-amber-300 text-sm sm:text-base uppercase tracking-wider">
+                    <i class="fa-solid fa-school"></i> GHSS KANIYAMBADI
+                </span>
+                <span class="text-indigo-300">&bull;</span>
+                <span class="font-semibold text-white">Grade 10 Mathematics &mdash; Interactive Probability Quiz</span>
+                <span class="text-indigo-300">&bull;</span>
+                <span class="inline-flex items-center gap-1.5 bg-white/10 border border-white/20 px-3 py-0.5 rounded-full text-emerald-300 font-semibold">
+                    <i class="fa-solid fa-chalkboard-user"></i> Created by K.Sankar, BT Maths, GHSS KANIYAMBADI
+                </span>
+                <span class="text-indigo-300">&bull;</span>
+                <span class="text-sky-200">Sample Space &bull; Coins &bull; Dice &bull; Cards &bull; Addition Theorem P(A &cup; B)</span>
+                <span class="text-indigo-300">&bull;</span>
+            </div>
+            <!-- Block 2 (Seamless Duplicate) -->
+            <div class="flex items-center gap-6 px-6 whitespace-nowrap text-xs sm:text-sm tracking-wide" aria-hidden="true">
+                <span class="inline-flex items-center gap-2 font-extrabold text-amber-300 text-sm sm:text-base uppercase tracking-wider">
+                    <i class="fa-solid fa-school"></i> GHSS KANIYAMBADI
+                </span>
+                <span class="text-indigo-300">&bull;</span>
+                <span class="font-semibold text-white">Grade 10 Mathematics &mdash; Interactive Probability Quiz</span>
+                <span class="text-indigo-300">&bull;</span>
+                <span class="inline-flex items-center gap-1.5 bg-white/10 border border-white/20 px-3 py-0.5 rounded-full text-emerald-300 font-semibold">
+                    <i class="fa-solid fa-chalkboard-user"></i> Created by K.Sankar, BT Maths, GHSS KANIYAMBADI
+                </span>
+                <span class="text-indigo-300">&bull;</span>
+                <span class="text-sky-200">Sample Space &bull; Coins &bull; Dice &bull; Cards &bull; Addition Theorem P(A &cup; B)</span>
+                <span class="text-indigo-300">&bull;</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN HEADER / EDUCATOR HUD -->
+    <header class="w-full max-w-5xl mx-auto px-4 pt-4 sm:pt-5 no-print">
+        <div class="bg-white/95 backdrop-blur-md rounded-2xl shadow-sm border border-slate-200/80 px-4 py-3 sm:px-6 flex flex-wrap items-center justify-between gap-3">
+            <!-- School & Subject Identity -->
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-indigo-700 to-blue-600 text-white flex items-center justify-center shadow-md shrink-0">
+                    <i class="fa-solid fa-dice text-xl"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider bg-indigo-100 text-indigo-800 px-2.5 py-0.5 rounded-full">
+                            GHSS KANIYAMBADI
+                        </span>
+                        <span class="text-[11px] font-bold bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full">
+                            Class 10 Maths
+                        </span>
+                    </div>
+                    <h1 class="font-bold text-slate-900 text-base sm:text-lg leading-snug mt-0.5">
+                        Probability Mastery Assessment
+                    </h1>
+                </div>
+            </div>
+
+            <!-- Educator Identity Badge & Audio Toggle -->
+            <div class="flex items-center gap-2.5 ml-auto sm:ml-0">
+                <div class="text-right bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-xl">
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Educator</div>
+                    <div class="text-xs sm:text-sm font-bold text-indigo-900">K.Sankar, BT Maths</div>
+                    <div class="text-[10px] font-semibold text-emerald-700">GHSS KANIYAMBADI</div>
+                </div>
+
+                <button id="btn-sound" type="button" class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 flex items-center justify-center transition" title="Toggle Sound Effects">
+                    <i id="sound-icon" class="fa-solid fa-volume-high"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="flex-1 w-full max-w-5xl mx-auto px-4 py-5 sm:py-6 flex flex-col justify-center">
+
+        <!-- =====================================================================
+             SCREEN 1: WELCOME / START SCREEN
+             ===================================================================== -->
+        <section id="screen-start" class="animate-enter bg-white rounded-3xl shadow-xl border border-slate-200/90 overflow-hidden">
+            <!-- Top Decorative Header Strip -->
+            <div class="bg-gradient-to-r from-indigo-900 via-blue-800 to-indigo-900 px-6 py-7 sm:px-10 sm:py-8 text-white relative overflow-hidden">
+                <div class="relative z-10 max-w-2xl">
+                    <div class="inline-flex items-center gap-2 bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-3">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        <span>TN State Board &amp; NCERT Class 10 Syllabus</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-2">
+                        Probability Interactive Quiz
+                    </h2>
+                    <p class="text-indigo-100 text-sm sm:text-base leading-relaxed">
+                        Test your problem-solving skills across 15 curated questions covering Sample Space, Coins, Dice, Playing Cards, Colored Balls, Leap Years, Complementary Events, and the Addition Theorem of Probability.
+                    </p>
+                </div>
+                <!-- Decorative Background Icon -->
+                <i class="fa-solid fa-chart-pie text-white/10 text-[150px] absolute -right-6 -bottom-8 pointer-events-none"></i>
+            </div>
+
+            <!-- Form & Configuration Body -->
+            <div class="p-6 sm:p-10 space-y-6">
+                <!-- Educator Attribution Banner -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-emerald-50/80 border border-emerald-200 rounded-2xl px-4 py-3.5">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold shrink-0 shadow-sm">
+                            KS
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold uppercase tracking-wider text-emerald-700">Prepared &amp; Guided By</p>
+                            <p class="text-sm sm:text-base font-extrabold text-slate-900">K.Sankar, BT Maths, GHSS KANIYAMBADI</p>
+                        </div>
+                    </div>
+                    <span class="text-xs font-semibold bg-white text-emerald-800 border border-emerald-200 px-3 py-1 rounded-full self-start sm:self-center">
+                        15 Questions &bull; Instant Solutions
+                    </span>
+                </div>
+
+                <!-- Student Details Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="student-name" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                            Student Full Name <span class="text-rose-500">*</span>
+                        </label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                <i class="fa-solid fa-user-graduate"></i>
+                            </span>
+                            <input type="text" id="student-name" placeholder="Enter your name (e.g., Arjun R.)"
+                                class="w-full pl-10 pr-4 py-3 rounded-xl border-2 border-slate-200 focus:border-indigo-600 focus:outline-none text-sm font-semibold text-slate-800 transition" />
+                        </div>
+                        <p id="name-error" class="hidden text-xs font-semibold text-rose-600 mt-1">
+                            <i class="fa-solid fa-circle-exclamation mr-1"></i>Please enter your name for your Certificate of Completion.
+                        </p>
+                    </div>
+
+                    <div>
+                        <label for="student-section" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                            Class &amp; Section (Optional)
+                        </label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                <i class="fa-solid fa-users"></i>
+                            </span>
+                            <input type="text" id="student-section" value="Grade 10 - Section A" placeholder="e.g., Grade 10 - Section A"
+                                class="w-full pl-10 pr-4 py-3 rounded-xl border-2 border-slate-200 focus:border-indigo-600 focus:outline-none text-sm font-semibold text-slate-800 transition" />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mode Selector -->
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
+                        Select Assessment Mode
+                    </label>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <button type="button" id="mode-practice" class="mode-card text-left p-4 rounded-2xl border-2 border-indigo-600 bg-indigo-50/70 transition relative">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="font-bold text-indigo-950 text-base flex items-center gap-2">
+                                    <i class="fa-solid fa-lightbulb text-amber-500"></i> Practice Mode
+                                </span>
+                                <span class="mode-check w-5 h-5 rounded-full bg-indigo-600 text-white flex items-center justify-center text-xs">
+                                    <i class="fa-solid fa-check"></i>
+                                </span>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Untimed learning mode with immediate feedback and step-by-step formula solutions after every question.
+                            </p>
+                        </button>
+
+                        <button type="button" id="mode-exam" class="mode-card text-left p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-slate-300 transition relative">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="font-bold text-slate-800 text-base flex items-center gap-2">
+                                    <i class="fa-solid fa-stopwatch text-rose-500"></i> Exam Mode (15 Mins)
+                                </span>
+                                <span class="mode-check hidden w-5 h-5 rounded-full bg-indigo-600 text-white flex items-center justify-center text-xs">
+                                    <i class="fa-solid fa-check"></i>
+                                </span>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Timed board-exam simulation (15 minutes). Review complete solutions on your final report card.
+                            </p>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Formula Quick Reference Strip -->
+                <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200">
+                    <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5 flex items-center gap-1.5">
+                        <i class="fa-solid fa-square-root-variable text-indigo-600"></i> Key Grade 10 Probability Formulas
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-math">
+                        <div class="bg-white p-2.5 rounded-xl border border-slate-200 text-slate-700">
+                            <span class="font-bold text-indigo-700">P(E)</span> = n(E) / n(S)
+                        </div>
+                        <div class="bg-white p-2.5 rounded-xl border border-slate-200 text-slate-700">
+                            <span class="font-bold text-emerald-700">P(E) + P(E&#772;)</span> = 1
+                        </div>
+                        <div class="bg-white p-2.5 rounded-xl border border-slate-200 text-slate-700">
+                            <span class="font-bold text-amber-700">P(A &cup; B)</span> = P(A)+P(B)&minus;P(A&cap;B)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Start Button -->
+                <div class="pt-1 flex justify-end">
+                    <button id="btn-start-quiz" type="button" class="w-full sm:w-auto bg-gradient-to-r from-indigo-700 to-blue-600 hover:from-indigo-800 hover:to-blue-700 text-white font-bold text-base px-8 py-4 rounded-2xl shadow-lg shadow-indigo-600/25 flex items-center justify-center gap-2.5 transition transform active:scale-[0.99]">
+                        <span>Start Probability Quiz</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             SCREEN 2: ACTIVE QUIZ INTERFACE
+             ===================================================================== -->
+        <section id="screen-quiz" class="hidden animate-enter space-y-4">
+            <!-- Quiz Progress & Live Stats Bar -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                    <div class="flex items-center gap-2.5">
+                        <span id="q-counter-badge" class="bg-indigo-900 text-white font-bold text-xs sm:text-sm px-3.5 py-1.5 rounded-xl">
+                            Question 1 of 15
+                        </span>
+                        <span id="q-topic-badge" class="bg-sky-100 text-sky-800 font-bold text-xs px-3 py-1.5 rounded-xl">
+                            Sample Space &amp; Coins
+                        </span>
+                    </div>
+
+                    <div class="flex items-center gap-2.5">
+                        <!-- Streak Pill -->
+                        <div id="quiz-streak-pill" class="hidden bg-amber-100 border border-amber-300 text-amber-800 px-3 py-1 rounded-xl text-xs font-extrabold items-center gap-1">
+                            <i class="fa-solid fa-fire text-orange-500"></i>
+                            <span id="quiz-streak-text">2 Streak</span>
+                        </div>
+
+                        <!-- Score Pill -->
+                        <div class="bg-emerald-50 border border-emerald-200 text-emerald-800 px-3 py-1 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-1.5">
+                            <i class="fa-solid fa-star text-emerald-600"></i>
+                            <span>Score: <span id="quiz-live-score">0</span></span>
+                        </div>
+
+                        <!-- Exam Timer Pill (Visible in Exam Mode) -->
+                        <div id="quiz-timer-pill" class="hidden bg-rose-50 border border-rose-200 text-rose-700 px-3 py-1 rounded-xl text-xs sm:text-sm font-math font-bold items-center gap-1.5">
+                            <i class="fa-regular fa-clock"></i>
+                            <span id="quiz-timer-text">15:00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                    <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-indigo-600 to-emerald-500 transition-all duration-300 rounded-full" style="width: 6.66%;"></div>
+                </div>
+            </div>
+
+            <!-- Question Card -->
+            <div class="bg-white rounded-3xl shadow-lg border border-slate-200/90 p-5 sm:p-8">
+                <!-- Optional Visual Aid Banner (Dice, Cards, Coins, Bag SVG) -->
+                <div id="q-visual-aid" class="hidden mb-5 p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-center">
+                    <!-- Injected via JS -->
+                </div>
+
+                <!-- Question Prompt -->
+                <h3 id="q-text" class="text-lg sm:text-xl font-bold text-slate-900 leading-relaxed mb-6">
+                    Question text loads here...
+                </h3>
+
+                <!-- 4 Multiple Choice Options -->
+                <div id="options-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <!-- Option buttons injected via JS -->
+                </div>
+
+                <!-- Step-by-Step Solution Box (Shown in Practice Mode after answering) -->
+                <div id="explanation-box" class="hidden mt-6 p-4 sm:p-5 rounded-2xl border-2 transition-all">
+                    <div class="flex items-start gap-3">
+                        <div id="explanation-icon" class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 mt-0.5 text-white">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h4 id="explanation-title" class="font-extrabold text-sm sm:text-base mb-1">Correct Answer!</h4>
+                            <p id="explanation-text" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Navigation Footer -->
+                <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between gap-3">
+                    <div class="text-xs font-semibold text-slate-400">
+                        <i class="fa-solid fa-school mr-1 text-indigo-400"></i> GHSS KANIYAMBADI &bull; K.Sankar, BT Maths
+                    </div>
+                    <button id="btn-next-question" type="button" disabled
+                        class="bg-indigo-700 disabled:bg-slate-300 disabled:cursor-not-allowed hover:bg-indigo-800 text-white font-bold text-sm sm:text-base px-6 py-3 rounded-xl shadow-md flex items-center gap-2 transition">
+                        <span id="btn-next-label">Next Question</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             SCREEN 3: FINAL RESULTS, TOPIC ANALYSIS & CERTIFICATE
+             ===================================================================== -->
+        <section id="screen-results" class="hidden animate-enter space-y-6">
+            <!-- Summary Hero Card -->
+            <div class="bg-white rounded-3xl shadow-xl border border-slate-200 p-6 sm:p-8 text-center no-print">
+                <div id="result-trophy-wrap" class="w-20 h-20 mx-auto rounded-2xl bg-amber-100 text-amber-500 flex items-center justify-center text-4xl mb-4 shadow-inner">
+                    <i class="fa-solid fa-trophy"></i>
+                </div>
+                <span class="inline-block bg-indigo-100 text-indigo-800 text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full mb-2">
+                    Assessment Completed &bull; GHSS KANIYAMBADI
+                </span>
+                <h2 id="result-heading" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-1">
+                    Outstanding Performance, Student!
+                </h2>
+                <p id="result-subheading" class="text-sm sm:text-base text-slate-600 mb-6">
+                    Here is your Grade 10 Probability performance report.
+                </p>
+
+                <!-- 4 Key Metrics Grid -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-3xl mx-auto mb-6">
+                    <div class="bg-indigo-50/80 border border-indigo-200 p-4 rounded-2xl">
+                        <div class="text-xs font-bold uppercase text-indigo-600">Total Score</div>
+                        <div id="stat-score" class="text-2xl sm:text-3xl font-extrabold text-indigo-950 mt-1">15 / 15</div>
+                    </div>
+                    <div class="bg-emerald-50/80 border border-emerald-200 p-4 rounded-2xl">
+                        <div class="text-xs font-bold uppercase text-emerald-600">Accuracy</div>
+                        <div id="stat-accuracy" class="text-2xl sm:text-3xl font-extrabold text-emerald-900 mt-1">100%</div>
+                    </div>
+                    <div class="bg-amber-50/80 border border-amber-200 p-4 rounded-2xl">
+                        <div class="text-xs font-bold uppercase text-amber-600">Grade / Remark</div>
+                        <div id="stat-grade" class="text-2xl sm:text-3xl font-extrabold text-amber-800 mt-1">A+</div>
+                    </div>
+                    <div class="bg-sky-50/80 border border-sky-200 p-4 rounded-2xl">
+                        <div class="text-xs font-bold uppercase text-sky-600">Best Streak</div>
+                        <div id="stat-streak" class="text-2xl sm:text-3xl font-extrabold text-sky-900 mt-1">15</div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-wrap items-center justify-center gap-3">
+                    <button id="btn-print-cert" type="button" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm px-6 py-3.5 rounded-xl shadow-md flex items-center gap-2 transition">
+                        <i class="fa-solid fa-print"></i>
+                        <span>Print / Save Certificate</span>
+                    </button>
+                    <button id="btn-toggle-review" type="button" class="bg-indigo-100 hover:bg-indigo-200 text-indigo-900 font-bold text-sm px-6 py-3.5 rounded-xl flex items-center gap-2 transition">
+                        <i class="fa-solid fa-list-check"></i>
+                        <span>Review All 15 Solutions</span>
+                    </button>
+                    <button id="btn-retake-quiz" type="button" class="bg-slate-800 hover:bg-slate-900 text-white font-bold text-sm px-6 py-3.5 rounded-xl flex items-center gap-2 transition">
+                        <i class="fa-solid fa-rotate-right"></i>
+                        <span>Retake Quiz</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- PRINTABLE CERTIFICATE OF COMPLETION -->
+            <div id="certificate-area" class="bg-white rounded-3xl shadow-xl border-4 border-double border-indigo-900 p-6 sm:p-10 relative overflow-hidden">
+                <!-- Decorative Corner Accents -->
+                <div class="absolute top-0 left-0 w-20 h-20 border-t-8 border-l-8 border-amber-400 rounded-tl-2xl pointer-events-none"></div>
+                <div class="absolute top-0 right-0 w-20 h-20 border-t-8 border-r-8 border-amber-400 rounded-tr-2xl pointer-events-none"></div>
+                <div class="absolute bottom-0 left-0 w-20 h-20 border-b-8 border-l-8 border-amber-400 rounded-bl-2xl pointer-events-none"></div>
+                <div class="absolute bottom-0 right-0 w-20 h-20 border-b-8 border-r-8 border-amber-400 rounded-br-2xl pointer-events-none"></div>
+
+                <div class="text-center max-w-2xl mx-auto space-y-4 py-2">
+                    <div class="inline-flex items-center gap-2 text-indigo-900 font-extrabold text-base sm:text-xl uppercase tracking-widest">
+                        <i class="fa-solid fa-school text-amber-500"></i>
+                        <span>GHSS KANIYAMBADI</span>
+                    </div>
+                    <div class="text-xs font-bold uppercase tracking-[0.2em] text-slate-500">
+                        Department of Mathematics &bull; Grade 10
+                    </div>
+
+                    <h3 class="text-2xl sm:text-4xl font-extrabold text-indigo-950 pt-2">
+                        Certificate of Achievement
+                    </h3>
+
+                    <p class="text-sm sm:text-base text-slate-600">
+                        This is to proudly certify that
+                    </p>
+
+                    <div id="cert-student-name" class="text-2xl sm:text-3xl font-extrabold text-emerald-800 border-b-2 border-slate-300 pb-2 px-6 inline-block">
+                        Student Name
+                    </div>
+                    <div id="cert-student-class" class="text-xs font-bold text-slate-500 uppercase tracking-wider">
+                        Grade 10 - Section A
+                    </div>
+
+                    <p class="text-sm sm:text-base text-slate-700 leading-relaxed pt-1">
+                        has successfully completed the <strong class="text-indigo-900">Grade 10 Interactive Probability Assessment</strong> (<span id="cert-mode-label">Practice Mode</span>) with a score of
+                        <strong id="cert-score-text" class="text-indigo-900">15/15 (100%)</strong>.
+                    </p>
+
+                    <!-- Signature & Date Footer -->
+                    <div class="pt-8 grid grid-cols-2 gap-6 items-end text-left sm:text-center">
+                        <div>
+                            <div id="cert-date" class="text-sm font-bold text-slate-800 border-b border-slate-400 pb-1 inline-block px-4">
+                                Date
+                            </div>
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mt-1">
+                                Date of Completion
+                            </div>
+                        </div>
+                        <div>
+                            <div class="text-sm sm:text-base font-extrabold text-indigo-950 border-b border-slate-400 pb-1 inline-block px-4">
+                                K.Sankar, BT Maths
+                            </div>
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 mt-1">
+                                GHSS KANIYAMBADI
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DETAILED ANSWER REVIEW SECTION (Collapsible) -->
+            <div id="review-section" class="bg-white rounded-3xl shadow-lg border border-slate-200 p-6 sm:p-8 no-print">
+                <h3 class="text-xl font-extrabold text-slate-900 mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-book-open-reader text-indigo-600"></i>
+                    <span>Step-by-Step Solution Review (All 15 Questions)</span>
+                </h3>
+                <div id="review-list" class="space-y-4">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="w-full text-center py-4 px-4 text-xs text-slate-500 font-semibold no-print">
+        &copy; <span id="footer-year"></span> <strong class="text-indigo-900">GHSS KANIYAMBADI</strong> &bull; Grade 10 Mathematics Interactive Quiz by <strong class="text-emerald-800">K.Sankar, BT Maths, GHSS KANIYAMBADI</strong>
+    </footer>
+
+    <script>
+        /**
+         * ============================================================================
+         * GRADE 10 PROBABILITY QUESTION BANK (15 SYLLABUS-ALIGNED MCQs)
+         * Covers TN State Board & NCERT Class 10 Mathematics Probability
+         * ============================================================================
+         */
+        const PROBABILITY_QUESTIONS = [
+            {
+                id: 1,
+                topic: "Sure & Impossible Events",
+                question: "Which of the following values CANNOT be the probability of an event E?",
+                options: ["0.75", "0", "1.2", "3/5"],
+                correctIndex: 2,
+                visual: null,
+                explanation: "For any event E, the probability always satisfies 0 ≤ P(E) ≤ 1. Since 1.2 is greater than 1, it cannot be the probability of any event."
+            },
+            {
+                id: 2,
+                topic: "Complementary Events",
+                question: "If P(E) = 0.07, what is the probability of 'not E', denoted by P(Ē)?",
+                options: ["0.93", "0.03", "0.97", "1.07"],
+                correctIndex: 0,
+                visual: null,
+                explanation: "By the law of complementary events, P(E) + P(Ē) = 1. Therefore, P(Ē) = 1 − 0.07 = 0.93."
+            },
+            {
+                id: 3,
+                topic: "Tossing Two Coins",
+                question: "Two unbiased coins are tossed simultaneously. What is the probability of getting at least one head?",
+                options: ["1/4", "1/2", "3/4", "1"],
+                correctIndex: 2,
+                visual: `<div class="flex items-center gap-4 text-sm font-bold text-slate-700">
+                            <span class="w-10 h-10 rounded-full bg-amber-400 border-2 border-amber-600 text-amber-950 flex items-center justify-center shadow">H</span>
+                            <span class="w-10 h-10 rounded-full bg-slate-300 border-2 border-slate-500 text-slate-800 flex items-center justify-center shadow">T</span>
+                            <span>Sample Space S = {HH, HT, TH, TT} &rArr; n(S) = 4</span>
+                         </div>`,
+                explanation: "Sample space S = {HH, HT, TH, TT}, so n(S) = 4. Favourable outcomes for 'at least one head' are E = {HH, HT, TH}, so n(E) = 3. Thus P(E) = 3/4."
+            },
+            {
+                id: 4,
+                topic: "Tossing Three Coins",
+                question: "Three fair coins are tossed together. Find the probability of getting exactly two tails.",
+                options: ["1/8", "3/8", "1/2", "5/8"],
+                correctIndex: 1,
+                visual: null,
+                explanation: "When 3 coins are tossed, n(S) = 2³ = 8: {HHH, HHT, HTH, THH, HTT, THT, TTH, TTT}. Outcomes with exactly two tails are {HTT, THT, TTH}, so n(E) = 3. Hence P(E) = 3/8."
+            },
+            {
+                id: 5,
+                topic: "Throwing a Single Die",
+                question: "A fair six-sided die is thrown once. What is the probability of getting a prime number?",
+                options: ["1/6", "1/3", "1/2", "2/3"],
+                correctIndex: 2,
+                visual: `<div class="flex items-center gap-2 text-indigo-700 font-bold text-sm">
+                            <i class="fa-solid fa-dice-one text-2xl"></i>
+                            <i class="fa-solid fa-dice-two text-2xl"></i>
+                            <i class="fa-solid fa-dice-three text-2xl"></i>
+                            <i class="fa-solid fa-dice-four text-2xl"></i>
+                            <i class="fa-solid fa-dice-five text-2xl"></i>
+                            <i class="fa-solid fa-dice-six text-2xl"></i>
+                            <span class="ml-2 text-slate-600">S = {1, 2, 3, 4, 5, 6}</span>
+                         </div>`,
+                explanation: "On a standard die, S = {1, 2, 3, 4, 5, 6} so n(S) = 6. The prime numbers are {2, 3, 5} (note: 1 is neither prime nor composite), so n(E) = 3. P(E) = 3/6 = 1/2."
+            },
+            {
+                id: 6,
+                topic: "Throwing Two Dice",
+                question: "Two dice are rolled simultaneously. What is the probability of getting a doublet (same number on both dice)?",
+                options: ["1/36", "1/12", "1/6", "5/36"],
+                correctIndex: 2,
+                visual: null,
+                explanation: "Total outcomes when two dice are rolled: n(S) = 6 × 6 = 36. Doublets are {(1,1), (2,2), (3,3), (4,4), (5,5), (6,6)}, so n(E) = 6. Therefore, P(E) = 6/36 = 1/6."
+            },
+            {
+                id: 7,
+                topic: "Throwing Two Dice",
+                question: "Two dice are thrown together. Find the probability that the sum of the numbers on top is 9.",
+                options: ["1/9", "1/12", "5/36", "1/6"],
+                correctIndex: 0,
+                visual: null,
+                explanation: "Here n(S) = 36. Pairs with sum 9 are {(3,6), (4,5), (5,4), (6,3)}, giving n(E) = 4. Thus, P(sum = 9) = 4/36 = 1/9."
+            },
+            {
+                id: 8,
+                topic: "Deck of 52 Playing Cards",
+                question: "One card is drawn at random from a well-shuffled deck of 52 playing cards. What is the probability of drawing a King of red colour?",
+                options: ["1/52", "1/26", "1/13", "3/26"],
+                correctIndex: 1,
+                visual: `<div class="flex items-center gap-4 text-sm font-bold">
+                            <span class="text-rose-600 text-lg">&hearts; Hearts (13)</span>
+                            <span class="text-rose-600 text-lg">&diams; Diamonds (13)</span>
+                            <span class="text-slate-800 text-lg">&spades; Spades (13)</span>
+                            <span class="text-slate-800 text-lg">&clubs; Clubs (13)</span>
+                         </div>`,
+                explanation: "In a standard 52-card deck, there are 2 red suits (Hearts and Diamonds), each having 1 King. So n(E) = 2 and n(S) = 52. P(Red King) = 2/52 = 1/26."
+            },
+            {
+                id: 9,
+                topic: "Deck of 52 Playing Cards",
+                question: "From a well-shuffled pack of 52 cards, a card is drawn at random. Find the probability that it is NOT a face card.",
+                options: ["3/13", "10/13", "9/13", "12/13"],
+                correctIndex: 1,
+                visual: null,
+                explanation: "There are 12 face cards (4 Jacks + 4 Queens + 4 Kings) in a 52-card deck. Number of non-face cards = 52 − 12 = 40. Thus P(not a face card) = 40/52 = 10/13."
+            },
+            {
+                id: 10,
+                topic: "Balls from a Bag",
+                question: "A bag contains 5 red balls, 8 white balls, and 7 green balls. One ball is drawn at random. What is the probability that it is NOT white?",
+                options: ["2/5", "3/5", "1/4", "3/4"],
+                correctIndex: 1,
+                visual: `<div class="flex items-center gap-3 text-xs sm:text-sm font-bold text-slate-700">
+                            <span class="px-2.5 py-1 rounded-full bg-rose-500 text-white">5 Red</span>
+                            <span class="px-2.5 py-1 rounded-full bg-white border border-slate-400 text-slate-800">8 White</span>
+                            <span class="px-2.5 py-1 rounded-full bg-emerald-600 text-white">7 Green</span>
+                            <span>Total = 20 Balls</span>
+                         </div>`,
+                explanation: "Total balls n(S) = 5 + 8 + 7 = 20. Balls that are NOT white = 5 red + 7 green = 12. Hence P(not white) = 12/20 = 3/5."
+            },
+            {
+                id: 11,
+                topic: "Calendar / Leap Year",
+                question: "What is the probability that a leap year selected at random will contain 53 Sundays?",
+                options: ["1/7", "2/7", "53/366", "3/7"],
+                correctIndex: 1,
+                visual: null,
+                explanation: "A leap year has 366 days = 52 complete weeks (52 Sundays) + 2 extra consecutive days. The 7 possible pairs for the 2 extra days are {(Sun,Mon), (Mon,Tue), (Tue,Wed), (Wed,Thu), (Thu,Fri), (Fri,Sat), (Sat,Sun)}. Two pairs contain Sunday, so P(53 Sundays) = 2/7."
+            },
+            {
+                id: 12,
+                topic: "Calendar / Non-Leap Year",
+                question: "Find the probability that a non-leap year selected at random contains 53 Fridays.",
+                options: ["1/7", "2/7", "53/365", "6/7"],
+                correctIndex: 0,
+                visual: null,
+                explanation: "A non-leap year has 365 days = 52 complete weeks + 1 extra day. That 1 extra day can be any of the 7 days of the week. Therefore, P(53 Fridays) = 1/7."
+            },
+            {
+                id: 13,
+                topic: "Algebraic Probability",
+                question: "The probability of guessing the correct answer to a certain question is x/3. If the probability of not guessing the correct answer is 2/3, find the value of x.",
+                options: ["1", "2", "3", "0"],
+                correctIndex: 0,
+                visual: null,
+                explanation: "Since P(correct) + P(not correct) = 1, we have (x/3) + (2/3) = 1 ⇒ (x + 2)/3 = 1 ⇒ x + 2 = 3 ⇒ x = 1."
+            },
+            {
+                id: 14,
+                topic: "Addition Theorem of Probability",
+                question: "If P(A) = 0.45, P(B) = 0.35, and P(A ∩ B) = 0.20, what is the value of P(A ∪ B)?",
+                options: ["0.80", "0.60", "1.00", "0.50"],
+                correctIndex: 1,
+                visual: null,
+                explanation: "By the Addition Theorem of Probability, P(A ∪ B) = P(A) + P(B) − P(A ∩ B) = 0.45 + 0.35 − 0.20 = 0.80 − 0.20 = 0.60."
+            },
+            {
+                id: 15,
+                topic: "Mutually Exclusive Events",
+                question: "If A and B are two mutually exclusive events such that P(A) = 1/3 and P(B) = 1/4, find P(A ∪ B).",
+                options: ["1/12", "7/12", "5/12", "2/7"],
+                correctIndex: 1,
+                visual: null,
+                explanation: "For mutually exclusive events, P(A ∩ B) = 0. Therefore, P(A ∪ B) = P(A) + P(B) = 1/3 + 1/4 = (4 + 3)/12 = 7/12."
+            }
+        ];
+
+        /**
+         * ============================================================================
+         * WEB AUDIO API SOUND FEEDBACK (NO EXTERNAL AUDIO FILES)
+         * ============================================================================
+         */
+        class QuizAudio {
+            constructor() {
+                this.ctx = null;
+                this.muted = false;
+            }
+            init() {
+                if (!this.ctx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (AudioCtx) this.ctx = new AudioCtx();
+                }
+                if (this.ctx && this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            }
+            toggle() {
+                this.muted = !this.muted;
+                return this.muted;
+            }
+            playCorrect() {
+                if (this.muted) return;
+                this.init();
+                if (!this.ctx) return;
+                const now = this.ctx.currentTime;
+                [523.25, 659.25, 783.99].forEach((freq, i) => {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(freq, now + i * 0.06);
+                    gain.gain.setValueAtTime(0.18, now + i * 0.06);
+                    gain.gain.exponentialRampToValueAtTime(0.005, now + i * 0.06 + 0.25);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now + i * 0.06);
+                    osc.stop(now + i * 0.06 + 0.28);
+                });
+            }
+            playWrong() {
+                if (this.muted) return;
+                this.init();
+                if (!this.ctx) return;
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(185, now);
+                osc.frequency.linearRampToValueAtTime(135, now + 0.22);
+                gain.gain.setValueAtTime(0.15, now);
+                gain.gain.exponentialRampToValueAtTime(0.005, now + 0.24);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.25);
+            }
+        }
+
+        const audio = new QuizAudio();
+
+        /**
+         * ============================================================================
+         * APPLICATION STATE
+         * ============================================================================
+         */
+        const state = {
+            studentName: '',
+            studentSection: 'Grade 10 - Section A',
+            mode: 'PRACTICE', // 'PRACTICE' or 'EXAM'
+            currentIndex: 0,
+            score: 0,
+            streak: 0,
+            maxStreak: 0,
+            userAnswers: [], // Stores selected option index per question
+            answeredCurrent: false,
+            timerSeconds: 15 * 60,
+            timerInterval: null
+        };
+
+        /**
+         * ============================================================================
+         * DOM ELEMENTS & EVENT WIRING
+         * ============================================================================
+         */
+        document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+        // Sound Toggle
+        document.getElementById('btn-sound').addEventListener('click', () => {
+            const muted = audio.toggle();
+            const icon = document.getElementById('sound-icon');
+            icon.className = muted ? 'fa-solid fa-volume-xmark text-rose-500' : 'fa-solid fa-volume-high';
+        });
+
+        // Mode Selection Cards
+        const modePracticeBtn = document.getElementById('mode-practice');
+        const modeExamBtn = document.getElementById('mode-exam');
+
+        function selectMode(mode) {
+            state.mode = mode;
+            if (mode === 'PRACTICE') {
+                modePracticeBtn.className = 'mode-card text-left p-4 rounded-2xl border-2 border-indigo-600 bg-indigo-50/70 transition relative';
+                modePracticeBtn.querySelector('.mode-check').classList.remove('hidden');
+                modeExamBtn.className = 'mode-card text-left p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-slate-300 transition relative';
+                modeExamBtn.querySelector('.mode-check').classList.add('hidden');
+            } else {
+                modeExamBtn.className = 'mode-card text-left p-4 rounded-2xl border-2 border-indigo-600 bg-indigo-50/70 transition relative';
+                modeExamBtn.querySelector('.mode-check').classList.remove('hidden');
+                modePracticeBtn.className = 'mode-card text-left p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-slate-300 transition relative';
+                modePracticeBtn.querySelector('.mode-check').classList.add('hidden');
+            }
+        }
+
+        modePracticeBtn.addEventListener('click', () => selectMode('PRACTICE'));
+        modeExamBtn.addEventListener('click', () => selectMode('EXAM'));
+
+        // Start Quiz Validation & Launch
+        document.getElementById('btn-start-quiz').addEventListener('click', () => {
+            const nameInput = document.getElementById('student-name');
+            const sectionInput = document.getElementById('student-section');
+            const nameError = document.getElementById('name-error');
+
+            const trimmedName = nameInput.value.trim();
+            if (!trimmedName) {
+                nameError.classList.remove('hidden');
+                nameInput.classList.add('border-rose-500');
+                nameInput.focus();
+                return;
+            }
+
+            nameError.classList.add('hidden');
+            nameInput.classList.remove('border-rose-500');
+
+            state.studentName = trimmedName;
+            state.studentSection = sectionInput.value.trim() || 'Grade 10';
+            startQuiz();
+        });
+
+        function startQuiz() {
+            audio.init();
+            state.currentIndex = 0;
+            state.score = 0;
+            state.streak = 0;
+            state.maxStreak = 0;
+            state.userAnswers = new Array(PROBABILITY_QUESTIONS.length).fill(null);
+            state.answeredCurrent = false;
+
+            document.getElementById('screen-start').classList.add('hidden');
+            document.getElementById('screen-results').classList.add('hidden');
+            document.getElementById('screen-quiz').classList.remove('hidden');
+
+            // Setup Exam Timer if Exam Mode
+            clearInterval(state.timerInterval);
+            const timerPill = document.getElementById('quiz-timer-pill');
+            if (state.mode === 'EXAM') {
+                state.timerSeconds = 15 * 60;
+                timerPill.classList.remove('hidden');
+                timerPill.classList.add('flex');
+                updateTimerDisplay();
+                state.timerInterval = setInterval(() => {
+                    state.timerSeconds--;
+                    updateTimerDisplay();
+                    if (state.timerSeconds <= 0) {
+                        clearInterval(state.timerInterval);
+                        finishQuiz();
+                    }
+                }, 1000);
+            } else {
+                timerPill.classList.add('hidden');
+                timerPill.classList.remove('flex');
+            }
+
+            renderQuestion();
+        }
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(state.timerSeconds / 60);
+            const secs = state.timerSeconds % 60;
+            document.getElementById('quiz-timer-text').textContent =
+                `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
+
+        /**
+         * ============================================================================
+         * RENDER QUESTION & HANDLE OPTION SELECTION
+         * ============================================================================
+         */
+        function renderQuestion() {
+            const q = PROBABILITY_QUESTIONS[state.currentIndex];
+            const total = PROBABILITY_QUESTIONS.length;
+            state.answeredCurrent = false;
+
+            // Update Header Counters & Progress Bar
+            document.getElementById('q-counter-badge').textContent = `Question ${state.currentIndex + 1} of ${total}`;
+            document.getElementById('q-topic-badge').textContent = q.topic;
+            document.getElementById('quiz-live-score').textContent = state.score;
+            document.getElementById('quiz-progress-bar').style.width = `${((state.currentIndex + 1) / total) * 100}%`;
+
+            // Streak badge
+            const streakPill = document.getElementById('quiz-streak-pill');
+            if (state.streak >= 2 && state.mode === 'PRACTICE') {
+                streakPill.classList.remove('hidden');
+                streakPill.classList.add('flex');
+                document.getElementById('quiz-streak-text').textContent = `${state.streak} Streak`;
+            } else {
+                streakPill.classList.add('hidden');
+                streakPill.classList.remove('flex');
+            }
+
+            // Visual Aid
+            const visualBox = document.getElementById('q-visual-aid');
+            if (q.visual) {
+                visualBox.innerHTML = q.visual;
+                visualBox.classList.remove('hidden');
+            } else {
+                visualBox.innerHTML = '';
+                visualBox.classList.add('hidden');
+            }
+
+            // Question Text
+            document.getElementById('q-text').textContent = `${state.currentIndex + 1}. ${q.question}`;
+
+            // Hide Explanation Box
+            const expBox = document.getElementById('explanation-box');
+            expBox.classList.add('hidden');
+
+            // Next Button State
+            const nextBtn = document.getElementById('btn-next-question');
+            nextBtn.disabled = true;
+            document.getElementById('btn-next-label').textContent =
+                state.currentIndex === total - 1 ? 'Submit & View Certificate' : 'Next Question';
+
+            // Render Option Buttons
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+            const optionLetters = ['A', 'B', 'C', 'D'];
+
+            q.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'option-btn w-full text-left p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-indigo-500 hover:bg-indigo-50/40 flex items-center gap-3.5 group';
+                btn.innerHTML = `
+                    <span class="opt-letter w-9 h-9 rounded-xl bg-slate-100 group-hover:bg-indigo-600 group-hover:text-white text-slate-700 font-extrabold text-sm flex items-center justify-center shrink-0 transition">
+                        ${optionLetters[idx]}
+                    </span>
+                    <span class="font-math font-bold text-base sm:text-lg text-slate-800 flex-1">${optText}</span>
+                    <span class="opt-status text-lg"></span>
+                `;
+                btn.addEventListener('click', () => handleOptionSelect(idx));
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function handleOptionSelect(selectedIdx) {
+            const q = PROBABILITY_QUESTIONS[state.currentIndex];
+            const buttons = document.querySelectorAll('#options-container .option-btn');
+
+            if (state.mode === 'EXAM') {
+                // In Exam Mode, allow changing selection before clicking Next
+                state.userAnswers[state.currentIndex] = selectedIdx;
+                buttons.forEach((btn, idx) => {
+                    const letterEl = btn.querySelector('.opt-letter');
+                    if (idx === selectedIdx) {
+                        btn.className = 'option-btn w-full text-left p-4 rounded-2xl border-2 border-indigo-600 bg-indigo-50 flex items-center gap-3.5';
+                        letterEl.className = 'opt-letter w-9 h-9 rounded-xl bg-indigo-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0';
+                    } else {
+                        btn.className = 'option-btn w-full text-left p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-indigo-400 flex items-center gap-3.5';
+                        letterEl.className = 'opt-letter w-9 h-9 rounded-xl bg-slate-100 text-slate-700 font-extrabold text-sm flex items-center justify-center shrink-0';
+                    }
+                });
+                document.getElementById('btn-next-question').disabled = false;
+                return;
+            }
+
+            // PRACTICE MODE: Lock choice, grade immediately, show step-by-step explanation
+            if (state.answeredCurrent) return;
+            state.answeredCurrent = true;
+            state.userAnswers[state.currentIndex] = selectedIdx;
+
+            const isCorrect = selectedIdx === q.correctIndex;
+            if (isCorrect) {
+                state.score++;
+                state.streak++;
+                if (state.streak > state.maxStreak) state.maxStreak = state.streak;
+                audio.playCorrect();
+            } else {
+                state.streak = 0;
+                audio.playWrong();
+            }
+
+            document.getElementById('quiz-live-score').textContent = state.score;
+
+            // Style all buttons to reveal correct & chosen answers
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                const letterEl = btn.querySelector('.opt-letter');
+                const statusEl = btn.querySelector('.opt-status');
+
+                if (idx === q.correctIndex) {
+                    btn.className = 'option-btn w-full text-left p-4 rounded-2xl border-2 border-emerald-600 bg-emerald-50 flex items-center gap-3.5';
+                    letterEl.className = 'opt-letter w-9 h-9 rounded-xl bg-emerald-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0';
+                    statusEl.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-600"></i>';
+                } else if (idx === selectedIdx && !isCorrect) {
+                    btn.className = 'option-btn w-full text-left p-4 rounded-2xl border-2 border-rose-500 bg-rose-50 flex items-center gap-3.5';
+                    letterEl.className = 'opt-letter w-9 h-9 rounded-xl bg-rose-500 text-white font-extrabold text-sm flex items-center justify-center shrink-0';
+                    statusEl.innerHTML = '<i class="fa-solid fa-circle-xmark text-rose-500"></i>';
+                } else {
+                    btn.className = 'option-btn w-full text-left p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 opacity-65 flex items-center gap-3.5';
+                }
+            });
+
+            // Show Step-by-Step Solution Box
+            const expBox = document.getElementById('explanation-box');
+            const expIcon = document.getElementById('explanation-icon');
+            const expTitle = document.getElementById('explanation-title');
+            const expText = document.getElementById('explanation-text');
+
+            expText.textContent = q.explanation;
+            expBox.classList.remove('hidden');
+
+            if (isCorrect) {
+                expBox.className = 'mt-6 p-4 sm:p-5 rounded-2xl border-2 border-emerald-300 bg-emerald-50/70 transition-all';
+                expIcon.className = 'w-8 h-8 rounded-lg bg-emerald-600 flex items-center justify-center shrink-0 mt-0.5 text-white';
+                expIcon.innerHTML = '<i class="fa-solid fa-check"></i>';
+                expTitle.className = 'font-extrabold text-sm sm:text-base mb-1 text-emerald-900';
+                expTitle.textContent = 'Correct! Well done.';
+            } else {
+                expBox.className = 'mt-6 p-4 sm:p-5 rounded-2xl border-2 border-rose-300 bg-rose-50/70 transition-all';
+                expIcon.className = 'w-8 h-8 rounded-lg bg-rose-600 flex items-center justify-center shrink-0 mt-0.5 text-white';
+                expIcon.innerHTML = '<i class="fa-solid fa-lightbulb"></i>';
+                expTitle.className = 'font-extrabold text-sm sm:text-base mb-1 text-rose-900';
+                expTitle.textContent = `Incorrect — Correct Answer: ${q.options[q.correctIndex]}`;
+            }
+
+            document.getElementById('btn-next-question').disabled = false;
+        }
+
+        // Next Question / Submit Handler
+        document.getElementById('btn-next-question').addEventListener('click', () => {
+            if (state.currentIndex < PROBABILITY_QUESTIONS.length - 1) {
+                state.currentIndex++;
+                renderQuestion();
+            } else {
+                finishQuiz();
+            }
+        });
+
+        /**
+         * ============================================================================
+         * FINAL SCOREBOARD, CERTIFICATE & SOLUTION REVIEW
+         * ============================================================================
+         */
+        function finishQuiz() {
+            clearInterval(state.timerInterval);
+
+            // In Exam Mode, calculate final score & streak now
+            if (state.mode === 'EXAM') {
+                let examScore = 0;
+                let currStreak = 0;
+                let bestStreak = 0;
+                PROBABILITY_QUESTIONS.forEach((q, idx) => {
+                    if (state.userAnswers[idx] === q.correctIndex) {
+                        examScore++;
+                        currStreak++;
+                        if (currStreak > bestStreak) bestStreak = currStreak;
+                    } else {
+                        currStreak = 0;
+                    }
+                });
+                state.score = examScore;
+                state.maxStreak = bestStreak;
+            }
+
+            const total = PROBABILITY_QUESTIONS.length;
+            const percentage = Math.round((state.score / total) * 100);
+
+            let grade = 'B';
+            let heading = `Good Effort, ${state.studentName}!`;
+            if (percentage >= 90) {
+                grade = 'A+';
+                heading = `Outstanding Mastery, ${state.studentName}!`;
+                audio.playCorrect();
+            } else if (percentage >= 75) {
+                grade = 'A';
+                heading = `Great Job, ${state.studentName}!`;
+                audio.playCorrect();
+            } else if (percentage >= 50) {
+                grade = 'B+';
+                heading = `Well Done, ${state.studentName}!`;
+            } else {
+                grade = 'C';
+                heading = `Keep Practicing, ${state.studentName}!`;
+            }
+
+            document.getElementById('screen-quiz').classList.add('hidden');
+            document.getElementById('screen-results').classList.remove('hidden');
+
+            // Populate Metrics
+            document.getElementById('result-heading').textContent = heading;
+            document.getElementById('stat-score').textContent = `${state.score} / ${total}`;
+            document.getElementById('stat-accuracy').textContent = `${percentage}%`;
+            document.getElementById('stat-grade').textContent = grade;
+            document.getElementById('stat-streak').textContent = `${state.maxStreak}`;
+
+            // Populate Certificate
+            document.getElementById('cert-student-name').textContent = state.studentName;
+            document.getElementById('cert-student-class').textContent = state.studentSection;
+            document.getElementById('cert-mode-label').textContent =
+                state.mode === 'PRACTICE' ? 'Practice Mode' : 'Timed Exam Mode';
+            document.getElementById('cert-score-text').textContent =
+                `${state.score} out of ${total} (${percentage}%)`;
+            document.getElementById('cert-date').textContent = new Date().toLocaleDateString('en-IN', {
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric'
+            });
+
+            // Populate Complete Solution Review
+            const reviewList = document.getElementById('review-list');
+            reviewList.innerHTML = '';
+            PROBABILITY_QUESTIONS.forEach((q, idx) => {
+                const userAnsIdx = state.userAnswers[idx];
+                const isCorrect = userAnsIdx === q.correctIndex;
+                const userAnsText = userAnsIdx !== null ? q.options[userAnsIdx] : 'Not Answered';
+
+                const item = document.createElement('div');
+                item.className = `p-4 rounded-2xl border-2 ${isCorrect ? 'border-emerald-200 bg-emerald-50/40' : 'border-rose-200 bg-rose-50/40'}`;
+                item.innerHTML = `
+                    <div class="flex items-start justify-between gap-2 mb-1.5">
+                        <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+                            Q${idx + 1} &bull; ${q.topic}
+                        </span>
+                        <span class="text-xs font-extrabold ${isCorrect ? 'text-emerald-700' : 'text-rose-700'}">
+                            ${isCorrect ? '<i class="fa-solid fa-circle-check mr-1"></i>Correct' : '<i class="fa-solid fa-circle-xmark mr-1"></i>Incorrect'}
+                        </span>
+                    </div>
+                    <p class="font-bold text-slate-900 text-sm sm:text-base mb-2">${q.question}</p>
+                    <div class="flex flex-wrap gap-3 text-xs font-math mb-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200">
+                            Your Answer: <strong class="${isCorrect ? 'text-emerald-700' : 'text-rose-700'}">${userAnsText}</strong>
+                        </span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white border border-emerald-300">
+                            Correct Answer: <strong class="text-emerald-800">${q.options[q.correctIndex]}</strong>
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed bg-white/80 p-2.5 rounded-xl border border-slate-200/80">
+                        <strong class="text-indigo-900">Solution:</strong> ${q.explanation}
+                    </p>
+                `;
+                reviewList.appendChild(item);
+            });
+        }
+
+        // Result Screen Actions
+        document.getElementById('btn-print-cert').addEventListener('click', () => {
+            window.print();
+        });
+
+        document.getElementById('btn-toggle-review').addEventListener('click', () => {
+            const reviewSec = document.getElementById('review-section');
+            reviewSec.scrollIntoView({ behavior: 'smooth' });
+        });
+
+        document.getElementById('btn-retake-quiz').addEventListener('click', () => {
+            document.getElementById('screen-results').classList.add('hidden');
+            document.getElementById('screen-start').classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>

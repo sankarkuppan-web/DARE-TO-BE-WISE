@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>கணிதம் தேர்வு கவுண்டவுன் 2027</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:20px}
+body{font-family:"Noto Sans Tamil","Latha","Nirmala UI",Tahoma,Arial,sans-serif;color:#fff;min-height:100vh;
+background:linear-gradient(135deg,#1a1058 0%,#6a11cb 40%,#e8318a 75%,#ff8a00 100%);background-size:300% 300%;animation:bg 18s ease infinite;padding-bottom:2rem}
+@keyframes bg{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+.marquee{background:#ffd200;color:#7a1030;font-weight:800;font-size:1.7rem;padding:.5rem 0;overflow:hidden;white-space:nowrap;border-bottom:4px solid #fff}
+.marquee span{display:inline-block;padding-left:100%;animation:scroll 16s linear infinite}
+@keyframes scroll{to{transform:translateX(-100%)}}
+.wrap{max-width:1100px;margin:0 auto;padding:1.2rem 1rem}
+header{text-align:center;margin-bottom:1.2rem}
+h1{font-size:2.3rem;line-height:1.3;text-shadow:0 3px 10px rgba(0,0,0,.4)}
+.sub{font-size:1.4rem;margin-top:.4rem;color:#ffe9a8;font-weight:600}
+.who{display:inline-block;margin-top:.8rem;background:rgba(255,255,255,.18);border:2px solid #ffd200;border-radius:999px;padding:.4rem 1.2rem;font-size:1.2rem;font-weight:700}
+.target{text-align:center;font-size:1.3rem;margin:1rem 0;font-weight:600}
+.timer{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin:1rem 0 1.5rem}
+.box{border-radius:22px;padding:1.2rem .5rem;text-align:center;box-shadow:0 10px 25px rgba(0,0,0,.35);border:3px solid rgba(255,255,255,.7)}
+.box:nth-child(1){background:linear-gradient(160deg,#ff416c,#ff4b2b)}
+.box:nth-child(2){background:linear-gradient(160deg,#00c6ff,#0072ff)}
+.box:nth-child(3){background:linear-gradient(160deg,#11998e,#38ef7d);color:#06361f}
+.box:nth-child(4){background:linear-gradient(160deg,#f7971e,#ffd200);color:#5a2d00}
+.num{font-size:4.6rem;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.lbl{font-size:1.5rem;font-weight:800;margin-top:.5rem}
+.tick{animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(1.25)}100%{transform:scale(1)}}
+.msg{text-align:center;font-size:1.6rem;font-weight:800;background:rgba(0,0,0,.3);border-radius:16px;padding:.8rem;margin-bottom:1.5rem}
+h2{font-size:1.9rem;text-align:center;margin-bottom:1rem;text-shadow:0 2px 8px rgba(0,0,0,.4)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:1rem}
+.card{background:#fff;color:#222;border-radius:18px;padding:1rem 1.2rem;border-left:12px solid var(--c);box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.card .sb{font-size:1.6rem;font-weight:900;color:var(--c)}
+.card .dt{font-size:1.3rem;font-weight:700;margin-top:.2rem}
+.card .pt{display:inline-block;background:var(--c);color:#fff;font-size:1.05rem;font-weight:700;border-radius:999px;padding:.1rem .8rem;margin-top:.4rem}
+.card .left{font-size:1.25rem;font-weight:800;margin-top:.5rem;color:#444}
+.info{margin-top:1.5rem;text-align:center;font-size:1.3rem;background:rgba(255,255,255,.18);border-radius:16px;padding:1rem;font-weight:600;line-height:1.6}
+footer{text-align:center;margin-top:1.5rem;font-size:1.2rem;font-weight:700;color:#ffe9a8}
+@media(max-width:700px){html{font-size:17px}.timer{grid-template-columns:repeat(2,1fr)}.num{font-size:3.8rem}h1{font-size:1.9rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="marquee"><span>🎓 GHSS KANIYAMBADI 🎓 &nbsp;&nbsp;&nbsp; GHSS KANIYAMBADI &nbsp;&nbsp;&nbsp; 🎓 GHSS KANIYAMBADI 🎓</span></div>
+<div class="wrap">
+<header>
+<h1>📐 10 ஆம் வகுப்பு கணிதம் தேர்வு – 2027</h1>
+<div class="sub">கணிதம் தேர்வு தொடங்க இன்னும் இருக்கும் நேரம்</div>
+<div class="who">K.Sankar BT Assistant, GHSS KANIYAMBADI</div>
+</header>
+<div class="target">கணிதம் தேர்வு: <b>31.03.2027 (புதன்)</b> – காலை 10.00 மணி</div>
+<div class="timer" aria-live="off">
+<div class="box"><div class="num" id="d">00</div><div class="lbl">நாட்கள்</div></div>
+<div class="box"><div class="num" id="h">00</div><div class="lbl">மணி</div></div>
+<div class="box"><div class="num" id="m">00</div><div class="lbl">நிமிடம்</div></div>
+<div class="box"><div class="num" id="s">00</div><div class="lbl">நொடி</div></div>
+</div>
+<div class="msg" id="msg">📚 சூத்திரங்களை எழுதிப் பழகுங்கள்; தினமும் கணக்குகள் செய்யுங்கள்!</div>
+<h2>📅 தேர்வு கால அட்டவணை</h2>
+<div class="cards" id="cards"></div>
+<div class="info">⏰ தேர்வு காலை 10.00 மணிக்குத் தொடங்கி பிற்பகல் 1.15 மணிக்கு முடியும்<br>
+10.00–10.10 வினாத்தாள் படித்தல் | 10.10–10.15 விவரங்கள் சரிபார்த்தல் | 10.15–1.15 தேர்வு நேரம்</div>
+<footer>வாழ்த்துகள்! 🌟 நன்கு படித்து சிறப்பாக எழுதுங்கள் 🌟</footer>
+</div>
+<script>
+var exams=[
+["தமிழ் மற்றும் இதர மொழிப்பாடங்கள்","2027-03-17","புதன்","பகுதி I","#e53935"],
+["ஆங்கிலம்","2027-03-25","வியாழன்","பகுதி II","#1e88e5"],
+["கணிதம்","2027-03-31","புதன்","பகுதி III","#8e24aa"],
+["அறிவியல்","2027-04-05","திங்கள்","பகுதி III","#00897b"],
+["சமூக அறிவியல்","2027-04-09","வெள்ளி","பகுதி III","#f57c00"],
+["விருப்ப மொழிப்பாடம்","2027-04-12","திங்கள்","பகுதி IV","#d81b60"]
+];
+function T(e){return new Date(e[1]+"T10:00:00+05:30").getTime()}
+var cards=document.getElementById("cards");
+exams.forEach(function(e,i){
+var p=e[1].split("-");
+var c=document.createElement("div");c.className="card";c.style.setProperty("--c",e[4]);
+c.innerHTML='<div class="sb">'+e[0]+'</div><div class="dt">'+p[2]+'.'+p[1]+'.'+p[0]+' – '+e[2]+'</div><span class="pt">'+e[3]+'</span><div class="left" id="l'+i+'"></div>';
+cards.appendChild(c);});
+function z(n){return n<10?"0"+n:""+n}
+var last={};
+function set(id,v){var el=document.getElementById(id);if(last[id]!==v){el.textContent=v;last[id]=v;el.classList.remove("tick");void el.offsetWidth;el.classList.add("tick")}}
+function tick(){
+var now=Date.now(),diff=T(exams[2])-now;
+if(diff<=0){["d","h","m","s"].forEach(function(i){set(i,"00")});
+document.getElementById("msg").textContent="🎉 கணிதம் தேர்வு தொடங்கிவிட்டது! அனைவருக்கும் வாழ்த்துகள்!";}
+else{var s=Math.floor(diff/1000);
+set("d",z(Math.floor(s/86400)));set("h",z(Math.floor(s%86400/3600)));set("m",z(Math.floor(s%3600/60)));set("s",z(s%60));}
+exams.forEach(function(e,i){var d=T(e)-now,el=document.getElementById("l"+i);
+if(d<=-3*3600e3)el.textContent="✅ முடிந்தது";
+else if(d<=0)el.textContent="📝 இன்று நடைபெறுகிறது";
+else el.textContent="⏳ இன்னும் "+Math.ceil(d/86400e3)+" நாட்கள்";});
+}
+tick();setInterval(tick,1000);
+</script>
+</body>
+</html>

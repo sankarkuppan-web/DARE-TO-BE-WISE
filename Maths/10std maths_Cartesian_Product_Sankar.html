@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cartesian Product - K. Sankar</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:17px}
+body{font-family:system-ui,"Noto Sans Tamil",Latha,sans-serif;background:linear-gradient(135deg,#7c2d12,#be185d,#4338ca) #5b21b6;color:#1f2340;line-height:1.65}
+.mq{overflow:hidden;white-space:nowrap;background:#111b4d;color:#fde047;font-weight:700;padding:9px 0;font-size:1.05rem}
+.mq span{display:inline-block;padding-left:100%;animation:mq 60s linear infinite}
+.mq.b{background:#065f46;color:#fff}.mq.b span{animation-duration:70s}
+@keyframes mq{to{transform:translateX(-100%)}}
+header{text-align:center;color:#fff;padding:12px}h1{font-size:1.45rem}
+.id{display:inline-block;background:#fff;color:#4f1d96;border:3px solid #fde047;border-radius:16px;padding:8px 14px;font-size:1rem;margin-top:6px}
+main{max-width:900px;margin:auto;padding:0 10px 90px}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:10px 0}
+button{border:0;border-radius:24px;padding:12px 18px;min-height:48px;font-weight:700;cursor:pointer;color:#fff;background:#2563eb;font-size:1.05rem;font-family:inherit}
+#tabs button{background:#fff;color:#4f1d96;padding:10px 14px;min-height:46px;font-size:1rem}#tabs button.on{background:#fde047}
+.gl{width:100%;text-align:center;color:#fde047;font-weight:700;font-size:1.05rem}
+.card{background:#fff;border-radius:18px;padding:14px;margin:12px 0;box-shadow:0 8px 24px #0004}
+h2{color:#be185d;font-size:1.2rem;margin-bottom:4px}
+.q{font-size:1.1rem}
+.dots{display:flex;gap:6px;justify-content:center;margin-bottom:8px}.dots i{width:14px;height:14px;border-radius:50%;background:#ddd}.dots i.on{background:#db2777}.dots i.d{background:#a78bfa}
+.stext{font-size:1.15rem;font-weight:600;padding:10px;border-left:6px solid #7c3aed;background:#f5f3ff;border-radius:10px}
+.work{font-size:1.15rem;font-weight:700;background:#fffbeb;border:2px solid #f59e0b;border-radius:10px;padding:10px;margin:10px 0;overflow-x:auto;white-space:normal;word-break:break-word;line-height:1.9}
+.vb{margin:10px 0}.vn{font-weight:800;color:#7c3aed;font-size:1.1rem;margin-bottom:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-block;color:#fff;font-weight:800;font-size:1.1rem;padding:6px 12px;border-radius:14px;animation:pop .5s backwards;box-shadow:0 2px 6px #0003}
+.chip.empty{background:#94a3b8}.chip.ok{background:#16a34a}.chip.bad{background:#dc2626}
+@keyframes pop{0%{transform:scale(0) rotate(-20deg);opacity:0}70%{transform:scale(1.2)}100%{transform:scale(1);opacity:1}}
+.scroll{overflow-x:auto}
+.gt{border-collapse:separate;border-spacing:6px}.gt th{font-size:1.2rem;padding:6px 12px;border-radius:10px}
+.hc{background:#fde68a;color:#78350f}.hr{background:#bfdbfe;color:#1e3a8a}.corner{background:none;font-size:.9rem}
+.eqs{text-align:center;font-size:1.6rem;font-weight:800;margin:4px 0}.eqs.yes{color:#16a34a}.eqs.no{color:#dc2626}
+.small{font-size:1rem;color:#475569}
+.tip{background:#fef9c3;border:2px dashed #ca8a04;border-radius:10px;padding:10px;margin-top:10px;font-size:1.05rem}
+.note{background:#fce7f3;border:2px solid #db2777;border-radius:10px;padding:10px;margin-top:10px;font-size:1.05rem}
+input[type=text],input[type=number]{padding:12px;border-radius:12px;border:3px solid #7c3aed;font-size:1.15rem;width:100%;max-width:360px;font-family:inherit}
+#nav{position:fixed;left:0;right:0;bottom:0;background:#fffffff2;padding:8px;display:flex;gap:8px;justify-content:center;box-shadow:0 -4px 16px #0004;z-index:5}
+#nav button{flex:1;max-width:200px}
+.allstep{border-left:6px solid;border-radius:10px;padding:8px 10px;margin:10px 0}
+.f{position:fixed;top:-10px;width:10px;height:15px;animation:fall 2.5s linear forwards;pointer-events:none;z-index:9}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+</style></head><body>
+<div class="mq"><span>🏫 GHSS KANIYAMBADI VELLORE DIST ★ K. SANKAR, BT ASSISTANT ★ 10th Maths · Relations and Functions · Cartesian Product 🔗</span></div>
+<header><h1 id="h1"></h1><div class="id"><b>K. Sankar</b>, BT Assistant · <b>கு.சங்கர்</b>, பட்டதாரி ஆசிரியர்<br>GHSS Kaniyambadi, Vellore Dist</div></header>
+<main>
+<div class="row"><button id="en">English Medium</button><button id="ta">தமிழ் வழி</button></div>
+<div class="row" id="tabs"></div>
+<div id="prob">
+<div class="card"><h2 id="title"></h2><p class="q" id="q"></p></div>
+<div class="card" id="stepcard"></div>
+<div class="card" id="allcard" hidden></div>
+<div class="card" style="text-align:center"><h2 id="yh"></h2><p class="q" id="ask" style="margin:6px 0"></p><div class="row"><input type="number" step="any" id="ans" placeholder="?"><button id="chk"></button></div><p id="fb" style="font-weight:800;font-size:1.15rem"></p></div>
+</div>
+<div id="play" hidden>
+<div class="card"><h2 id="ph"></h2><p class="q" id="pi"></p>
+<p style="margin-top:8px;font-weight:700">A =</p><input type="text" id="sa" value="1, 2, 3">
+<p style="margin-top:8px;font-weight:700">B =</p><input type="text" id="sb" value="x, y">
+<div class="row"><button id="ex1" style="background:#059669"></button><button id="ex2" style="background:#ea580c"></button><button id="ex3" style="background:#7c3aed"></button></div></div>
+<div class="card" id="pout"></div></div>
+</main>
+<div id="nav"><button id="prev" style="background:#64748b"></button><button id="next" style="background:#059669"></button><button id="all" style="background:#ea580c"></button></div>
+<div class="mq b"><span>🌟 அரசு மேல்நிலைப் பள்ளி, கணியம்பாடி, வேலூர் மாவட்டம் ★ கு.சங்கர், பட்டதாரி ஆசிரியர் ★ கணிதம் கற்போம், மகிழ்வோம்! 🌟</span></div>
+<script>
+const $=i=>document.getElementById(i),cols=["#2563eb","#7c3aed","#db2777","#ea580c","#059669","#0891b2"];
+let lang=0,cur=0,step=0,showAll=false;const L=a=>a[lang];
+/* ---------- set tools (everything below is computed, not typed) ---------- */
+const num=s=>/^-?\d+(\.\d+)?$/.test(s),cmpv=(a,b)=>num(a)&&num(b)?a-b:(a<b?-1:a>b?1:0),uniq=a=>[...new Set(a)];
+const sortP=P=>[...P].sort((x,y)=>{const[a,b]=x.slice(1,-1).split(", "),[c,d]=y.slice(1,-1).split(", ");return cmpv(a,c)||cmpv(b,d)});
+const isP=a=>a.length&&a[0][0]=="(";
+const U=(a,b)=>{const u=uniq([...a,...b]);return isP(u)?sortP(u):[...u].sort(cmpv)},I=(a,b)=>a.filter(x=>b.includes(x)),D=(a,b)=>a.filter(x=>!b.includes(x));
+const prod=(A,B)=>A.flatMap(a=>B.map(b=>`(${a}, ${b})`)),fs=a=>a.length?"{"+a.join(", ")+"}":"∅",same=(a,b)=>a.length==b.length&&a.every(x=>b.includes(x));
+const chips=(name,items,col)=>({t:"c",name,items,col}),grid=(name,R,C)=>({t:"g",name,R,C}),cmp=(ln,Lx,rn,Rx)=>({t:"m",ln,Lx,rn,Rx});
+const S=(en,ta,w,v)=>({t:[en,ta],w,v:v||[]});
+function vis(bl){return bl.map(b=>{
+ if(b.t=="c")return `<div class="vb"><div class="vn">${b.name} =</div><div class="chips">${b.items.length?b.items.map((x,i)=>`<span class="chip" style="animation-delay:${i*70}ms;background:${b.col||cols[i%6]}">${x}</span>`).join(""):'<span class="chip empty">∅</span>'}</div></div>`;
+ if(b.t=="g"){const n=b.R.length*b.C.length;if(!n)return `<div class="vb"><div class="vn">${b.name} =</div><div class="chips"><span class="chip empty">∅</span></div><p class="small">${L(["There is nothing to pair with, so there are no ordered pairs.","இணை சேர்க்க உறுப்புகள் இல்லை; எனவே வரிசைச் சோடிகள் இல்லை."])}</p></div>`;
+  if(n>16)return vis([chips(b.name+" ("+n+")",prod(b.R,b.C))]);
+  let h=`<div class="vb"><div class="vn">${b.name}</div><div class="scroll"><table class="gt"><tr><th class="corner"></th>${b.C.map(c=>`<th class="hc">${c}</th>`).join("")}</tr>`;
+  b.R.forEach((r,i)=>{h+=`<tr><th class="hr">${r}</th>${b.C.map((c,j)=>`<td><span class="chip" style="animation-delay:${(i*b.C.length+j)*90}ms;background:${cols[i%6]}">(${r}, ${c})</span></td>`).join("")}</tr>`});return h+"</table></div></div>"}
+ const eq=same(b.Lx,b.Rx),side=(n,X,Y)=>`<div class="vb"><div class="vn">${n} =</div><div class="chips">${X.length?X.map((x,i)=>`<span class="chip ${Y.includes(x)?"ok":"bad"}" style="animation-delay:${i*50}ms">${x}</span>`).join(""):'<span class="chip empty">∅</span>'}</div></div>`;
+ return side(b.ln,b.Lx,b.Rx)+`<div class="eqs ${eq?"yes":"no"}">${eq?"＝ ✔":"≠ ✘"}</div>`+side(b.rn,b.Rx,b.Lx)}).join("")}
+/* reusable steps */
+const sGrid=(en,ta,name,R,C,tag)=>S(en,ta,`${name} = ${fs(prod(R,C))}${tag?"  …("+tag+")":""}`,[grid(name,R,C)]);
+const sSet=(en,ta,name,items,expr)=>S(en,ta,`${name} = ${expr?expr+" = ":""}${fs(items)}`,[chips(name,items)]);
+const sCmp=(ln,Lx,rn,Rx,tag)=>{const eq=same(Lx,Rx);return S(eq?`Compare ${tag}. Both sides have exactly the same ${Lx.length} element${Lx.length==1?"":"s"}. Green chips match. So ${ln} = ${rn} is verified ✔`:`Compare ${tag}. The two sides are different (red chips have no match), so ${ln} ≠ ${rn}.`,eq?`${tag} ஐ ஒப்பிடுக. இருபுறமும் சரியாக ஒரே ${Lx.length} உறுப்புகள் உள்ளன. பச்சை நிறம் பொருந்துகிறது. எனவே ${ln} = ${rn} சரிபார்க்கப்பட்டது ✔`:`${tag} ஐ ஒப்பிடுக. இருபுறமும் வேறுபடுகின்றன (சிவப்பு நிறம் பொருந்தவில்லை); எனவே ${ln} ≠ ${rn}.`,`${ln} ${eq?"=":"≠"} ${rn}`,[cmp(ln,Lx,rn,Rx)])};
+const DEF=S("Cartesian product A × B is the set of all ordered pairs (a, b) with a from A and b from B. First place from the first set, second place from the second set. Order matters: (1, 2) ≠ (2, 1).","A × B என்பது a ∈ A, b ∈ B ஆக உள்ள அனைத்து வரிசைச் சோடிகள் (a, b)-ன் கணம். முதல் இடத்தில் முதல் கணம், இரண்டாம் இடத்தில் இரண்டாம் கணம். வரிசை முக்கியம்: (1, 2) ≠ (2, 1).","A × B = { (a, b) | a ∈ A, b ∈ B }");
+const PAIR=(a,b)=>[`Pair EACH element of ${a} (first place) with EVERY element of ${b} (second place).`,`${a}-ன் ஒவ்வொரு உறுப்பையும் (முதல் இடம்) ${b}-ன் எல்லா உறுப்புகளுடனும் (இரண்டாம் இடம்) சோடி சேர்க்க.`];
+const P=[];
+const GROUPS={ex:["Examples","எடுத்துக்காட்டுகள்"],q:["Exercise 1.1","பயிற்சி 1.1"]};
+/* ---- Example 1.1 ---- */
+{const A=["1","3","5"],B=["2","3"],AB=prod(A,B),BA=prod(B,A);
+P.push({g:"ex",n:["Ex 1.1","எ.கா 1.1"],q:["If A = {1, 3, 5} and B = {2, 3}, then (i) find A × B and B × A. (ii) Is A × B = B × A? If not, why? (iii) Show that n(A × B) = n(B × A) = n(A) × n(B).","A = {1, 3, 5}, B = {2, 3} எனில் (i) A × B, B × A காண்க. (ii) A × B = B × A ஆகுமா? இல்லையெனில் ஏன்? (iii) n(A × B) = n(B × A) = n(A) × n(B) எனக் காட்டுக."],
+steps:[DEF,S("Given sets:","கொடுக்கப்பட்ட கணங்கள்:",`A = ${fs(A)},  B = ${fs(B)}`,[chips("A",A),chips("B",B)]),
+sGrid(...PAIR("A","B"),"A × B",A,B,"1"),sGrid(...PAIR("B","A"),"B × A",B,A,"2"),
+S("(ii) Compare (1) and (2). Only (3, 3) is common. (1, 2) ≠ (2, 1) and (1, 3) ≠ (3, 1). The order inside the pairs is different, so A × B ≠ B × A.","(ii) (1), (2)-ஐ ஒப்பிடுக. (3, 3) மட்டுமே பொது. (1, 2) ≠ (2, 1); (1, 3) ≠ (3, 1). சோடிகளின் வரிசை வேறுபடுவதால் A × B ≠ B × A.","A × B ≠ B × A",[cmp("A × B",AB,"B × A",BA)]),
+S("(iii) Count: n(A) = 3, n(B) = 2. Count the pairs in each product.","(iii) எண்ணிக்கை: n(A) = 3, n(B) = 2. ஒவ்வொரு பெருக்கலிலும் சோடிகளை எண்ணுக.",`n(A) = ${A.length}, n(B) = ${B.length}<br>n(A × B) = ${AB.length},  n(B × A) = ${BA.length}`),
+S("Multiply n(A) and n(B). Both products have 6 pairs.","n(A), n(B)-ஐப் பெருக்குக. இரு பெருக்கல்களிலும் 6 சோடிகள்.",`n(A) × n(B) = ${A.length} × ${B.length} = ${A.length*B.length}<br><b>n(A × B) = n(B × A) = n(A) × n(B) = ${AB.length}</b> ✔`)],
+tip:["Rule: the number of pairs = (number of elements in A) × (number in B).","விதி: சோடிகளின் எண்ணிக்கை = (A-ன் உறுப்புகள்) × (B-ன் உறுப்புகள்)."],ask:["How many ordered pairs are in A × B?","A × B-ல் எத்தனை வரிசைச் சோடிகள்?"],ans:AB.length})}
+/* ---- Example 1.2 ---- */
+{const G=["(3, 2)","(3, 4)","(5, 2)","(5, 4)"],A=["3","5"],B=["2","4"];
+P.push({g:"ex",n:["Ex 1.2","எ.கா 1.2"],q:["If A × B = {(3, 2), (3, 4), (5, 2), (5, 4)}, then find A and B.","A × B = {(3, 2), (3, 4), (5, 2), (5, 4)} எனில் A, B காண்க."],
+steps:[S("Look at the given set of ordered pairs. In every pair, the FIRST number belongs to A and the SECOND number belongs to B.","கொடுக்கப்பட்ட வரிசைச் சோடிகளைப் பாருங்கள். ஒவ்வொரு சோடியிலும் முதல் எண் A-ஐச் சேர்ந்தது; இரண்டாம் எண் B-ஐச் சேர்ந்தது.","A × B = "+fs(G),[chips("A × B",G)]),
+S("A = set of all first coordinates. The first coordinates are 3, 3, 5, 5. Write each only once.","A = எல்லா முதல் ஆயங்களின் கணம். முதல் ஆயங்கள் 3, 3, 5, 5. ஒவ்வொன்றையும் ஒருமுறை மட்டும் எழுதுக.","A = "+fs(A),[chips("A",A,"#2563eb")]),
+S("B = set of all second coordinates: 2, 4, 2, 4. Write each only once.","B = எல்லா இரண்டாம் ஆயங்களின் கணம்: 2, 4, 2, 4. ஒவ்வொன்றையும் ஒருமுறை மட்டும் எழுதுக.","B = "+fs(B),[chips("B",B,"#ea580c")]),
+sCmp("A × B",prod(A,B),"the given set",G,"(check)")],
+tip:["Always check by finding A × B again.","எப்போதும் A × B-ஐ மீண்டும் காணித் திருப்பிப் பார்க்க."],ask:["n(A) + n(B) = ?","n(A) + n(B) = ?"],ans:4})}
+/* ---- Example 1.3 ---- */
+{const A=["2","3"],B=["0","1"],C=["1","2"];
+const setsStep=S("Write the sets by listing. N = {1, 2, 3, …} (natural numbers) and W = {0, 1, 2, …} (whole numbers). A: natural numbers between 1 and 4 (not 1, not 4). B: whole numbers from 0 up to but not 2. C: natural numbers less than 3.","கணங்களைப் பட்டியலிடுக. N = {1, 2, 3, …} (இயல் எண்கள்), W = {0, 1, 2, …} (முழு எண்கள்). A: 1-க்கும் 4-க்கும் இடைப்பட்ட இயல் எண்கள். B: 0 முதல் 2-க்குக் குறைவான முழு எண்கள். C: 3-ஐ விடக் குறைந்த இயல் எண்கள்.",`A = {x ∈ N | 1 &lt; x &lt; 4} = ${fs(A)}<br>B = {x ∈ W | 0 ≤ x &lt; 2} = ${fs(B)}<br>C = {x ∈ N | x &lt; 3} = ${fs(C)}`,[chips("A",A,"#2563eb"),chips("B",B,"#ea580c"),chips("C",C,"#059669")]);
+const BC=U(B,C),L1=prod(A,BC),AB=prod(A,B),AC=prod(A,C),R1=U(AB,AC);
+P.push({g:"ex",n:["Ex 1.3 (i)","எ.கா 1.3 (i)"],q:["Let A = {x ∈ N | 1 < x < 4}, B = {x ∈ W | 0 ≤ x < 2} and C = {x ∈ N | x < 3}. Verify (i) A × (B ∪ C) = (A × B) ∪ (A × C).","A = {x ∈ N | 1 < x < 4}, B = {x ∈ W | 0 ≤ x < 2}, C = {x ∈ N | x < 3} எனில் (i) A × (B ∪ C) = (A × B) ∪ (A × C) எனச் சரிபார்க்க."],
+steps:[setsStep,sSet("First the union B ∪ C: all elements that are in B or in C (write 1 only once).","முதலில் சேர்ப்பு B ∪ C: B அல்லது C-ல் உள்ள எல்லா உறுப்புகள் (1-ஐ ஒருமுறை மட்டும்).","B ∪ C",BC,`${fs(B)} ∪ ${fs(C)}`),
+sGrid("LEFT side: A × (B ∪ C). Pair every element of A with every element of B ∪ C.","இடப்புறம்: A × (B ∪ C). A-ன் ஒவ்வொரு உறுப்பையும் B ∪ C-ன் ஒவ்வொன்றுடனும் சோடி சேர்க்க.","A × (B ∪ C)",A,BC,"1"),
+sGrid("RIGHT side: first A × B.","வலப்புறம்: முதலில் A × B.","A × B",A,B),sGrid("Then A × C.","பிறகு A × C.","A × C",A,C),
+S("Now the union (A × B) ∪ (A × C). The pairs (2, 1) and (3, 1) are in both, so write them only once.","இப்போது சேர்ப்பு (A × B) ∪ (A × C). (2, 1), (3, 1) இரண்டிலும் உள்ளன; ஒருமுறை மட்டும் எழுதுக.",`(A × B) ∪ (A × C) = ${fs(R1)}  …(2)`,[chips("(A × B) ∪ (A × C)",R1)]),
+sCmp("A × (B ∪ C)",L1,"(A × B) ∪ (A × C)",R1,"(1) and (2)")],
+tip:["Distributive: A × (B ∪ C) = (A × B) ∪ (A × C).","பங்கீட்டுப் பண்பு: A × (B ∪ C) = (A × B) ∪ (A × C)."],ask:["n( A × (B ∪ C) ) = ?","n( A × (B ∪ C) ) = ?"],ans:L1.length});
+const BI=I(B,C),L2=prod(A,BI),R2=I(AB,AC);
+P.push({g:"ex",n:["Ex 1.3 (ii)","எ.கா 1.3 (ii)"],q:["With the same A, B, C verify (ii) A × (B ∩ C) = (A × B) ∩ (A × C).","அதே A, B, C-க்கு (ii) A × (B ∩ C) = (A × B) ∩ (A × C) எனச் சரிபார்க்க."],
+steps:[setsStep,sSet("The intersection B ∩ C: only the elements common to B and C.","வெட்டு B ∩ C: B, C இரண்டிலும் உள்ள பொது உறுப்புகள் மட்டும்.","B ∩ C",BI,`${fs(B)} ∩ ${fs(C)}`),
+sGrid("LEFT side: A × (B ∩ C).","இடப்புறம்: A × (B ∩ C).","A × (B ∩ C)",A,BI,"3"),
+sGrid("RIGHT side: A × B.","வலப்புறம்: A × B.","A × B",A,B),sGrid("And A × C.","மேலும் A × C.","A × C",A,C),
+S("Intersection (A × B) ∩ (A × C): only the pairs present in BOTH sets.","வெட்டு (A × B) ∩ (A × C): இரு கணங்களிலும் உள்ள சோடிகள் மட்டும்.",`(A × B) ∩ (A × C) = ${fs(R2)}  …(4)`,[cmp("A × B",AB,"A × C",AC)]),
+sCmp("A × (B ∩ C)",L2,"(A × B) ∩ (A × C)",R2,"(3) and (4)")],
+note:["📝 Note: These two verified properties are called the distributive property of Cartesian product over union and intersection: A × (B ∪ C) = (A × B) ∪ (A × C) and A × (B ∩ C) = (A × B) ∩ (A × C) for any three sets A, B, C.","📝 குறிப்பு: சரிபார்த்த இவ்விரு பண்புகளும் சேர்ப்பு, வெட்டு மீது கார்ட்டீசியன் பெருக்கலின் பங்கீட்டுப் பண்பு எனப்படும்: ஏதேனும் மூன்று கணங்கள் A, B, C-க்கு A × (B ∪ C) = (A × B) ∪ (A × C), A × (B ∩ C) = (A × B) ∩ (A × C)."],
+tip:["B ∩ C has only the common element 1.","B ∩ C-ல் பொது உறுப்பு 1 மட்டுமே."],ask:["n( A × (B ∩ C) ) = ?","n( A × (B ∩ C) ) = ?"],ans:L2.length})}
+/* ---- Exercise 1.1 ---- */
+const trio=(A,B,an,bn)=>[sGrid(...PAIR(an,bn),`${an} × ${bn}`,A,B),sGrid(...PAIR(an,an),`${an} × ${an}`,A,A),sGrid(...PAIR(bn,an),`${bn} × ${an}`,B,A)];
+{const A=["2","-2","3"],B=["1","-4"];P.push({g:"q",n:["Q1 (i)","வி1 (i)"],q:["Find A × B, A × A and B × A when A = {2, −2, 3} and B = {1, −4}.","A = {2, −2, 3}, B = {1, −4} எனில் A × B, A × A, B × A காண்க."],steps:[DEF,S("Given sets (keep the order as given; negative numbers are allowed).","கொடுக்கப்பட்ட கணங்கள் (கொடுத்த வரிசையிலேயே; எதிர் எண்களும் உண்டு).",`A = ${fs(A)}, B = ${fs(B)}`,[chips("A",A),chips("B",B)]),...trio(A,B,"A","B"),S("Counts: n(A) = 3, n(B) = 2.","எண்ணிக்கை: n(A) = 3, n(B) = 2.",`n(A × B) = 3 × 2 = ${prod(A,B).length},  n(A × A) = 3 × 3 = ${prod(A,A).length},  n(B × A) = ${prod(B,A).length}`)],tip:["A × A pairs A with itself: n × n pairs.","A × A-ல் A தன்னுடனேயே சோடி சேரும்: n × n சோடிகள்."],ask:["n(A × A) = ?","n(A × A) = ?"],ans:9})}
+{const A=["p","q"];P.push({g:"q",n:["Q1 (ii)","வி1 (ii)"],q:["Find A × B, A × A and B × A when A = B = {p, q}.","A = B = {p, q} எனில் A × B, A × A, B × A காண்க."],steps:[S("Here A and B are the SAME set {p, q}. So A × B, A × A and B × A will all be equal.","இங்கு A, B இரண்டும் ஒரே கணம் {p, q}. எனவே A × B, A × A, B × A மூன்றும் சமமாகும்.","A = B = "+fs(A),[chips("A = B",A)]),...trio(A,A,"A","B"),sCmp("A × B",prod(A,A),"B × A",prod(A,A),"A × B and B × A")],tip:["When A = B, then A × B = B × A. (Normally the order matters!)","A = B எனில் A × B = B × A. (பொதுவாக வரிசை முக்கியம்!)"],ask:["n(A × B) = ?","n(A × B) = ?"],ans:4})}
+{const A=["m","n"],B=[];P.push({g:"q",n:["Q1 (iii)","வி1 (iii)"],q:["Find A × B, A × A and B × A when A = {m, n} and B = φ (the empty set).","A = {m, n}, B = φ (வெற்றுக் கணம்) எனில் A × B, A × A, B × A காண்க."],steps:[S("B = φ has NO elements. To make a pair we need one element from each set, so we cannot make any pair with B.","B = φ-ல் உறுப்புகளே இல்லை. சோடி அமைக்க இரு கணங்களிலிருந்தும் ஒவ்வொரு உறுப்பு வேண்டும்; B-உடன் சோடி அமைக்க இயலாது.","A = "+fs(A)+",  B = φ",[chips("A",A),chips("B",B)]),
+sGrid(...PAIR("A","B"),"A × B",A,B),sGrid(...PAIR("A","A"),"A × A",A,A),sGrid(...PAIR("B","A"),"B × A",B,A),
+S("Rule: A × φ = φ and φ × A = φ. In numbers: n(A) × 0 = 0.","விதி: A × φ = φ, φ × A = φ. எண்ணில்: n(A) × 0 = 0.","A × B = φ,  B × A = φ,  n(A × A) = 2 × 2 = 4")],tip:["Anything × φ = φ.","எதுவும் × φ = φ."],ask:["n(A × A) = ?","n(A × A) = ?"],ans:4})}
+{const A=["1","2","3"],B=["2","3","5","7"];P.push({g:"q",n:["Q2","வி2"],q:["Let A = {1, 2, 3} and B = {x | x is a prime number less than 10}. Find A × B and B × A.","A = {1, 2, 3}, B = {x | x என்பது 10-ஐ விடக் குறைந்த பகா எண்} எனில் A × B, B × A காண்க."],steps:[S("First list B. A prime number has exactly two factors: 1 and itself. Check the numbers below 10: 2, 3, 5, 7 are prime. (1, 4, 6, 8, 9 are not.)","முதலில் B-ஐப் பட்டியலிடுக. பகா எண்ணுக்கு 1-ம் அதுவும் மட்டுமே காரணிகள். 10-க்குக் கீழ்: 2, 3, 5, 7 பகா எண்கள். (1, 4, 6, 8, 9 அல்ல.)","B = "+fs(B),[chips("A",A),chips("B",B)]),
+sGrid(...PAIR("A","B"),"A × B",A,B,"n = 12"),sGrid(...PAIR("B","A"),"B × A",B,A,"n = 12"),sCmp("A × B",prod(A,B),"B × A",prod(B,A),"A × B and B × A")],tip:["1 is NOT a prime number.","1 பகா எண் அல்ல."],ask:["n(A × B) = ?","n(A × B) = ?"],ans:12})}
+{const B=["-2","0","3"],A=["3","4"],G=prod(B,A);P.push({g:"q",n:["Q3","வி3"],q:["If B × A = {(−2, 3), (−2, 4), (0, 3), (0, 4), (3, 3), (3, 4)}, find A and B.","B × A = {(−2, 3), (−2, 4), (0, 3), (0, 4), (3, 3), (3, 4)} எனில் A, B காண்க."],steps:[S("Careful! The product is B × A, so the FIRST coordinates belong to B and the SECOND coordinates belong to A.","கவனம்! பெருக்கல் B × A; எனவே முதல் ஆயங்கள் B-ஐயும் இரண்டாம் ஆயங்கள் A-ஐயும் சேர்ந்தவை.","B × A = "+fs(G),[chips("B × A",G)]),
+S("B = first coordinates: −2, −2, 0, 0, 3, 3 → write each once.","B = முதல் ஆயங்கள்: −2, −2, 0, 0, 3, 3 → ஒவ்வொன்றும் ஒருமுறை.","B = "+fs(B),[chips("B",B,"#ea580c")]),
+S("A = second coordinates: 3, 4, 3, 4, 3, 4 → write each once.","A = இரண்டாம் ஆயங்கள்: 3, 4, 3, 4, 3, 4 → ஒவ்வொன்றும் ஒருமுறை.","A = "+fs(A),[chips("A",A,"#2563eb")]),
+sCmp("B × A",prod(B,A),"the given set",G,"(check)")],tip:["Check the order: the product is B × A, not A × B.","வரிசையைக் கவனிக்க: B × A, A × B அல்ல."],ask:["n(A) + n(B) = ?","n(A) + n(B) = ?"],ans:5})}
+{const A=["5","6"],B=["4","5","6"],C=["5","6","7"],AA=prod(A,A),BB=prod(B,B),CC=prod(C,C),X=I(BB,CC);P.push({g:"q",n:["Q4","வி4"],q:["If A = {5, 6}, B = {4, 5, 6}, C = {5, 6, 7}, show that A × A = (B × B) ∩ (C × C).","A = {5, 6}, B = {4, 5, 6}, C = {5, 6, 7} எனில் A × A = (B × B) ∩ (C × C) எனக் காட்டுக."],steps:[S("Given sets:","கொடுக்கப்பட்ட கணங்கள்:",`A = ${fs(A)}, B = ${fs(B)}, C = ${fs(C)}`,[chips("A",A,"#2563eb"),chips("B",B,"#ea580c"),chips("C",C,"#059669")]),
+sGrid("LEFT side: A × A.","இடப்புறம்: A × A.","A × A",A,A),sGrid("RIGHT side: first B × B.","வலப்புறம்: முதலில் B × B.","B × B",B,B),sGrid("Then C × C.","பிறகு C × C.","C × C",C,C),
+S("Take the pairs that are in BOTH B × B and C × C (the intersection).","B × B, C × C இரண்டிலும் உள்ள சோடிகளை எடுக்க (வெட்டு).",`(B × B) ∩ (C × C) = ${fs(X)}`,[cmp("B × B",BB,"C × C",CC)]),sCmp("A × A",AA,"(B × B) ∩ (C × C)",X,"both sides")],tip:["The pairs with 4 or 7 are not common, so they drop out.","4 அல்லது 7 உள்ள சோடிகள் பொதுவல்ல; எனவே நீங்கும்."],ask:["n( (B × B) ∩ (C × C) ) = ?","n( (B × B) ∩ (C × C) ) = ?"],ans:X.length})}
+{const A=["1","2","3"],B=["2","3","5"],C=["3","4"],Dd=["1","3","5"],AC=I(A,C),BD=I(B,Dd),Lx=prod(AC,BD),AB=prod(A,B),CD=prod(C,Dd),Rx=I(AB,CD);P.push({g:"q",n:["Q5","வி5"],q:["Given A = {1, 2, 3}, B = {2, 3, 5}, C = {3, 4} and D = {1, 3, 5}, check if (A ∩ C) × (B ∩ D) = (A × B) ∩ (C × D) is true.","A = {1, 2, 3}, B = {2, 3, 5}, C = {3, 4}, D = {1, 3, 5} எனில் (A ∩ C) × (B ∩ D) = (A × B) ∩ (C × D) உண்மையா எனச் சரிபார்க்க."],steps:[S("Given sets:","கொடுக்கப்பட்ட கணங்கள்:",`A = ${fs(A)}, B = ${fs(B)}<br>C = ${fs(C)}, D = ${fs(Dd)}`,[chips("A",A,"#2563eb"),chips("B",B,"#ea580c"),chips("C",C,"#059669"),chips("D",Dd,"#7c3aed")]),
+sSet("LEFT side. First A ∩ C (common elements).","இடப்புறம். முதலில் A ∩ C (பொது உறுப்புகள்).","A ∩ C",AC),sSet("Then B ∩ D.","பிறகு B ∩ D.","B ∩ D",BD),
+sGrid("Now (A ∩ C) × (B ∩ D).","இப்போது (A ∩ C) × (B ∩ D).","(A ∩ C) × (B ∩ D)",AC,BD,"1"),
+sGrid("RIGHT side. A × B (9 pairs).","வலப்புறம். A × B (9 சோடிகள்).","A × B",A,B),sGrid("C × D (6 pairs).","C × D (6 சோடிகள்).","C × D",C,Dd),
+S("Now the intersection (A × B) ∩ (C × D): pairs present in both.","இப்போது வெட்டு (A × B) ∩ (C × D): இரண்டிலும் உள்ள சோடிகள்.",`(A × B) ∩ (C × D) = ${fs(Rx)}  …(2)`,[cmp("A × B",AB,"C × D",CD)]),
+sCmp("(A ∩ C) × (B ∩ D)",Lx,"(A × B) ∩ (C × D)",Rx,"(1) and (2)")],tip:["The statement is TRUE.","கூற்று உண்மை."],ask:["n( (A ∩ C) × (B ∩ D) ) = ?","n( (A ∩ C) × (B ∩ D) ) = ?"],ans:Lx.length})}
+{const A=["0","1"],B=["2","3","4"],C=["3","5"],setS=S("Write the sets by listing. A: whole numbers less than 2 → 0, 1. B: natural numbers x with 1 < x ≤ 4 → 2, 3, 4. C is given.","கணங்களைப் பட்டியலிடுக. A: 2-ஐ விடக் குறைந்த முழு எண்கள் → 0, 1. B: 1 < x ≤ 4 ஆன இயல் எண்கள் → 2, 3, 4. C கொடுக்கப்பட்டுள்ளது.",`A = {x ∈ W | x &lt; 2} = ${fs(A)}<br>B = {x ∈ N | 1 &lt; x ≤ 4} = ${fs(B)}<br>C = ${fs(C)}`,[chips("A",A,"#2563eb"),chips("B",B,"#ea580c"),chips("C",C,"#059669")]);
+{const BC=U(B,C),Lx=prod(A,BC),AB=prod(A,B),AC=prod(A,C),Rx=U(AB,AC);P.push({g:"q",n:["Q6 (i)","வி6 (i)"],q:["Let A = {x ∈ W | x < 2}, B = {x ∈ N | 1 < x ≤ 4} and C = {3, 5}. Verify (i) A × (B ∪ C) = (A × B) ∪ (A × C).","A = {x ∈ W | x < 2}, B = {x ∈ N | 1 < x ≤ 4}, C = {3, 5} எனில் (i) A × (B ∪ C) = (A × B) ∪ (A × C) எனச் சரிபார்க்க."],steps:[setS,sSet("Union B ∪ C (3 is in both; write it once).","சேர்ப்பு B ∪ C (3 இரண்டிலும் உள்ளது; ஒருமுறை).","B ∪ C",BC,`${fs(B)} ∪ ${fs(C)}`),sGrid("LEFT side: A × (B ∪ C).","இடப்புறம்: A × (B ∪ C).","A × (B ∪ C)",A,BC),sGrid("RIGHT side: A × B.","வலப்புறம்: A × B.","A × B",A,B),sGrid("A × C.","A × C.","A × C",A,C),
+sSet("Union of the two products (common pairs once).","இரு பெருக்கல்களின் சேர்ப்பு (பொதுச் சோடிகள் ஒருமுறை).","(A × B) ∪ (A × C)",Rx),sCmp("A × (B ∪ C)",Lx,"(A × B) ∪ (A × C)",Rx,"both sides")],tip:["Count: 2 × 4 = 8 pairs.","எண்ணிக்கை: 2 × 4 = 8 சோடிகள்."],ask:["n( A × (B ∪ C) ) = ?","n( A × (B ∪ C) ) = ?"],ans:Lx.length})}
+{const BI=I(B,C),Lx=prod(A,BI),AB=prod(A,B),AC=prod(A,C),Rx=I(AB,AC);P.push({g:"q",n:["Q6 (ii)","வி6 (ii)"],q:["Verify (ii) A × (B ∩ C) = (A × B) ∩ (A × C) for the same sets.","அதே கணங்களுக்கு (ii) A × (B ∩ C) = (A × B) ∩ (A × C) எனச் சரிபார்க்க."],steps:[setS,sSet("Intersection B ∩ C: only 3 is common.","வெட்டு B ∩ C: 3 மட்டுமே பொது.","B ∩ C",BI,`${fs(B)} ∩ ${fs(C)}`),sGrid("LEFT side: A × (B ∩ C).","இடப்புறம்: A × (B ∩ C).","A × (B ∩ C)",A,BI),sGrid("RIGHT side: A × B.","வலப்புறம்: A × B.","A × B",A,B),sGrid("A × C.","A × C.","A × C",A,C),
+sSet("Intersection: pairs in both A × B and A × C.","வெட்டு: A × B, A × C இரண்டிலும் உள்ள சோடிகள்.","(A × B) ∩ (A × C)",Rx),sCmp("A × (B ∩ C)",Lx,"(A × B) ∩ (A × C)",Rx,"both sides")],tip:["Only pairs with 3 as second coordinate are common.","இரண்டாம் ஆயம் 3 உள்ள சோடிகள் மட்டுமே பொது."],ask:["n( A × (B ∩ C) ) = ?","n( A × (B ∩ C) ) = ?"],ans:Lx.length})}
+{const AB_=U(A,B),Lx=prod(AB_,C),AC=prod(A,C),BC=prod(B,C),Rx=U(AC,BC);P.push({g:"q",n:["Q6 (iii)","வி6 (iii)"],q:["Verify (iii) (A ∪ B) × C = (A × C) ∪ (B × C) for the same sets.","அதே கணங்களுக்கு (iii) (A ∪ B) × C = (A × C) ∪ (B × C) எனச் சரிபார்க்க."],steps:[setS,sSet("Union A ∪ B (no common element).","சேர்ப்பு A ∪ B (பொது உறுப்பு இல்லை).","A ∪ B",AB_,`${fs(A)} ∪ ${fs(B)}`),sGrid("LEFT side: (A ∪ B) × C. C is on the right now.","இடப்புறம்: (A ∪ B) × C. இப்போது C வலப்புறம்.","(A ∪ B) × C",AB_,C),sGrid("RIGHT side: A × C.","வலப்புறம்: A × C.","A × C",A,C),sGrid("B × C.","B × C.","B × C",B,C),
+sSet("Union of the products.","பெருக்கல்களின் சேர்ப்பு.","(A × C) ∪ (B × C)",Rx),sCmp("(A ∪ B) × C",Lx,"(A × C) ∪ (B × C)",Rx,"both sides")],tip:["Here the union is on the FIRST set. It also distributes!","இங்கு சேர்ப்பு முதல் கணத்தில். இதுவும் பங்கீடு ஆகும்!"],ask:["n( (A ∪ B) × C ) = ?","n( (A ∪ B) × C ) = ?"],ans:Lx.length})}}
+{const A=["1","2","3","4","5","6","7"],B=["2","3","5","7"],C=["2"],setS=S("Write the sets. A = natural numbers less than 8. B = prime numbers less than 8. C = even prime numbers (the only even prime is 2).","கணங்களை எழுதுக. A = 8-ஐ விடக் குறைந்த இயல் எண்கள். B = 8-ஐ விடக் குறைந்த பகா எண்கள். C = இரட்டைப் பகா எண்கள் (ஒரே இரட்டைப் பகா எண் 2).",`A = ${fs(A)}<br>B = ${fs(B)}<br>C = ${fs(C)}`,[chips("A",A,"#2563eb"),chips("B",B,"#ea580c"),chips("C",C,"#059669")]);
+{const AI=I(A,B),Lx=prod(AI,C),AC=prod(A,C),BC=prod(B,C),Rx=I(AC,BC);P.push({g:"q",n:["Q7 (i)","வி7 (i)"],q:["Let A = natural numbers less than 8, B = prime numbers less than 8, C = even prime numbers. Verify (i) (A ∩ B) × C = (A × C) ∩ (B × C).","A = 8-ஐ விடக் குறைந்த இயல் எண்கள், B = 8-ஐ விடக் குறைந்த பகா எண்கள், C = இரட்டைப் பகா எண்கள். (i) (A ∩ B) × C = (A × C) ∩ (B × C) எனச் சரிபார்க்க."],steps:[setS,sSet("A ∩ B: all primes are natural numbers, so the common part is B itself.","A ∩ B: எல்லாப் பகா எண்களும் இயல் எண்களே; எனவே பொதுப்பகுதி B தான்.","A ∩ B",AI),sGrid("LEFT side: (A ∩ B) × C.","இடப்புறம்: (A ∩ B) × C.","(A ∩ B) × C",AI,C),sSet("RIGHT side: A × C (7 pairs).","வலப்புறம்: A × C (7 சோடிகள்).","A × C",AC),sSet("B × C (4 pairs).","B × C (4 சோடிகள்).","B × C",BC),
+sSet("Intersection (A × C) ∩ (B × C).","வெட்டு (A × C) ∩ (B × C).","(A × C) ∩ (B × C)",Rx),sCmp("(A ∩ B) × C",Lx,"(A × C) ∩ (B × C)",Rx,"both sides")],tip:["2 is the only even prime number.","2 மட்டுமே இரட்டைப் பகா எண்."],ask:["n( (A ∩ B) × C ) = ?","n( (A ∩ B) × C ) = ?"],ans:Lx.length})}
+{const BD=D(B,C),Lx=prod(A,BD),AB=prod(A,B),AC=prod(A,C),Rx=D(AB,AC);P.push({g:"q",n:["Q7 (ii)","வி7 (ii)"],q:["With the same sets verify (ii) A × (B − C) = (A × B) − (A × C).","அதே கணங்களுக்கு (ii) A × (B − C) = (A × B) − (A × C) எனச் சரிபார்க்க."],steps:[setS,sSet("Difference B − C: elements of B that are NOT in C (remove 2).","வேறுபாடு B − C: B-ல் உள்ளவை, C-ல் இல்லாதவை (2-ஐ நீக்குக).","B − C",BD,`${fs(B)} − ${fs(C)}`),sGrid("LEFT side: A × (B − C), 7 × 3 = 21 pairs.","இடப்புறம்: A × (B − C), 7 × 3 = 21 சோடிகள்.","A × (B − C)",A,BD),sSet("RIGHT side: A × B has 7 × 4 = 28 pairs.","வலப்புறம்: A × B-ல் 7 × 4 = 28 சோடிகள்.","A × B",AB),sSet("A × C has 7 pairs.","A × C-ல் 7 சோடிகள்.","A × C",AC),
+sSet("Difference (A × B) − (A × C): remove from A × B the pairs that are in A × C. 28 − 7 = 21.","வேறுபாடு (A × B) − (A × C): A × B-லிருந்து A × C-ல் உள்ள சோடிகளை நீக்குக. 28 − 7 = 21.","(A × B) − (A × C)",Rx),sCmp("A × (B − C)",Lx,"(A × B) − (A × C)",Rx,"both sides")],tip:["28 − 7 = 21 and 7 × 3 = 21. Both agree!","28 − 7 = 21; 7 × 3 = 21. இரண்டும் ஒத்துப்போகின்றன!"],ask:["n( A × (B − C) ) = ?","n( A × (B − C) ) = ?"],ans:Lx.length})}}
+/* ---------- UI ---------- */
+function renderStep(){const p=P[cur],s=p.steps[step];
+ $('stepcard').innerHTML=`<div class="dots">${p.steps.map((_,i)=>`<i class="${i==step?"on":i<step?"d":""}"></i>`).join("")}</div><div class="vn" style="color:#be185d">${L(["Step","படி"])} ${step+1} / ${p.steps.length}</div><div class="stext">👨‍🏫 ${L(s.t)}</div><div class="work">${s.w}</div>${vis(s.v)}`+(step==p.steps.length-1?(p.note?`<div class="note">${L(p.note)}</div>`:"")+`<div class="tip">💡 ${L(p.tip)}</div>`:"");
+ $('allcard').hidden=!showAll;if(showAll)$('allcard').innerHTML=p.steps.map((s,i)=>`<div class="allstep" style="border-color:${cols[i%6]};background:${cols[i%6]}15"><b>${L(["Step","படி"])} ${i+1}</b> 👨‍🏫 ${L(s.t)}<div class="work">${s.w}</div>${vis(s.v)}</div>`).join("")}
+function labels(){const set=(id,a)=>$(id).textContent=L(a);set('prev',["⬅ Back","⬅ பின்"]);set('next',["Next ➡","அடுத்து ➡"]);set('all',[showAll?"Hide all":"Show all",showAll?"மறை":"அனைத்தும்"]);set('chk',["Check ✔","சரிபார் ✔"]);set('yh',["🎯 Your turn","🎯 உங்கள் முறை"]);set('h1',["🔗 Cartesian Product Fun Class","🔗 கார்ட்டீசியன் பெருக்கல் வகுப்பு"]);
+ $('en').style.background=lang?"#64748b":"#059669";$('ta').style.background=lang?"#059669":"#64748b";document.documentElement.lang=lang?"ta":"en"}
+function load(i){cur=i;step=0;showAll=false;const play=i==P.length;[...$('tabs').querySelectorAll('button')].forEach(b=>{const j=+b.dataset.i;b.className=j==i?'on':'';b.textContent=j==P.length?L(["🎮 Try your own","🎮 நீங்களே செய்து பாருங்கள்"]):L(P[j].n)});
+ document.querySelectorAll('.gl[data-g]').forEach(e=>e.textContent=L(GROUPS[e.dataset.g]));labels();$('prob').hidden=play;$('play').hidden=!play;$('nav').style.display=play?"none":"flex";
+ if(play){playRender();return}const p=P[i];$('title').textContent=L(p.n);$('q').textContent=L(p.q);$('ask').textContent=L(p.ask);$('ans').value="";$('fb').textContent="";renderStep()}
+function go(d){step=Math.max(0,Math.min(P[cur].steps.length-1,step+d));renderStep();window.scrollTo({top:$('stepcard').offsetTop-70,behavior:"smooth"})}
+function party(){for(let i=0;i<60;i++){const e=document.createElement('div');e.className='f';e.style.left=Math.random()*100+"vw";e.style.background=`hsl(${Math.random()*360},90%,55%)`;e.style.animationDelay=Math.random()+"s";document.body.appendChild(e);setTimeout(()=>e.remove(),3800)}}
+/* playground */
+const parse=s=>uniq(s.split(/[ ,]+/).map(x=>x.trim()).filter(Boolean)).slice(0,8);
+function playRender(){$('ph').textContent=L(["🎮 Build your own Cartesian product","🎮 உங்கள் சொந்த கார்ட்டீசியன் பெருக்கல்"]);$('pi').textContent=L(["Type elements separated by commas (up to 8). Leave a box empty for the empty set φ.","உறுப்புகளைக் காற்புள்ளியால் பிரித்து எழுதுங்கள் (8 வரை). வெற்றுக் கணத்திற்குப் பெட்டியை காலியாக விடுங்கள்."]);
+ $('ex1').textContent=L(["Numbers","எண்கள்"]);$('ex2').textContent=L(["Letters","எழுத்துகள்"]);$('ex3').textContent=L(["A = B","A = B"]);
+ const A=parse($('sa').value),B=parse($('sb').value),AB=prod(A,B),BA=prod(B,A);
+ $('pout').innerHTML=vis([chips("A",A,"#2563eb"),chips("B",B,"#ea580c"),grid("A × B",A,B),grid("B × A",B,A)])+`<div class="work">n(A) = ${A.length}, n(B) = ${B.length}<br>n(A × B) = ${AB.length},  n(B × A) = ${BA.length}<br>n(A) × n(B) = ${A.length} × ${B.length} = ${A.length*B.length}</div>`+vis([cmp("A × B",AB,"B × A",BA)])+`<p class="small">${same(AB,BA)?L(["A × B = B × A here (because A = B or one set is empty).","இங்கு A × B = B × A (A = B அல்லது ஒரு கணம் வெற்று)."]):L(["A × B ≠ B × A: the order of the pairs is different.","A × B ≠ B × A: சோடிகளின் வரிசை வேறு."])}</p>`}
+P.forEach((p,i)=>{});
+const tb=$('tabs');Object.keys(GROUPS).forEach(g=>{const s=document.createElement('span');s.className='gl';s.dataset.g=g;tb.appendChild(s);P.forEach((p,i)=>{if(p.g!=g)return;const b=document.createElement('button');b.dataset.i=i;b.onclick=()=>load(i);tb.appendChild(b)})});
+{const s=document.createElement('span');s.className='gl';s.textContent="⭐";tb.appendChild(s);const b=document.createElement('button');b.dataset.i=P.length;b.onclick=()=>load(P.length);tb.appendChild(b)}
+$('en').onclick=()=>{lang=0;load(cur)};$('ta').onclick=()=>{lang=1;load(cur)};
+$('next').onclick=()=>go(1);$('prev').onclick=()=>go(-1);$('all').onclick=()=>{showAll=!showAll;labels();renderStep()};
+$('sa').oninput=$('sb').oninput=playRender;$('ex1').onclick=()=>{$('sa').value="1, 2, 3";$('sb').value="4, 5";playRender()};$('ex2').onclick=()=>{$('sa').value="a, b";$('sb').value="x, y, z";playRender()};$('ex3').onclick=()=>{$('sa').value="p, q";$('sb').value="p, q";playRender()};
+$('chk').onclick=()=>{const ok=Math.abs(parseFloat($('ans').value)-P[cur].ans)<.001;$('fb').textContent=ok?L(["🎉 Excellent! Correct!","🎉 அருமை! சரியான விடை!"]):L(["🤔 Try again!","🤔 மீண்டும் முயற்சி செய்!"]);$('fb').style.color=ok?"#059669":"#dc2626";if(ok)party()};
+load(0);
+</script></body></html>

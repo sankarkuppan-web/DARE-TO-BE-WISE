@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probability – Example 8.17: Tree Diagram of Two Dice</title>
+<style>
+:root{
+  --bg1:#f5f0ff;--bg2:#e6fffb;--bg3:#fff1e6;
+  --card:#ffffffd9;--text:#1f1b3a;--muted:#5b5780;--line:#d9d3f0;
+  --p:#7c3aed;--t:#0d9488;--o:#f97316;--k:#ec4899;--y:#facc15;
+  --shadow:0 8px 24px rgba(88,60,160,.15);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg1:#1a1233;--bg2:#0b2a2e;--bg3:#2b1a18;--card:#241d44d9;--text:#f3f0ff;--muted:#b9b2e0;--line:#3d3468;--shadow:0 8px 24px rgba(0,0,0,.45)}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Tamil","Latha",sans-serif;color:var(--text);
+  background:linear-gradient(135deg,var(--bg1),var(--bg2),var(--bg3),var(--bg1));background-size:300% 300%;animation:bgmove 18s ease infinite;min-height:100vh;line-height:1.5}
+@keyframes bgmove{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.marquee{overflow:hidden;background:linear-gradient(90deg,#7c3aed,#ec4899,#f97316,#0d9488);color:#fff;white-space:nowrap;padding:.55rem 0;font-weight:800;letter-spacing:.06em;font-size:clamp(1rem,3.6vw,1.5rem);text-shadow:0 2px 6px rgba(0,0,0,.35)}
+.marquee .track{display:inline-block;padding-left:100%;animation:scroll 22s linear infinite}
+@keyframes scroll{to{transform:translateX(-100%)}}
+.marquee .track span{margin-right:3rem}
+header.title{text-align:center;padding:1.2rem 1rem .4rem}
+header.title h1{margin:0;font-size:clamp(1.4rem,5vw,2.2rem);background:linear-gradient(90deg,var(--p),var(--k),var(--o));-webkit-background-clip:text;background-clip:text;color:transparent}
+header.title p{margin:.2rem 0 0;color:var(--muted)}
+main{max-width:1100px;margin:0 auto;padding:0 .9rem 2rem;display:grid;gap:1rem}
+.card{background:var(--card);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:20px;padding:1rem 1.1rem;box-shadow:var(--shadow);transition:transform .2s}
+.card:hover{transform:translateY(-2px)}
+.card h2{margin:.1rem 0 .6rem;font-size:1.2rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.problem{border-left:8px solid var(--o);font-size:1.1rem}
+.problem b{color:var(--p)}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:.7rem 1.1rem;min-height:46px;color:#fff;font-weight:700;background:linear-gradient(135deg,var(--p),var(--k));box-shadow:0 4px 12px rgba(124,58,237,.35);transition:transform .15s,filter .15s}
+button:hover{transform:translateY(-2px);filter:brightness(1.08)}
+button:active{transform:scale(.96)}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+button.alt{background:linear-gradient(135deg,var(--t),#0ea5e9)}
+button.warm{background:linear-gradient(135deg,var(--o),var(--y));color:#3a2200}
+button.ghost{background:transparent;color:var(--text);border:2px solid var(--line);box-shadow:none}
+button:focus-visible,input:focus-visible,.cell:focus-visible,.dbtn:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+/* dice */
+.die{display:block;filter:drop-shadow(0 4px 4px rgba(0,0,0,.25))}
+.stage{display:flex;gap:1.2rem;justify-content:center;align-items:center;padding:.8rem 0;min-height:130px}
+.stage .die{width:96px;height:96px}
+.tumble{animation:tumble .55s ease-in-out infinite}
+@keyframes tumble{0%{transform:rotate(0) translateY(0)}25%{transform:rotate(100deg) translateY(-26px)}50%{transform:rotate(200deg) translateY(0) scale(.92)}75%{transform:rotate(290deg) translateY(-14px)}100%{transform:rotate(360deg) translateY(0)}}
+.land{animation:land .45s ease-out}
+@keyframes land{0%{transform:scale(1.25) rotate(-12deg)}60%{transform:scale(.94) rotate(4deg)}100%{transform:scale(1) rotate(0)}}
+.result{text-align:center;font-size:1.25rem;font-weight:700;min-height:2rem}
+.result .pair{color:var(--p)}.result .sum{color:var(--o)}
+.hist{display:flex;gap:.35rem;flex-wrap:wrap;align-items:center;min-height:44px;margin-top:.5rem}
+.hist .h{display:flex;gap:2px;padding:3px 5px;border-radius:10px;background:var(--bg1);border:1px solid var(--line)}
+.hist .h .die{width:22px;height:22px;filter:none}
+.hist small{color:var(--muted)}
+.faces{display:grid;grid-template-columns:repeat(6,1fr);gap:.5rem;max-width:560px;margin:.4rem auto 0}
+.dbtn{background:none;border:2px solid transparent;border-radius:16px;padding:6px;min-height:0;box-shadow:none;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--text)}
+.dbtn .die{width:100%;max-width:70px;height:auto;animation:turn 3.6s ease-in-out infinite;animation-delay:calc(var(--n)*.6s)}
+@keyframes turn{0%,22%,100%{transform:translateY(0)}8%{transform:translateY(-16px) rotate(-8deg)}15%{transform:translateY(0) rotate(4deg)}}
+.dbtn.on{border-color:var(--p);background:var(--bg1)}
+.dbtn small{font-weight:700}
+/* tree */
+.treewrap{position:relative}
+.scroller{overflow:auto;max-height:560px;border:1px solid var(--line);border-radius:16px;background:var(--bg1);-webkit-overflow-scrolling:touch}
+#tree{display:block;width:100%;min-width:520px;height:auto}
+#tree text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#tree path{fill:none;stroke-width:2.4;stroke-linecap:round;transition:opacity .3s,stroke-width .2s}
+#tree .l1,#tree .l2{transition:opacity .35s}
+#tree .l2{cursor:pointer}#tree .l1{cursor:pointer}
+#tree .dim{opacity:.13}
+#tree .l2:hover circle.nd,#tree .l1:hover circle.nd{stroke:var(--text);stroke-width:3}
+#tree .chosen circle.nd{stroke:var(--text);stroke-width:3.5}
+#tree .chosen text.lb{font-weight:900;text-decoration:underline}
+#tree text.lb{font-size:14px;font-weight:700;fill:var(--text)}
+#tree text.nn{fill:#fff;font-weight:800;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+#tree[data-vis=root] .l1,#tree[data-vis=root] .l2,#tree[data-vis=l1] .l2,#tree[data-vis=l2first] .l2:not([data-i="1"]){opacity:0;pointer-events:none}
+#tree[data-vis=anim] .rv{opacity:0}
+#tree[data-vis=anim] .rv.shown{opacity:1}
+.tip{position:absolute;z-index:5;background:#1f1b3a;color:#fff;padding:.4rem .7rem;border-radius:10px;font-size:.95rem;font-weight:700;pointer-events:none;transform:translate(-50%,-120%);box-shadow:0 6px 16px rgba(0,0,0,.35);white-space:nowrap}
+.tip[hidden]{display:none}
+.badge{display:inline-block;padding:.45rem 1.1rem;border-radius:999px;font-weight:900;font-size:clamp(1.3rem,5vw,2rem);color:#fff;background:linear-gradient(135deg,var(--p),var(--k),var(--o));box-shadow:0 6px 18px rgba(236,72,153,.4)}
+.badge.pulse{animation:pulse 1s ease-in-out 3}
+@keyframes pulse{50%{transform:scale(1.12)}}
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;transition:opacity .3s}
+.grid.faded{opacity:.3}
+.cell,.hd{border-radius:10px;text-align:center;padding:.5rem 0;font-weight:700;font-size:clamp(.72rem,2.6vw,1rem);min-height:40px;display:flex;align-items:center;justify-content:center;border:2px solid transparent;transition:opacity .25s,transform .15s}
+.cell{cursor:pointer;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.cell:hover{transform:scale(1.07)}
+.cell.dim{opacity:.18}
+.cell.chosen{border-color:var(--text);transform:scale(1.1);box-shadow:0 0 0 3px var(--y)}
+.hd{background:transparent;color:var(--muted);cursor:pointer;font-size:.9rem}
+.hd.rowh{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4);cursor:pointer;padding:0}
+.hd.on{outline:3px solid var(--y)}
+.setline{font-size:clamp(.78rem,2.7vw,1rem);overflow-wrap:anywhere;color:var(--muted);margin-top:.6rem}
+/* steps */
+.steps ol{margin:0;padding:0;list-style:none;display:grid;gap:.4rem}
+.steps li{padding:.6rem .8rem;border-radius:12px;border:2px solid var(--line);opacity:.5;transition:all .3s}
+.steps li.on{opacity:1;border-color:var(--p);background:var(--bg1);font-weight:700}
+.steps li.done{opacity:.85}
+.range{width:100%;accent-color:var(--p);height:34px}
+/* quiz */
+.q{margin:.8rem 0}.q p{font-weight:700;margin:.2rem 0 .4rem}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.5rem}
+.opts button{background:var(--bg1);color:var(--text);border:2px solid var(--line);box-shadow:none}
+.opts button.good{background:#16a34a;color:#fff;border-color:#16a34a}
+.opts button.bad{background:#dc2626;color:#fff;border-color:#dc2626}
+.exp{font-size:.92rem;color:var(--muted);min-height:1.2rem}
+.score{font-weight:800;color:var(--t)}
+.confetti{position:fixed;top:-12px;width:10px;height:14px;z-index:99;pointer-events:none;animation:fall 1.4s ease-in forwards}
+@keyframes fall{to{transform:translate(var(--dx),105vh) rotate(720deg);opacity:.9}}
+.credit{text-align:center;background:linear-gradient(135deg,#7c3aed,#ec4899,#f97316);color:#fff;border:0}
+.credit b{font-size:1.15rem}
+.two{display:grid;grid-template-columns:1fr;gap:1rem}
+@media(min-width:900px){.two{grid-template-columns:1.15fr .85fr}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .marquee .track{padding-left:0}
+  .marquee{overflow-x:auto}
+}
+</style>
+</head>
+<body>
+<div class="marquee" aria-label="GHSS Kaniyambadi, Vellore District"><div class="track"><span>GHSS KANIYAMBADI VELLORE DIST</span><span>அரசு மேல்நிலைப்பள்ளி, கணியம்பாடி – வேலூர் மாவட்டம்</span><span>GHSS KANIYAMBADI VELLORE DIST</span></div></div>
+
+<header class="title">
+  <h1>Probability – Example 8.17: Tree Diagram of Two Dice</h1>
+  <p>நிகழ்தகவு – எடுத்துக்காட்டு 8.17: இரு பகடைகளின் மர வரைபடம் · Samacheer Class 10</p>
+</header>
+
+<main>
+  <section class="card problem" aria-label="Problem statement">
+    <b>Example 8.17.</b> Express the sample space for rolling two dice using a tree diagram.
+  </section>
+
+  <section class="card" aria-labelledby="h-roll">
+    <h2 id="h-roll">🎲 Roll the dice</h2>
+    <div class="stage" id="stage" aria-live="polite"></div>
+    <div class="result" id="result">Press the button to roll!</div>
+    <div class="row" style="justify-content:center;margin-top:.4rem">
+      <button id="rollBtn" class="warm" aria-label="Roll the dice">🎲 Roll the dice</button>
+    </div>
+    <div class="hist" id="hist" aria-label="Roll history, last 10 rolls"><small>History (last 10): none yet</small></div>
+    <h2 style="margin-top:1rem" id="h-faces">Show all rolling points <small style="font-weight:400;color:var(--muted)">(tap a die to highlight its branch)</small></h2>
+    <div class="faces" id="faces"></div>
+  </section>
+
+  <section class="card" aria-labelledby="h-tree">
+    <h2 id="h-tree">🌳 Tree diagram <span class="badge" id="nsBadge" style="font-size:1.1rem;padding:.2rem .8rem">n(S) = 36</span></h2>
+    <div class="row" style="margin-bottom:.6rem">
+      <button id="animBtn" class="alt" aria-label="Animate tree">▶ Animate tree</button>
+      <button id="clearBtn" class="ghost" aria-label="Clear highlights">Clear highlights</button>
+      <span id="counter" style="font-weight:800;color:var(--p)" aria-live="polite"></span>
+    </div>
+    <div class="treewrap" id="treewrap">
+      <div class="scroller" id="scroller"><svg id="tree" data-vis="all" viewBox="0 0 520 976" role="img" aria-label="Tree diagram of rolling two dice: 6 first branches, each with 6 second branches, 36 outcomes"></svg></div>
+      <div class="tip" id="tip" hidden></div>
+    </div>
+    <p class="setline" style="margin-bottom:0">Tap a first-level circle to highlight its 6 outcomes · tap a leaf to see its sum · swipe to scroll the tree.</p>
+  </section>
+
+  <section class="two">
+    <div class="card" aria-labelledby="h-space">
+      <h2 id="h-space">🧮 Sample space S</h2>
+      <div class="grid" id="grid" role="grid" aria-label="Sample space 6 by 6 grid"></div>
+      <div class="setline" id="setline"></div>
+      <div style="text-align:center;margin-top:.8rem"><span class="badge" id="bigBadge">n(S) = 6 × 6 = 36</span></div>
+    </div>
+
+    <div class="card steps" aria-labelledby="h-steps">
+      <h2 id="h-steps">📝 Step-by-step solution</h2>
+      <ol id="stepList">
+        <li>A die has 6 faces marked 1, 2, 3, 4, 5, 6.</li>
+        <li>The first die gives 6 branches.</li>
+        <li>From each branch, the second die gives 6 more branches.</li>
+        <li>The sample space is written row by row.</li>
+        <li>n(S) = 6 × 6 = 36.</li>
+      </ol>
+      <div class="row" style="margin-top:.7rem">
+        <button id="prevBtn" class="ghost" aria-label="Previous step">◀ Previous</button>
+        <button id="nextBtn" aria-label="Next step">Next step ▶</button>
+        <button id="resetBtn" class="warm" aria-label="Reset steps">Reset</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="h-sum">
+    <h2 id="h-sum">🔍 Filter by sum</h2>
+    <div class="row">
+      <input class="range" id="sumRange" type="range" min="2" max="12" value="7" aria-label="Filter outcomes by sum, 2 to 12" style="flex:1;min-width:180px">
+      <button id="sumClear" class="ghost" aria-label="Turn off sum filter">Off</button>
+    </div>
+    <div id="sumInfo" style="font-weight:700;margin-top:.3rem;color:var(--muted)">Drag the slider to highlight outcomes with a chosen sum.</div>
+  </section>
+
+  <section class="card" aria-labelledby="h-quiz">
+    <h2 id="h-quiz">🏆 Quick quiz <span class="score" id="score" aria-live="polite">Score: 0 / 5</span></h2>
+    <div id="quiz"></div>
+    <button id="quizReset" class="ghost" aria-label="Restart quiz">Restart quiz</button>
+  </section>
+
+  <section class="card credit" aria-label="Credit">
+    <div><b>K.Sankar, BT Assistant, GHSS KANIYAMBADI</b></div>
+    <div>கு.சங்கர், பட்டதாரி ஆசிரியர், GHSS KANIYAMBADI · VELLORE DIST</div>
+  </section>
+</main>
+
+<script>
+(function(){
+"use strict";
+const RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const COL={1:'#ef4444',2:'#f97316',3:'#eab308',4:'#22c55e',5:'#3b82f6',6:'#a855f7'};
+const PIPS={1:[[50,50]],2:[[28,28],[72,72]],3:[[28,28],[50,50],[72,72]],4:[[28,28],[72,28],[28,72],[72,72]],5:[[28,28],[72,28],[50,50],[28,72],[72,72]],6:[[30,25],[70,25],[30,50],[70,50],[30,75],[70,75]]};
+const $=s=>document.querySelector(s);
+const NS='http://www.w3.org/2000/svg';
+function dieInner(v){
+  const pip=v===3?'#1f2937':'#ffffff';
+  let s=`<rect x="4" y="4" width="92" height="92" rx="20" fill="${COL[v]}" stroke="rgba(0,0,0,.3)" stroke-width="3"/><rect x="8" y="8" width="84" height="40" rx="16" fill="#fff" opacity=".2"/>`;
+  PIPS[v].forEach(p=>s+=`<circle cx="${p[0]}" cy="${p[1]}" r="9" fill="${pip}"/>`);
+  return s;
+}
+function dieSVG(v,cls){return `<svg class="die ${cls||''}" viewBox="0 0 100 100" role="img" aria-label="Die showing ${v}">${dieInner(v)}</svg>`}
+
+/* state */
+const S={sel:null,leaf:null,sum:null,hover:null,step:0};
+let animTimers=[];
+
+/* ---------- tree build ---------- */
+const tree=$('#tree');
+const LX=440,L1X=250,RX=50,LY=n=>30+n*26;
+const l1y=i=>(LY((i-1)*6)+LY((i-1)*6+5))/2;
+const rootY=(l1y(1)+l1y(6))/2;
+function el(n,a,parent){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(parent)parent.appendChild(e);return e}
+const leafEls=[],l1Els=[],l2Paths=[];
+(function build(){
+  // root
+  const rg=el('g',{},tree);
+  const rd=el('g',{transform:`translate(${RX-30},${rootY-30}) scale(.6)`},rg);
+  rd.innerHTML=dieInner(5);
+  el('text',{x:RX,y:rootY+46,'text-anchor':'middle','font-size':12,fill:'currentColor','font-weight':700,class:'lb'},rg).textContent='Start';
+  for(let i=1;i<=6;i++){
+    const y1=l1y(i);
+    const g=el('g',{class:'l1 rv','data-i':i,tabindex:0,role:'button','aria-label':`First die shows ${i}`},tree);
+    el('path',{d:`M${RX+30},${rootY} C${RX+120},${rootY} ${L1X-90},${y1} ${L1X-15},${y1}`,stroke:COL[i]},g);
+    el('circle',{class:'nd',cx:L1X,cy:y1,r:15,fill:COL[i],stroke:'transparent','stroke-width':3},g);
+    el('text',{class:'nn',x:L1X,y:y1,'font-size':15},g).textContent=i;
+    g.addEventListener('click',()=>{S.sel=S.sel===i?null:i;S.leaf=null;hideTip();render()});
+    g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();g.dispatchEvent(new Event('click'))}});
+    g.addEventListener('mouseenter',()=>{S.hover=i;render()});
+    g.addEventListener('mouseleave',()=>{S.hover=null;render()});
+    l1Els[i]=g;
+    leafEls[i]=[];
+    for(let j=1;j<=6;j++){
+      const yl=LY((i-1)*6+(j-1));
+      const lg=el('g',{class:'l2 rv','data-i':i,'data-j':j,tabindex:0,role:'button','aria-label':`Outcome (${i},${j}), sum ${i+j}`},tree);
+      el('path',{d:`M${L1X+15},${y1} C${L1X+90},${y1} ${LX-90},${yl} ${LX-10},${yl}`,stroke:COL[i],opacity:.9},lg);
+      el('circle',{class:'nd',cx:LX,cy:yl,r:10,fill:COL[j],stroke:'transparent','stroke-width':3},lg);
+      el('text',{class:'nn','font-size':12,x:LX,y:yl,fill:j===3?'#1f2937':'#fff'},lg).textContent=j;
+      el('text',{class:'lb',x:LX+17,y:yl+1,'dominant-baseline':'central',fill:COL[i]},lg).textContent=`(${i},${j})`;
+      const leafClick=()=>{S.leaf=[i,j];S.sel=i;render();showTip(lg,i,j)};
+      lg.addEventListener('click',leafClick);
+      lg.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();leafClick()}});
+      leafEls[i][j]=lg;
+    }
+  }
+})();
+
+/* tooltip */
+const tip=$('#tip'),wrap=$('#treewrap');let tipTimer;
+function showTip(node,i,j){
+  const r=node.getBoundingClientRect(),w=wrap.getBoundingClientRect();
+  tip.textContent=`(${i},${j}) → sum = ${i+j}`;
+  tip.hidden=false;
+  const x=Math.min(Math.max(r.left-w.left+r.width/2,70),w.width-70);
+  tip.style.left=x+'px';tip.style.top=(r.top-w.top)+'px';
+  clearTimeout(tipTimer);tipTimer=setTimeout(hideTip,3500);
+}
+function hideTip(){tip.hidden=true}
+$('#scroller').addEventListener('scroll',hideTip);
+
+/* ---------- grid ---------- */
+const grid=$('#grid');
+const cells=[];const rowH=[];
+(function(){
+  const corner=document.createElement('div');corner.className='hd';corner.textContent='1st\\2nd';grid.appendChild(corner);
+  for(let j=1;j<=6;j++){const h=document.createElement('div');h.className='hd';h.textContent=j;h.style.color=COL[j];grid.appendChild(h)}
+  for(let i=1;i<=6;i++){
+    const h=document.createElement('div');h.className='hd rowh';h.textContent=i;h.style.background=COL[i];h.tabIndex=0;h.setAttribute('role','button');h.setAttribute('aria-label',`Highlight row ${i}`);
+    const f=()=>{S.sel=S.sel===i?null:i;S.leaf=null;hideTip();render();scrollToRow(i)};
+    h.addEventListener('click',f);h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}});
+    grid.appendChild(h);rowH[i]=h;cells[i]=[];
+    for(let j=1;j<=6;j++){
+      const c=document.createElement('div');c.className='cell';c.tabIndex=0;c.setAttribute('role','gridcell');c.setAttribute('aria-label',`Outcome (${i},${j}), sum ${i+j}`);
+      c.style.background=COL[i];c.textContent=`(${i},${j})`;
+      const g=()=>{S.leaf=[i,j];S.sel=i;render();scrollToLeaf(i,j)};
+      c.addEventListener('click',g);c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();g()}});
+      grid.appendChild(c);cells[i][j]=c;
+    }
+  }
+  let t='S = {';
+  for(let i=1;i<=6;i++){t+=`<span style="color:${COL[i]};font-weight:700">{(${i},1),(${i},2),…,(${i},6)}</span>${i<6?', ':''}`}
+  $('#setline').innerHTML=t+'}';
+})();
+function scrollToLeaf(i,j){
+  const sc=$('#scroller');const y=LY((i-1)*6+(j-1))*(sc.scrollWidth?tree.getBoundingClientRect().width/520:1);
+  try{sc.scrollTo({top:Math.max(0,y-sc.clientHeight/2),behavior:RM?'auto':'smooth'})}catch(e){sc.scrollTop=y}
+}
+function scrollToRow(i){if(S.sel)scrollToLeaf(i,3)}
+
+/* ---------- dice faces row ---------- */
+const faces=$('#faces');
+for(let v=1;v<=6;v++){
+  const b=document.createElement('button');b.className='dbtn';b.style.setProperty('--n',v-1);
+  b.setAttribute('aria-label',`Die face ${v}: highlight branch ${v}`);b.innerHTML=dieSVG(v)+`<small>${v}</small>`;
+  b.addEventListener('click',()=>{S.sel=S.sel===v?null:v;S.leaf=null;hideTip();render();if(S.sel)scrollToRow(v);$('#h-tree').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})});
+  faces.appendChild(b);
+}
+
+/* ---------- render / sync ---------- */
+function render(){
+  const act=S.hover!=null||S.sel!=null||S.sum!=null;
+  const m=(i,j)=>{
+    if(S.hover!=null)return i===S.hover;
+    return (S.sel==null||i===S.sel)&&(S.sum==null||i+j===S.sum);
+  };
+  for(let i=1;i<=6;i++){
+    let any=false;
+    for(let j=1;j<=6;j++){
+      const ok=m(i,j);if(ok)any=true;
+      const dim=act&&!ok;
+      leafEls[i][j].classList.toggle('dim',dim);
+      cells[i][j].classList.toggle('dim',dim);
+      const ch=!!S.leaf&&S.leaf[0]===i&&S.leaf[1]===j;
+      leafEls[i][j].classList.toggle('chosen',ch);cells[i][j].classList.toggle('chosen',ch);
+    }
+    l1Els[i].classList.toggle('dim',act&&!any);
+    rowH[i].classList.toggle('on',S.sel===i);
+  }
+  faces.querySelectorAll('.dbtn').forEach((b,k)=>b.classList.toggle('on',S.sel===k+1));
+  // sum info
+  const si=$('#sumInfo');
+  if(S.sum!=null){
+    let n=0;for(let i=1;i<=6;i++)for(let j=1;j<=6;j++)if(i+j===S.sum&&(S.sel==null||S.sel===i))n++;
+    const list=[];for(let i=1;i<=6;i++)for(let j=1;j<=6;j++)if(i+j===S.sum)list.push(`(${i},${j})`);
+    si.style.color='var(--p)';
+    si.textContent=`Sum = ${S.sum} → ${list.length} outcome${list.length>1?'s':''}: ${list.join(' ')}`;
+  }else{si.style.color='var(--muted)';si.textContent='Drag the slider to highlight outcomes with a chosen sum.'}
+}
+
+/* ---------- roll ---------- */
+const stage=$('#stage'),resEl=$('#result'),hist=$('#hist');
+let hs=[];let rolling=false;
+function setStage(a,b,cls){stage.innerHTML=dieSVG(a,cls)+dieSVG(b,cls)}
+setStage(5,2);
+$('#rollBtn').addEventListener('click',()=>{
+  if(rolling)return;rolling=true;
+  const fa=1+Math.floor(Math.random()*6),fb=1+Math.floor(Math.random()*6);
+  const btn=$('#rollBtn');btn.disabled=true;
+  const dur=RM?150:1100;
+  let iv;
+  if(!RM){
+    setStage(1+Math.floor(Math.random()*6),1+Math.floor(Math.random()*6),'tumble');
+    iv=setInterval(()=>setStage(1+Math.floor(Math.random()*6),1+Math.floor(Math.random()*6),'tumble'),110);
+  }
+  resEl.textContent='Rolling…';
+  setTimeout(()=>{
+    clearInterval(iv);setStage(fa,fb,'land');
+    resEl.innerHTML=`Result: <span class="pair">(${fa}, ${fb})</span> · Sum = <span class="sum">${fa+fb}</span>`;
+    hs.unshift([fa,fb]);hs=hs.slice(0,10);
+    hist.innerHTML=hs.map(h=>`<span class="h" title="(${h[0]},${h[1]})">${dieSVG(h[0])}${dieSVG(h[1])}</span>`).join('');
+    S.sel=fa;S.leaf=[fa,fb];render();scrollToLeaf(fa,fb);
+    rolling=false;btn.disabled=false;
+  },dur);
+});
+
+/* ---------- animate tree ---------- */
+function stopAnim(){animTimers.forEach(clearTimeout);animTimers=[]}
+function finishAnim(){tree.setAttribute('data-vis','all');tree.querySelectorAll('.rv').forEach(n=>n.classList.remove('shown'));$('#animBtn').disabled=false}
+$('#animBtn').addEventListener('click',()=>{
+  stopAnim();S.sel=null;S.leaf=null;S.sum=null;$('#sumRange').value=7;hideTip();render();setStep(0,true);
+  const btn=$('#animBtn');btn.disabled=true;
+  tree.setAttribute('data-vis','anim');
+  tree.querySelectorAll('.rv').forEach(n=>n.classList.remove('shown'));
+  const ct=$('#counter');ct.textContent='Branches: 0';
+  if(RM){finishAnim();ct.textContent='n(S) = 36';return}
+  let t=100;
+  for(let i=1;i<=6;i++){
+    animTimers.push(setTimeout(()=>{l1Els[i].classList.add('shown');ct.textContent=`Main branches: ${i}`},t));t+=380;
+  }
+  t+=300;let n=0;
+  for(let i=1;i<=6;i++)for(let j=1;j<=6;j++){
+    animTimers.push(setTimeout(()=>{leafEls[i][j].classList.add('shown');n++;ct.textContent=`Outcomes: n(S) = ${n}`;
+      if(j===1||j===6)scrollToLeaf(i,j)},t));t+=90;
+  }
+  animTimers.push(setTimeout(()=>{finishAnim();ct.textContent='n(S) = 36 ✔';pulse()},t+300));
+});
+function pulse(){['#nsBadge','#bigBadge'].forEach(s=>{const b=$(s);b.classList.remove('pulse');void b.offsetWidth;b.classList.add('pulse')})}
+$('#clearBtn').addEventListener('click',()=>{S.sel=null;S.leaf=null;S.sum=null;hideTip();render()});
+
+/* ---------- steps ---------- */
+const lis=[...document.querySelectorAll('#stepList li')];
+function setStep(n,silent){
+  S.step=n;
+  lis.forEach((li,k)=>{li.classList.toggle('on',k===n-1);li.classList.toggle('done',k<n-1)});
+  $('#prevBtn').disabled=n<=0;$('#nextBtn').disabled=n>=5;
+  if(silent&&n===0){grid.classList.remove('faded');return}
+  stopAnim();$('#animBtn').disabled=false;
+  const vis=['all','root','l1','l2first','all','all'][n];
+  tree.setAttribute('data-vis',vis);
+  tree.querySelectorAll('.rv').forEach(x=>x.classList.remove('shown'));
+  grid.classList.toggle('faded',n>=1&&n<4);
+  S.sum=null;S.leaf=null;hideTip();
+  S.sel=(n===1||n===2||n===3)?(n===3?1:null):null;
+  if(n===1){faces.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})}
+  $('#counter').textContent=n===5?'n(S) = 6 × 6 = 36':'';
+  render();
+  if(n===5)pulse();
+  if(n===1)faces.classList.add('hl');else faces.classList.remove('hl');
+}
+$('#nextBtn').addEventListener('click',()=>setStep(Math.min(5,S.step+1)));
+$('#prevBtn').addEventListener('click',()=>setStep(Math.max(0,S.step-1)));
+$('#resetBtn').addEventListener('click',()=>{S.sel=null;setStep(0);$('#counter').textContent='';render()});
+setStep(0,true);
+$('#prevBtn').disabled=true;
+
+/* ---------- sum filter ---------- */
+$('#sumRange').addEventListener('input',e=>{S.sum=+e.target.value;S.leaf=null;hideTip();render()});
+$('#sumClear').addEventListener('click',()=>{S.sum=null;render()});
+
+/* ---------- quiz ---------- */
+const QS=[
+ {q:'How many leaves (outcomes) does the tree have?',o:['12','36','6','30'],a:'36',e:'6 branches × 6 branches = 36 leaves.'},
+ {q:'How many outcomes have the first die showing 3?',o:['3','6','12','36'],a:'6',e:'(3,1) … (3,6): six outcomes.'},
+ {q:'How many outcomes have a sum of 7?',o:['5','6','7','36'],a:'6',e:'(1,6),(2,5),(3,4),(4,3),(5,2),(6,1).'},
+ {q:'Which sum can happen in the most ways?',o:['2','6','7','12'],a:'7',e:'Sum 7 has 6 outcomes, the maximum.'},
+ {q:'Are (2,5) and (5,2) the same outcome?',o:['Yes','No'],a:'No',e:'They are ordered pairs: first die, then second die.'}
+];
+let score=0,answered=0;
+const quiz=$('#quiz');
+function buildQuiz(){
+  score=0;answered=0;$('#score').textContent=`Score: 0 / ${QS.length}`;quiz.innerHTML='';
+  QS.forEach((Q,k)=>{
+    const d=document.createElement('div');d.className='q';
+    d.innerHTML=`<p>${k+1}. ${Q.q}</p><div class="opts"></div><div class="exp" aria-live="polite"></div>`;
+    const op=d.querySelector('.opts'),ex=d.querySelector('.exp');
+    Q.o.forEach(t=>{
+      const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-label',`Answer ${t}`);
+      b.addEventListener('click',()=>{
+        if(d.dataset.done)return;d.dataset.done=1;answered++;
+        const ok=t===Q.a;
+        op.querySelectorAll('button').forEach(x=>{x.disabled=true;if(x.textContent===Q.a)x.classList.add('good')});
+        if(ok){score++;b.textContent='✔ '+t;confetti()}else{b.classList.add('bad');b.textContent='✖ '+t}
+        ex.textContent=(ok?'Correct! ':'Not quite. ')+Q.e;
+        $('#score').textContent=`Score: ${score} / ${QS.length}`+(answered===QS.length?(score===QS.length?' 🌟 Perfect!':' – quiz complete'):'');
+      });
+      op.appendChild(b);
+    });
+    quiz.appendChild(d);
+  });
+}
+function confetti(){
+  if(RM)return;
+  const cs=['#ef4444','#f97316','#facc15','#22c55e','#3b82f6','#a855f7','#ec4899'];
+  for(let i=0;i<28;i++){
+    const c=document.createElement('div');c.className='confetti';
+    c.style.left=(10+Math.random()*80)+'vw';c.style.background=cs[i%cs.length];
+    c.style.setProperty('--dx',(Math.random()*160-80)+'px');
+    c.style.animationDelay=(Math.random()*.25)+'s';
+    document.body.appendChild(c);setTimeout(()=>c.remove(),1900);
+  }
+}
+$('#quizReset').addEventListener('click',buildQuiz);
+buildQuiz();
+render();
+})();
+</script>
+</body>
+</html>

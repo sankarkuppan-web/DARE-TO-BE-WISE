@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Probability – Example 8.30 | GHSS KANIYAMBADI</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg1:#fff3c4;--bg2:#ffd6ec;--bg3:#c9f3ee;--card:#ffffff;--ink:#2a1f4d;--mute:#5b5280;--pink:#ff3d8b;--teal:#00a99d;--violet:#6a3df0;--orange:#ff8a1f;--line:#e7defa;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#2b2250;--bg2:#3a1f48;--bg3:#12383c;--card:#241c42;--ink:#f6f1ff;--mute:#b9aedf;--line:#43386f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg1:#2b2250;--bg2:#3a1f48;--bg3:#12383c;--card:#241c42;--ink:#f6f1ff;--mute:#b9aedf;--line:#43386f;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;color:var(--ink);background:linear-gradient(120deg,var(--bg1),var(--bg2),var(--bg3));background-size:300% 300%;animation:bg 18s ease infinite;background-color:var(--bg1);line-height:1.5}
+@keyframes bg{50%{background-position:100% 50%}}
+.mq{background:linear-gradient(90deg,var(--violet),var(--pink),var(--orange));color:#fff;font-weight:900;font-size:clamp(20px,4.5vw,34px);letter-spacing:.12em;padding:8px 0}
+.wrap{max-width:980px;margin:0 auto;padding:16px}
+h1{font-size:clamp(24px,5vw,40px);margin:12px 0 4px;color:var(--violet)}
+h2{margin:0 0 10px;font-size:22px}
+.sub{color:var(--mute);margin:0 0 14px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;margin:14px 0;box-shadow:0 6px 0 var(--line)}
+.prob{border-left:8px solid var(--orange)}
+.prob b{color:var(--pink)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:10px 16px;cursor:pointer;color:#fff;min-height:44px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.b1{background:var(--pink)}.b2{background:var(--teal)}.b3{background:var(--violet)}.b4{background:var(--orange)}.bg{background:#7d74a8}
+button:active{transform:scale(.96)}
+svg{width:100%;height:auto;display:block}
+.reg{cursor:pointer;transition:opacity .35s,filter .35s;opacity:.28}
+.reg.on{opacity:1;filter:drop-shadow(0 0 8px #ffd400)}
+.tip{min-height:46px;background:var(--bg1);border-radius:12px;padding:8px 12px;font-weight:700;margin-top:6px}
+.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:14px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.step{background:var(--bg3);border-radius:12px;padding:10px 12px;margin:8px 0;animation:pop .4s}
+@keyframes pop{from{transform:scale(.94);opacity:0}}
+.f{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;font-style:normal;line-height:1.15}
+.f i{font-style:normal;padding:0 3px}.f i:first-child{border-bottom:2px solid currentColor}
+.c{text-decoration:overline}
+.ans{font-size:1.15em;color:var(--violet);font-weight:900}
+.sl{display:grid;grid-template-columns:130px 1fr 40px;gap:8px;align-items:center;margin:6px 0}
+input[type=range]{width:100%;accent-color:var(--pink)}
+.q{margin:12px 0}.q .opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{background:var(--violet)}.opt.ok{background:#17a34a}.opt.no{background:#dc2626}
+.score{font-weight:900;color:var(--pink)}
+footer{margin:20px 0 40px;text-align:center;background:linear-gradient(90deg,var(--teal),var(--violet));color:#fff;border-radius:18px;padding:16px;font-weight:700}
+footer b{font-size:1.25em}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:9}
+@media(prefers-reduced-motion:reduce){body{animation:none}.step{animation:none}}
+</style>
+</head>
+<body>
+<marquee class="mq" scrollamount="7">GHSS KANIYAMBADI &nbsp;★&nbsp; GHSS KANIYAMBADI &nbsp;★&nbsp; GHSS KANIYAMBADI &nbsp;★&nbsp; GHSS KANIYAMBADI</marquee>
+<canvas id="fx"></canvas>
+<div class="wrap">
+<h1>Probability – Example 8.30</h1>
+<p class="sub">Class 10 · Tap the Venn diagram, step through the solution, or change the numbers yourself.</p>
+
+<div class="card prob">
+<b>Example 8.30</b> In a class of <b>50</b> students, <b>28</b> opted for NCC, <b>30</b> opted for NSS and <b>18</b> opted for both NCC and NSS. One of the students is selected at random. Find the probability that
+<br>(i) the student opted for NCC but not NSS,
+<br>(ii) the student opted for NSS but not NCC,
+<br>(iii) the student opted for exactly one of them.
+</div>
+
+<div class="grid">
+<div class="card">
+<h2>Venn diagram</h2>
+<svg viewBox="0 0 480 300" role="img" aria-label="Venn diagram of NCC and NSS students">
+<defs>
+<mask id="mA"><rect width="480" height="300" fill="#fff"/><circle cx="290" cy="150" r="100" fill="#000"/></mask>
+<mask id="mB"><rect width="480" height="300" fill="#fff"/><circle cx="190" cy="150" r="100" fill="#000"/></mask>
+<mask id="mN"><rect width="480" height="300" fill="#fff"/><circle cx="190" cy="150" r="100" fill="#000"/><circle cx="290" cy="150" r="100" fill="#000"/></mask>
+<clipPath id="cA"><circle cx="190" cy="150" r="100"/></clipPath>
+</defs>
+<rect x="8" y="8" width="464" height="284" rx="16" fill="none" stroke="#6a3df0" stroke-width="3"/>
+<text x="22" y="32" font-weight="700" fill="#6a3df0" id="sLab">S</text>
+<g class="reg" id="r-n" data-k="n"><rect x="8" y="8" width="464" height="284" rx="16" fill="#ffd400" mask="url(#mN)"/></g>
+<g class="reg" id="r-a" data-k="a"><circle cx="190" cy="150" r="100" fill="#ff3d8b" mask="url(#mA)"/></g>
+<g class="reg" id="r-b" data-k="b"><circle cx="290" cy="150" r="100" fill="#00a99d" mask="url(#mB)"/></g>
+<g class="reg" id="r-ab" data-k="ab"><circle cx="290" cy="150" r="100" fill="#6a3df0" clip-path="url(#cA)"/></g>
+<circle cx="190" cy="150" r="100" fill="none" stroke="#c4175f" stroke-width="3"/>
+<circle cx="290" cy="150" r="100" fill="none" stroke="#007a72" stroke-width="3"/>
+<g font-weight="800" font-size="26" text-anchor="middle" fill="#fff" stroke="#2a1f4d" stroke-width=".6" paint-order="stroke">
+<text x="135" y="158" id="t-a"></text><text x="240" y="158" id="t-ab"></text><text x="345" y="158" id="t-b"></text><text x="440" y="270" id="t-n" fill="#2a1f4d" stroke="none"></text></g>
+<g font-weight="800" font-size="16" text-anchor="middle" fill="#2a1f4d"><text x="140" y="60">A (NCC)</text><text x="340" y="60">B (NSS)</text></g>
+</svg>
+<div class="tip" id="tip" aria-live="polite">Tap a region to see its probability.</div>
+<div class="row">
+<button class="b1" data-g="a">(i) A∩<span class="c">B</span></button>
+<button class="b2" data-g="b">(ii) <span class="c">A</span>∩B</button>
+<button class="b4" data-g="ab2">(iii) Exactly one</button>
+<button class="bg" data-g="">Clear</button>
+</div>
+</div>
+
+<div class="card">
+<h2>Step-by-step solution</h2>
+<div id="steps"></div>
+<div class="row">
+<button class="bg" id="prev">Previous</button>
+<button class="b3" id="next">Next step</button>
+<button class="b4" id="rst">Reset</button>
+</div>
+</div>
+</div>
+
+<div class="card">
+<h2>Try it yourself</h2>
+<div class="sl"><label for="iN">Total n(S)</label><input id="iN" type="range" min="10" max="100" value="50"><b id="vN">50</b></div>
+<div class="sl"><label for="iA">NCC n(A)</label><input id="iA" type="range" min="0" max="50" value="28"><b id="vA">28</b></div>
+<div class="sl"><label for="iB">NSS n(B)</label><input id="iB" type="range" min="0" max="50" value="30"><b id="vB">30</b></div>
+<div class="sl"><label for="iI">Both n(A∩B)</label><input id="iI" type="range" min="0" max="28" value="18"><b id="vI">18</b></div>
+<div class="row"><button class="b4" id="def">Back to textbook values</button></div>
+<div id="live"></div>
+</div>
+
+<div class="card">
+<h2>Quick quiz <span class="score" id="score"></span></h2>
+<p class="sub">Uses the textbook numbers: 50 students, 28 NCC, 30 NSS, 18 both.</p>
+<div id="quiz"></div>
+</div>
+
+<footer>Created by<br><b>K.Sankar, BT Assistant</b><br>GHSS KANIYAMBADI</footer>
+</div>
+
+<script>
+var S={N:50,A:28,B:30,I:18},step=0;
+function g(a,b){return b?g(b,a%b):a}
+function sf(n,d){if(n===0)return F(0,1);var k=g(n,d);return F(n/k,d/k)}
+function F(n,d){return d===1?'<b>'+n+'</b>':'<span class="f"><i>'+n+'</i><i>'+d+'</i></span>'}
+function R(n,d){return '<span class="f"><i>'+n+'</i><i>'+d+'</i></span>'}
+var cb='<span class="c">B</span>',ca='<span class="c">A</span>';
+function cnt(){var a=S.A-S.I,b=S.B-S.I;return{a:a,b:b,ab:S.I,n:S.N-(a+b+S.I)}}
+function dec(n,d){return (n/d).toFixed(2)}
+function paint(){
+ var c=cnt();
+ ['a','ab','b','n'].forEach(function(k){document.getElementById('t-'+k).textContent=c[k]});
+ document.getElementById('sLab').textContent='S  n(S) = '+S.N;
+ live();
+}
+function hl(list){
+ document.querySelectorAll('.reg').forEach(function(e){e.classList.remove('on')});
+ if(list==='all'){document.querySelectorAll('.reg').forEach(function(e){e.classList.add('on')});return}
+ (list||[]).forEach(function(k){document.getElementById('r-'+k).classList.add('on')});
+}
+var names={a:'NCC only (A∩B̅)',b:'NSS only (A̅∩B)',ab:'Both NCC and NSS (A∩B)',n:'Neither'};
+document.querySelectorAll('.reg').forEach(function(e){
+ e.addEventListener('click',function(){var k=e.dataset.k,c=cnt();hl([k]);
+ document.getElementById('tip').textContent=names[k]+': '+c[k]+' of '+S.N+' students, P = '+c[k]+'/'+S.N+' ≈ '+dec(c[k],S.N)});
+});
+document.querySelectorAll('[data-g]').forEach(function(b){
+ b.addEventListener('click',function(){var v=b.dataset.g,c=cnt(),t=document.getElementById('tip');
+ if(v==='')hl([]),t.textContent='Tap a region to see its probability.';
+ else if(v==='ab2')hl(['a','b']),t.textContent='Exactly one: '+(c.a+c.b)+' of '+S.N+' students, P = '+(c.a+c.b)+'/'+S.N+' ≈ '+dec(c.a+c.b,S.N);
+ else hl([v]),t.textContent=names[v]+': P = '+c[v]+'/'+S.N+' ≈ '+dec(c[v],S.N);});
+});
+function steps(){
+ var N=S.N,A=S.A,B=S.B,I=S.I,c=cnt();
+ return [
+ ['Total number of students n(S) = <b>'+N+'</b>.',[]],
+ ['Let A and B be the events of students who opted for NCC and NSS. n(A) = <b>'+A+'</b>, n(B) = <b>'+B+'</b>, n(A∩B) = <b>'+I+'</b>','all'],
+ ['P(A) = '+R(A,N)+' ; P(B) = '+R(B,N)+' ; P(A∩B) = '+R(I,N),'all'],
+ ['<b>(i)</b> P(A∩'+cb+') = P(A) − P(A∩B) = '+R(A,N)+' − '+R(I,N)+' = <span class="ans">'+sf(c.a,N)+'</span>',['a']],
+ ['<b>(ii)</b> P('+ca+'∩B) = P(B) − P(A∩B) = '+R(B,N)+' − '+R(I,N)+' = <span class="ans">'+sf(c.b,N)+'</span>',['b']],
+ ['<b>(iii)</b> P[(A∩'+cb+')∪('+ca+'∩B)] = '+sf(c.a,N)+' + '+sf(c.b,N)+' = <span class="ans">'+sf(c.a+c.b,N)+'</span>',['a','b']],
+ ['Note: (A∩'+cb+') and ('+ca+'∩B) are <b>mutually exclusive</b> events, so their probabilities add.',['a','b']]];
+}
+function showSteps(){
+ var s=steps(),h='';
+ for(var i=0;i<=step;i++)h+='<div class="step">'+s[i][0]+'</div>';
+ document.getElementById('steps').innerHTML=h;
+ hl(s[step][1]);
+ document.getElementById('tip').textContent='Step '+(step+1)+' of '+s.length;
+ document.getElementById('prev').disabled=step===0;
+ document.getElementById('next').disabled=step===s.length-1;
+}
+document.getElementById('next').onclick=function(){if(step<6){step++;showSteps()}};
+document.getElementById('prev').onclick=function(){if(step>0){step--;showSteps()}};
+document.getElementById('rst').onclick=function(){step=0;showSteps()};
+function live(){
+ var c=cnt(),N=S.N;
+ document.getElementById('live').innerHTML=
+ '<div class="step">(i) P(A∩'+cb+') = '+sf(c.a,N)+' ≈ '+dec(c.a,N)+'</div>'+
+ '<div class="step">(ii) P('+ca+'∩B) = '+sf(c.b,N)+' ≈ '+dec(c.b,N)+'</div>'+
+ '<div class="step">(iii) Exactly one = '+sf(c.a+c.b,N)+' ≈ '+dec(c.a+c.b,N)+'</div>'+
+ '<div class="step">Neither = '+sf(c.n,N)+' ≈ '+dec(c.n,N)+'</div>';
+}
+var iN=document.getElementById('iN'),iA=document.getElementById('iA'),iB=document.getElementById('iB'),iI=document.getElementById('iI');
+function sync(){
+ S.N=+iN.value;iA.max=S.N;iB.max=S.N;
+ S.A=Math.min(+iA.value,S.N);S.B=Math.min(+iB.value,S.N);
+ var lo=Math.max(0,S.A+S.B-S.N),hi=Math.min(S.A,S.B);
+ iI.min=lo;iI.max=hi;S.I=Math.max(lo,Math.min(+iI.value,hi));
+ iA.value=S.A;iB.value=S.B;iI.value=S.I;
+ document.getElementById('vN').textContent=S.N;document.getElementById('vA').textContent=S.A;
+ document.getElementById('vB').textContent=S.B;document.getElementById('vI').textContent=S.I;
+ paint();showSteps();
+}
+[iN,iA,iB,iI].forEach(function(e){e.addEventListener('input',sync)});
+document.getElementById('def').onclick=function(){iN.value=50;iA.value=28;iB.value=30;iI.value=18;sync()};
+
+var Q=[
+ ['What is the probability that a student opted for neither NCC nor NSS?',['1/5','2/5','9/25','11/25'],0],
+ ['What is the probability that a student opted for both NCC and NSS?',['3/5','9/25','1/5','14/25'],1],
+ ['What is the probability that a student opted for at least one of them?',['4/5','3/5','11/25','1/5'],0]];
+var sc=0,done=0;
+function buildQuiz(){
+ var h='';
+ Q.forEach(function(q,i){h+='<div class="q"><b>Q'+(i+1)+'.</b> '+q[0]+'<div class="opts">';
+ q[1].forEach(function(o,j){h+='<button class="opt" data-q="'+i+'" data-o="'+j+'">'+o+'</button>'});
+ h+='</div></div>'});
+ document.getElementById('quiz').innerHTML=h;
+}
+document.getElementById('quiz').addEventListener('click',function(e){
+ var b=e.target.closest('.opt');if(!b||b.disabled)return;
+ var q=+b.dataset.q,o=+b.dataset.o,bs=b.parentNode.querySelectorAll('.opt');
+ bs.forEach(function(x){x.disabled=true});
+ if(o===Q[q][2]){b.classList.add('ok');b.textContent='✔ '+b.textContent;sc++;burst()}
+ else{b.classList.add('no');b.textContent='✘ '+b.textContent;bs[Q[q][2]].classList.add('ok')}
+ done++;document.getElementById('score').textContent='Score: '+sc+' / '+Q.length;
+});
+function burst(){
+ var cv=document.getElementById('fx'),x=cv.getContext('2d');cv.width=innerWidth;cv.height=innerHeight;
+ var p=[],cl=['#ff3d8b','#00a99d','#6a3df0','#ff8a1f','#ffd400'];
+ for(var i=0;i<70;i++)p.push({x:innerWidth/2,y:innerHeight/2,vx:(Math.random()-.5)*14,vy:Math.random()*-12-2,c:cl[i%5],s:5+Math.random()*5});
+ var t=0;(function f(){x.clearRect(0,0,cv.width,cv.height);p.forEach(function(a){a.x+=a.vx;a.y+=a.vy;a.vy+=.4;x.fillStyle=a.c;x.fillRect(a.x,a.y,a.s,a.s)});
+ if(++t<60)requestAnimationFrame(f);else x.clearRect(0,0,cv.width,cv.height)})();
+}
+buildQuiz();sync();
+</script>
+</body>
+</html>

@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Set Blaster: Galaxy Defender — TN Class 9 Set Language</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800;900&family=JetBrains+Mono:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --space-bg: #050816;
+      --neon-cyan: #22d3ee;
+      --neon-amber: #fbbf24;
+      --neon-pink: #f43f5e;
+      --neon-emerald: #10b981;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: radial-gradient(circle at 50% 15%, #1e1b4b 0%, #0f172a 48%, #030712 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    .font-math {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Smooth continuous school marquee animation */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .school-marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 24s linear infinite;
+    }
+    .school-marquee-wrapper:hover .school-marquee-track {
+      animation-play-state: paused;
+    }
+
+    /* Neon glowing borders & buttons */
+    .neon-panel {
+      background: linear-gradient(160deg, rgba(15, 23, 42, 0.92) 0%, rgba(30, 27, 75, 0.92) 100%);
+      border: 2px solid rgba(56, 189, 248, 0.45);
+      box-shadow: 0 0 25px rgba(14, 165, 233, 0.18), inset 0 0 18px rgba(99, 102, 241, 0.14);
+    }
+
+    .btn-arcade {
+      transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.45);
+    }
+    .btn-arcade:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+      box-shadow: 0 6px 0 rgba(0, 0, 0, 0.45);
+    }
+    .btn-arcade:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.45);
+    }
+
+    /* Game Arena Canvas Container */
+    #arenaWrapper {
+      position: relative;
+      width: 100%;
+      height: 460px;
+    }
+    @media (min-width: 640px) {
+      #arenaWrapper {
+        height: 510px;
+      }
+    }
+    @media (min-width: 1024px) {
+      #arenaWrapper {
+        height: 540px;
+      }
+    }
+
+    canvas#spaceCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 1.25rem;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.86); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    @keyframes shakeScreen {
+      0%, 100% { transform: translate(0, 0); }
+      20% { transform: translate(-6px, 2px); }
+      40% { transform: translate(6px, -2px); }
+      60% { transform: translate(-4px, -2px); }
+      80% { transform: translate(4px, 2px); }
+    }
+    .shake-arena {
+      animation: shakeScreen 0.35s ease-in-out;
+    }
+  </style>
+</head>
+<body class="pb-10">
+
+  <!-- TOP SCHOOL IDENTITY SCROLLING MARQUEE -->
+  <div class="school-marquee-wrapper bg-gradient-to-r from-indigo-950 via-slate-950 to-indigo-950 text-amber-300 border-b-2 border-amber-400 py-1.5 overflow-hidden relative z-40 shadow-lg">
+    <div class="school-marquee-track flex items-center">
+      <div class="flex items-center gap-8 sm:gap-14 px-5 font-display font-bold tracking-widest text-xs sm:text-sm md:text-base uppercase drop-shadow-[0_0_8px_rgba(251,191,36,0.65)]">
+        <span class="flex items-center gap-2">🏫 <span class="text-amber-300">GHSS KANIYAMBADI</span></span>
+        <span class="text-cyan-400">🚀</span>
+        <span class="flex items-center gap-2 text-cyan-300">TAMIL NADU CLASS 9 MATHEMATICS — SET LANGUAGE</span>
+        <span class="text-cyan-400">✨</span>
+        <span class="flex items-center gap-2">🏫 <span class="text-amber-300">GHSS KANIYAMBADI</span></span>
+        <span class="text-cyan-400">🛸</span>
+        <span class="flex items-center gap-2 text-emerald-300">UNION • INTERSECTION • SUBSETS • DE MORGAN'S LAWS</span>
+        <span class="text-cyan-400">🚀</span>
+      </div>
+      <!-- Duplicate track for seamless loop -->
+      <div class="flex items-center gap-8 sm:gap-14 px-5 font-display font-bold tracking-widest text-xs sm:text-sm md:text-base uppercase drop-shadow-[0_0_8px_rgba(251,191,36,0.65)]" aria-hidden="true">
+        <span class="flex items-center gap-2">🏫 <span class="text-amber-300">GHSS KANIYAMBADI</span></span>
+        <span class="text-cyan-400">🚀</span>
+        <span class="flex items-center gap-2 text-cyan-300">TAMIL NADU CLASS 9 MATHEMATICS — SET LANGUAGE</span>
+        <span class="text-cyan-400">✨</span>
+        <span class="flex items-center gap-2">🏫 <span class="text-amber-300">GHSS KANIYAMBADI</span></span>
+        <span class="text-cyan-400">🛸</span>
+        <span class="flex items-center gap-2 text-emerald-300">UNION • INTERSECTION • SUBSETS • DE MORGAN'S LAWS</span>
+        <span class="text-cyan-400">🚀</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN VIBRANT ARCADE HEADER -->
+  <header class="bg-gradient-to-r from-indigo-900 via-purple-900 to-indigo-900 border-b-4 border-cyan-400 shadow-2xl sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- Game Title & Educator Badge -->
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-slate-950 flex items-center justify-center text-2xl shadow-lg border-2 border-white">
+          🚀
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-xl sm:text-2xl md:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-yellow-200 to-cyan-300 tracking-tight leading-none">
+              SET BLASTER: GALAXY DEFENDER
+            </h1>
+            <span class="inline-flex items-center gap-1.5 bg-slate-950/90 text-amber-300 border-2 border-amber-400 px-2.5 py-0.5 rounded-full text-xs sm:text-sm font-extrabold shadow-md">
+              <span>👨‍🏫</span>
+              <span>K. Sankar, BT Assistant</span>
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm font-bold text-cyan-200 mt-0.5">
+            Tamil Nadu Grade 9 • Unit 1: Set Language Interactive Space Shooter
+          </p>
+        </div>
+      </div>
+
+      <!-- Top Action Buttons -->
+      <div class="flex items-center gap-2">
+        <button onclick="openFormulaModal()"
+          class="btn-arcade bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs sm:text-sm font-extrabold px-3 py-2 rounded-xl border-2 border-emerald-200 flex items-center gap-1.5">
+          <span>📘</span>
+          <span>Set Formula Guide</span>
+        </button>
+
+        <button id="muteBtn" onclick="toggleAudio()"
+          class="btn-arcade bg-slate-800 hover:bg-slate-700 text-amber-300 text-sm font-bold p-2 rounded-xl border-2 border-cyan-400/60"
+          title="Toggle Sound Effects">
+          🔊
+        </button>
+
+        <button onclick="restartWholeGame()"
+          class="btn-arcade bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-sm font-extrabold px-3 py-2 rounded-xl border-2 border-rose-300 flex items-center gap-1">
+          <span>🔄</span>
+          <span class="hidden sm:inline">New Mission</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 pt-4">
+
+    <!-- TELEMETRY HUD BAR (Score, Combo, Hull Shields, Level Selector) -->
+    <section class="grid grid-cols-2 lg:grid-cols-12 gap-2.5 sm:gap-3 mb-4">
+      <!-- Score -->
+      <div class="lg:col-span-2 neon-panel rounded-2xl p-2.5 sm:p-3 flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-xl bg-amber-400/20 border border-amber-400 flex items-center justify-center text-xl">⭐</div>
+        <div>
+          <div class="text-[10px] uppercase tracking-wider text-cyan-300 font-extrabold">Cosmic Score</div>
+          <div id="hudScore" class="font-display text-xl sm:text-2xl font-bold text-amber-300">0</div>
+        </div>
+      </div>
+
+      <!-- Combo Multiplier -->
+      <div class="lg:col-span-2 neon-panel rounded-2xl p-2.5 sm:p-3 flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-xl bg-orange-500/20 border border-orange-400 flex items-center justify-center text-xl">🔥</div>
+        <div>
+          <div class="text-[10px] uppercase tracking-wider text-cyan-300 font-extrabold">Laser Combo</div>
+          <div id="hudCombo" class="font-display text-xl sm:text-2xl font-bold text-orange-400">1x</div>
+        </div>
+      </div>
+
+      <!-- Starship Hull Shields -->
+      <div class="lg:col-span-3 neon-panel rounded-2xl p-2.5 sm:p-3 flex flex-col justify-center">
+        <div class="flex justify-between items-center text-[11px] font-extrabold uppercase tracking-wider mb-1">
+          <span class="text-cyan-300">🛡️ Starfighter Shields</span>
+          <span id="hudShieldText" class="text-emerald-300">100%</span>
+        </div>
+        <div class="w-full bg-slate-950 h-3.5 rounded-full p-0.5 border border-cyan-500/50 overflow-hidden">
+          <div id="hudShieldBar" class="h-full rounded-full bg-gradient-to-r from-emerald-400 via-cyan-400 to-sky-400 transition-all duration-300" style="width: 100%"></div>
+        </div>
+      </div>
+
+      <!-- Level Selector & Wave Progress -->
+      <div class="col-span-2 lg:col-span-5 neon-panel rounded-2xl p-2.5 sm:p-3 flex flex-col justify-between">
+        <div class="flex flex-wrap items-center justify-between gap-1 mb-1.5">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-300">TN Class 9 Sector</span>
+          <div class="flex gap-1">
+            <button onclick="selectLevel(1)" id="lvlBtn1" class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-amber-400 text-slate-950 transition">L1: Types</button>
+            <button onclick="selectLevel(2)" id="lvlBtn2" class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-slate-800 text-cyan-200 hover:bg-slate-700 transition">L2: Subsets</button>
+            <button onclick="selectLevel(3)" id="lvlBtn3" class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-slate-800 text-cyan-200 hover:bg-slate-700 transition">L3: Operations</button>
+            <button onclick="selectLevel(4)" id="lvlBtn4" class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-slate-800 text-cyan-200 hover:bg-slate-700 transition">L4: Laws</button>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="flex-1 bg-slate-950 h-2.5 rounded-full overflow-hidden border border-indigo-500/50">
+            <div id="hudWaveBar" class="h-full bg-gradient-to-r from-fuchsia-500 via-amber-400 to-emerald-400 transition-all duration-500" style="width: 10%"></div>
+          </div>
+          <span id="hudWaveText" class="text-[11px] font-extrabold text-cyan-200 whitespace-nowrap">Target 1/4</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TARGET MISSION PROMPT BANNER -->
+    <section id="missionBanner" class="neon-panel rounded-3xl p-4 sm:p-5 mb-4 border-2 border-amber-400/80 relative overflow-hidden">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="sectorBadge" class="bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 text-xs font-black uppercase tracking-wider px-3 py-0.5 rounded-full">
+              SECTOR 1 • REPRESENTATION & TYPES OF SETS
+            </span>
+            <span id="conceptTag" class="bg-cyan-950 text-cyan-300 border border-cyan-500/60 text-xs font-bold px-2.5 py-0.5 rounded-full">
+              Roster & Set-Builder Form
+            </span>
+          </div>
+          <h2 id="questionText" class="font-display text-lg sm:text-2xl md:text-[26px] font-bold text-white leading-snug pt-1">
+            Blast the pod showing the Roster Form of A = {x : x ∈ ℕ, 2 &lt; x ≤ 6}
+          </h2>
+        </div>
+
+        <!-- Quick Control Tip Pill -->
+        <div class="bg-slate-950/85 border border-cyan-500/40 rounded-2xl px-3.5 py-2 text-xs text-cyan-200 font-bold shrink-0">
+          <div class="text-amber-300 font-extrabold mb-0.5">🎯 How to Blast:</div>
+          <div>• <b>Tap / Click</b> any glowing Set Pod</div>
+          <div>• Or use <b>◀ ▶ Arrows</b> + <b>SPACE</b></div>
+        </div>
+      </div>
+
+      <!-- Pedagogical Feedback Toast inside Mission Banner -->
+      <div id="feedbackStrip" class="hidden mt-3 p-3 rounded-2xl border-2 text-sm font-bold flex items-start gap-2.5 animate-pop">
+        <span id="fbIcon" class="text-xl leading-none">💥</span>
+        <div class="flex-1">
+          <div id="fbTitle" class="font-extrabold text-base"></div>
+          <div id="fbDetail" class="font-semibold text-xs sm:text-sm opacity-95 mt-0.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN SPACE SHOOTER CANVAS ARENA -->
+    <section id="arenaWrapper" class="rounded-3xl border-4 border-cyan-400/80 shadow-[0_0_40px_rgba(34,211,238,0.22)] bg-slate-950 overflow-hidden">
+      <canvas id="spaceCanvas"></canvas>
+
+      <!-- Mobile / Accessible Bottom Arcade Controls Overlay -->
+      <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between pointer-events-none">
+        <div class="flex gap-2 pointer-events-auto sm:hidden">
+          <button id="btnLeftMobile" class="w-12 h-12 rounded-2xl bg-slate-900/85 border-2 border-cyan-400 text-cyan-300 font-black text-xl active:bg-cyan-500 active:text-slate-950">◀</button>
+          <button id="btnRightMobile" class="w-12 h-12 rounded-2xl bg-slate-900/85 border-2 border-cyan-400 text-cyan-300 font-black text-xl active:bg-cyan-500 active:text-slate-950">▶</button>
+        </div>
+
+        <div class="hidden sm:flex items-center gap-2 bg-slate-950/75 backdrop-blur px-3 py-1.5 rounded-xl border border-slate-700 text-xs font-bold text-slate-300">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+          <span>Plasma Turret Online — Blast the matching Set Pod!</span>
+        </div>
+
+        <button onclick="fireTurretStraight()" class="pointer-events-auto sm:hidden px-5 h-12 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-display font-extrabold text-base border-2 border-white shadow-lg active:scale-95">
+          🔥 FIRE!
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL 1: TN CLASS 9 SET LANGUAGE FORMULA & SYMBOL REFERENCE -->
+  <div id="formulaModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="neon-panel max-w-2xl w-full rounded-3xl p-6 sm:p-7 relative animate-pop max-h-[90vh] overflow-y-auto border-2 border-amber-400">
+      <button onclick="closeFormulaModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-rose-600 text-white font-bold hover:bg-rose-500 flex items-center justify-center">✕</button>
+
+      <div class="flex items-center gap-3 mb-4">
+        <span class="text-3xl">📘</span>
+        <div>
+          <h2 class="font-display text-2xl font-bold text-amber-300">TN Class 9 Set Language Handbook</h2>
+          <p class="text-xs font-bold text-cyan-300">Samacheer Kalvi Quick Formulas, Symbols &amp; Laws</p>
+        </div>
+      </div>
+
+      <div class="space-y-3 text-xs sm:text-sm text-slate-200">
+        <div class="bg-slate-900/90 p-3.5 rounded-2xl border border-cyan-500/40">
+          <h3 class="font-display font-bold text-base text-amber-300 mb-1">1. Set Representations &amp; Types</h3>
+          <ul class="space-y-1 list-disc list-inside">
+            <li><b>Roster (Tabular) Form:</b> Elements listed inside braces, e.g., <code class="text-cyan-300">A = {2, 3, 5, 7}</code></li>
+            <li><b>Set-Builder Form:</b> Rule property, e.g., <code class="text-cyan-300">A = {x : x is a prime number &lt; 10}</code></li>
+            <li><b>Null / Empty Set (∅ or {}):</b> Contains 0 elements; cardinal number <code class="text-amber-300">n(∅) = 0</code>.</li>
+            <li><b>Singleton Set:</b> Contains exactly 1 element, e.g., <code class="text-cyan-300">{0}</code> or <code class="text-cyan-300">{2}</code>.</li>
+          </ul>
+        </div>
+
+        <div class="bg-slate-900/90 p-3.5 rounded-2xl border border-cyan-500/40">
+          <h3 class="font-display font-bold text-base text-emerald-300 mb-1">2. Subsets &amp; Power Set Formulas</h3>
+          <p class="mb-1">If a finite set <b>A</b> has cardinal number <code class="text-amber-300">n(A) = m</code>, then:</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-1.5 font-math text-xs">
+            <div class="bg-slate-950 p-2.5 rounded-xl border border-emerald-500/40">
+              Total Subsets <code class="text-emerald-300">n[P(A)] = 2ᵐ</code>
+            </div>
+            <div class="bg-slate-950 p-2.5 rounded-xl border border-amber-500/40">
+              Proper Subsets = <code class="text-amber-300">2ᵐ − 1</code>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-slate-900/90 p-3.5 rounded-2xl border border-cyan-500/40">
+          <h3 class="font-display font-bold text-base text-fuchsia-300 mb-1">3. Set Operations &amp; De Morgan's Laws</h3>
+          <ul class="space-y-1 list-disc list-inside">
+            <li><b>Difference (A − B):</b> Elements in A <b>only</b> (not in B).</li>
+            <li><b>Symmetric Difference (A Δ B):</b> <code class="text-cyan-300">(A − B) ∪ (B − A)</code> or <code class="text-cyan-300">(A ∪ B) − (A ∩ B)</code></li>
+            <li><b>Complement (A'):</b> <code class="text-cyan-300">U − A</code> (elements in Universal set U outside A).</li>
+            <li><b>De Morgan's Laws:</b> <code class="text-amber-300">(A ∪ B)' = A' ∩ B'</code> and <code class="text-amber-300">(A ∩ B)' = A' ∪ B'</code></li>
+            <li><b>Cardinality Formula:</b> <code class="text-emerald-300">n(A ∪ B) = n(A) + n(B) − n(A ∩ B)</code></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-5 text-right">
+        <button onclick="closeFormulaModal()" class="btn-arcade bg-amber-400 hover:bg-amber-300 text-slate-950 font-display font-extrabold px-6 py-2.5 rounded-2xl">
+          Back to Battle! 🚀
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: VICTORY / MISSION SUMMARY CERTIFICATE -->
+  <div id="endModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="neon-panel max-w-lg w-full rounded-3xl p-6 sm:p-8 text-center relative animate-pop border-4 border-amber-400">
+      <div id="endEmoji" class="text-6xl mb-2 animate-bounce">🏆</div>
+      <h2 id="endTitle" class="font-display text-2xl sm:text-3xl font-bold text-amber-300 mb-1">
+        Set Language Space Ace!
+      </h2>
+      <p id="endSubtitle" class="text-sm font-bold text-cyan-200 mb-5">
+        You defended the galaxy and mastered TN Class 9 Set Language!
+      </p>
+
+      <!-- Stats -->
+      <div class="grid grid-cols-3 gap-2.5 mb-5">
+        <div class="bg-slate-950/90 p-3 rounded-2xl border border-amber-400">
+          <div class="text-[11px] font-extrabold text-slate-400 uppercase">Final Score</div>
+          <div id="endScore" class="font-display text-2xl font-bold text-amber-300">0</div>
+        </div>
+        <div class="bg-slate-950/90 p-3 rounded-2xl border border-emerald-400">
+          <div class="text-[11px] font-extrabold text-slate-400 uppercase">Accuracy</div>
+          <div id="endAccuracy" class="font-display text-2xl font-bold text-emerald-400">100%</div>
+        </div>
+        <div class="bg-slate-950/90 p-3 rounded-2xl border border-cyan-400">
+          <div class="text-[11px] font-extrabold text-slate-400 uppercase">Max Combo</div>
+          <div id="endMaxCombo" class="font-display text-2xl font-bold text-cyan-300">1x</div>
+        </div>
+      </div>
+
+      <!-- Syllabus Mastery Checklist -->
+      <div class="bg-slate-950/80 border border-indigo-500/50 rounded-2xl p-3.5 text-left text-xs font-bold text-slate-200 mb-4 space-y-1.5">
+        <div class="text-amber-300 uppercase tracking-wider text-[11px] mb-1">Samacheer Kalvi Class 9 Skills Cleared:</div>
+        <div>✅ Roster, Set-Builder &amp; Types of Sets (∅, Singleton, Finite)</div>
+        <div>✅ Subsets (2ⁿ), Proper Subsets (2ⁿ − 1) &amp; Equivalent Sets</div>
+        <div>✅ Set Operations: A ∪ B, A ∩ B, A − B, A Δ B &amp; Complement A'</div>
+        <div>✅ De Morgan's Laws &amp; Cardinality n(A ∪ B) Applications</div>
+      </div>
+
+      <!-- Educator & School Attribution Stamp -->
+      <div class="bg-gradient-to-r from-indigo-950 via-purple-950 to-indigo-950 text-amber-300 border-2 border-amber-400 rounded-2xl px-4 py-2.5 mb-5 text-xs sm:text-sm font-extrabold shadow-inner flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2">
+        <span>👨‍🏫 <span class="text-white">K. Sankar, BT Assistant</span></span>
+        <span class="hidden sm:inline text-cyan-400">•</span>
+        <span>🏫 <span class="text-amber-300">GHSS KANIYAMBADI</span></span>
+      </div>
+
+      <button onclick="closeEndModalAndRestart()"
+        class="btn-arcade w-full bg-gradient-to-r from-amber-400 via-orange-400 to-amber-500 text-slate-950 font-display font-extrabold text-lg py-3 rounded-2xl border-2 border-white">
+        🚀 Launch New Galaxy Mission
+      </button>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * ============================================================================
+     * SET BLASTER: GALAXY DEFENDER — TAMIL NADU CLASS 9 SET LANGUAGE ENGINE
+     * Prepared for GHSS KANIYAMBADI | Educator: K. Sankar, BT Assistant
+     * ============================================================================
+     */
+
+    // --- Web Audio API Synthesizer (Lasers, Explosions, Combo Chimes) ---
+    const ArcadeAudio = (() => {
+      let ctx = null;
+      let muted = false;
+
+      function init() {
+        if (!ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) ctx = new AC();
+        }
+        if (ctx && ctx.state === 'suspended') ctx.resume();
+      }
+
+      function sweep(startFreq, endFreq, duration, type = 'sawtooth', gainVal = 0.14, delay = 0) {
+        if (muted) return;
+        try {
+          init();
+          if (!ctx) return;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(startFreq, ctx.currentTime + delay);
+          osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), ctx.currentTime + delay + duration);
+
+          gain.gain.setValueAtTime(gainVal, ctx.currentTime + delay);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + delay);
+          osc.stop(ctx.currentTime + delay + duration);
+        } catch (e) {}
+      }
+
+      return {
+        toggleMute() {
+          muted = !muted;
+          return muted;
+        },
+        laser() {
+          sweep(880, 210, 0.14, 'sawtooth', 0.12);
+        },
+        boomSuccess() {
+          sweep(220, 55, 0.28, 'square', 0.16, 0);
+          sweep(523.25, 1046.5, 0.25, 'triangle', 0.16, 0.06);
+          sweep(659.25, 1318.5, 0.28, 'sine', 0.14, 0.14);
+        },
+        shieldHit() {
+          sweep(170, 65, 0.32, 'sawtooth', 0.18, 0);
+          sweep(130, 50, 0.28, 'square', 0.14, 0.08);
+        },
+        victory() {
+          const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
+          notes.forEach((n, idx) => sweep(n, n * 1.02, 0.24, 'triangle', 0.16, idx * 0.1));
+        }
+      };
+    })();
+
+    // --- Tamil Nadu Class 9 Set Language Question Bank (Samacheer Kalvi Aligned) ---
+    const QUESTION_BANK = {
+      1: [
+        {
+          concept: 'Set-Builder → Roster Form',
+          prompt: 'Blast the Roster Form of  A = { x : x ∈ ℕ, 2 < x ≤ 6 }',
+          options: ['{3, 4, 5, 6}', '{2, 3, 4, 5, 6}', '{2, 3, 4, 5}', '{3, 4, 5}'],
+          correctIndex: 0,
+          hint: '2 < x ≤ 6 means natural numbers strictly greater than 2 and up to 6: {3, 4, 5, 6}.'
+        },
+        {
+          concept: 'Cardinal Number n(A)',
+          prompt: 'Find the cardinal number n(B) if  B = { x : x is a letter in "MATHEMATICS" }',
+          options: ['n(B) = 8', 'n(B) = 11', 'n(B) = 9', 'n(B) = 7'],
+          correctIndex: 0,
+          hint: 'Repeated letters (M, A, T) are listed only once: {M, A, T, H, E, I, C, S} → 8 distinct elements!'
+        },
+        {
+          concept: 'Null / Empty Set (∅)',
+          prompt: 'Which of the following represents an EMPTY (Null) Set ∅?',
+          options: ['{x : x ∈ ℕ, 1 < x < 2}', '{0}', '{∅}', '{x : x is an even prime}'],
+          correctIndex: 0,
+          hint: 'There is no natural number between 1 and 2! Note that {0} and {∅} each have 1 element.'
+        },
+        {
+          concept: 'Singleton Set',
+          prompt: 'Identify the SINGLETON SET among these cosmic pods:',
+          options: ['{x : x is an even prime number}', '{x : x² = 9, x ∈ ℤ}', '{x : x ∈ 𝕎, x < 0}', '{1, 2}'],
+          correctIndex: 0,
+          hint: '2 is the ONLY even prime number, so {2} has exactly one element (a Singleton Set).'
+        },
+        {
+          concept: 'Finite vs Infinite Set',
+          prompt: 'Which of these sets is a FINITE SET?',
+          options: ['Set of factors of 36', 'Set of multiples of 5', '{x : x ∈ ℤ, x < 10}', 'Set of points on a line'],
+          correctIndex: 0,
+          hint: 'Factors of 36 are {1, 2, 3, 4, 6, 9, 12, 18, 36} — countable and finite!'
+        },
+        {
+          concept: 'Roster → Set-Builder Form',
+          prompt: 'Choose the Set-Builder form for  P = {1, 4, 9, 16, 25}',
+          options: ['{x : x = n², n ∈ ℕ, n ≤ 5}', '{x : x = 2n, n ≤ 5}', '{x : x ∈ ℕ, x ≤ 25}', '{x : x = n³, n ≤ 5}'],
+          correctIndex: 0,
+          hint: '1², 2², 3², 4², 5² are squares of the first 5 natural numbers: {x : x = n², n ∈ ℕ, n ≤ 5}.'
+        }
+      ],
+      2: [
+        {
+          concept: 'Number of Subsets n[P(A)]',
+          prompt: 'If  A = {a, b, c, d}, how many total SUBSETS does A have?',
+          options: ['16', '8', '15', '4'],
+          correctIndex: 0,
+          hint: 'Since n(A) = 4, total subsets n[P(A)] = 2⁴ = 16.'
+        },
+        {
+          concept: 'Number of Proper Subsets',
+          prompt: 'If  n(B) = 5, find the number of PROPER SUBSETS of B:',
+          options: ['31', '32', '25', '10'],
+          correctIndex: 0,
+          hint: 'Proper subsets exclude the set itself: 2ⁿ − 1 = 2⁵ − 1 = 32 − 1 = 31.'
+        },
+        {
+          concept: 'Equivalent Sets (≈)',
+          prompt: 'If  A = {1, 2, 3}  and  B = {p, q, r}, then A and B are:',
+          options: ['Equivalent Sets', 'Equal Sets', 'Disjoint Null Sets', 'Universal Sets'],
+          correctIndex: 0,
+          hint: 'n(A) = n(B) = 3, so they have the same cardinal number and are Equivalent Sets (A ≈ B).'
+        },
+        {
+          concept: 'Belongs to (∈) vs Subset (⊆)',
+          prompt: 'Let  M = {2, {4, 6}, 8}. Which statement is TRUE?',
+          options: ['{4, 6} ∈ M', '4 ∈ M', '{4, 6} ⊆ M', '8 ⊆ M'],
+          correctIndex: 0,
+          hint: 'The entire pair {4, 6} is listed inside M as a single element, so {4, 6} ∈ M!'
+        },
+        {
+          concept: 'Power Set Cardinality',
+          prompt: 'If  n[P(X)] = 64, what is the cardinal number  n(X)?',
+          options: ['6', '8', '32', '5'],
+          correctIndex: 0,
+          hint: '2ⁿ = 64 = 2⁶, therefore n(X) = 6.'
+        }
+      ],
+      3: [
+        {
+          concept: 'Set Difference (A − B)',
+          prompt: 'Given  A = {2, 4, 6, 8, 10}  and  B = {4, 8, 12}, blast  A − B :',
+          options: ['{2, 6, 10}', '{12}', '{4, 8}', '{2, 4, 6, 8, 10, 12}'],
+          correctIndex: 0,
+          hint: 'A − B keeps elements in A that are NOT in B: remove 4 and 8 from A → {2, 6, 10}.'
+        },
+        {
+          concept: 'Symmetric Difference (A Δ B)',
+          prompt: 'If  A = {1, 3, 5, 7}  and  B = {3, 5, 9}, find  A Δ B :',
+          options: ['{1, 7, 9}', '{3, 5}', '{1, 3, 5, 7, 9}', '{1, 7}'],
+          correctIndex: 0,
+          hint: 'A Δ B = (A − B) ∪ (B − A) = {1, 7} ∪ {9} = {1, 7, 9} (all elements except common ones).'
+        },
+        {
+          concept: 'Complement of a Set (A\')',
+          prompt: 'If Universal Set  U = {1, 2, 3, 4, 5, 6}  and  A = {2, 4, 6}, find  A\' :',
+          options: ['{1, 3, 5}', '{2, 4, 6}', '∅', '{1, 2, 3, 4, 5, 6}'],
+          correctIndex: 0,
+          hint: 'A\' = U − A contains all elements of U outside A: {1, 3, 5}.'
+        },
+        {
+          concept: 'Intersection (A ∩ B)',
+          prompt: 'If  P = {x : x is a prime < 10}  and  Q = {x : x is odd < 10}, blast  P ∩ Q :',
+          options: ['{3, 5, 7}', '{2, 3, 5, 7}', '{1, 3, 5, 7, 9}', '{2}'],
+          correctIndex: 0,
+          hint: 'P = {2, 3, 5, 7} and Q = {1, 3, 5, 7, 9}. Their common elements P ∩ Q = {3, 5, 7}.'
+        },
+        {
+          concept: 'Disjoint Sets',
+          prompt: 'Two sets A and B are called DISJOINT SETS when:',
+          options: ['A ∩ B = ∅', 'A ∪ B = ∅', 'A − B = ∅', 'n(A) = n(B)'],
+          correctIndex: 0,
+          hint: 'Disjoint sets have NO common elements, meaning their intersection A ∩ B = ∅.'
+        }
+      ],
+      4: [
+        {
+          concept: 'De Morgan\'s Law for Union',
+          prompt: 'According to De Morgan\'s Law,  (A ∪ B)\'  is always equal to:',
+          options: ['A\' ∩ B\'', 'A\' ∪ B\'', '(A ∩ B)\'', 'A − B\''],
+          correctIndex: 0,
+          hint: 'De Morgan\'s Law flips ∪ to ∩ under complement: (A ∪ B)\' = A\' ∩ B\'.'
+        },
+        {
+          concept: 'De Morgan\'s Law for Intersection',
+          prompt: 'Complete De Morgan\'s second law:  (A ∩ B)\'  =  ?',
+          options: ['A\' ∪ B\'', 'A\' ∩ B\'', 'A ∪ B', 'U − (A ∪ B)'],
+          correctIndex: 0,
+          hint: 'Complement of intersection equals union of complements: (A ∩ B)\' = A\' ∪ B\'.'
+        },
+        {
+          concept: 'Cardinality Formula n(A ∪ B)',
+          prompt: 'If  n(A) = 25,  n(B) = 18  and  n(A ∩ B) = 7, find  n(A ∪ B) :',
+          options: ['36', '43', '50', '30'],
+          correctIndex: 0,
+          hint: 'n(A ∪ B) = n(A) + n(B) − n(A ∩ B) = 25 + 18 − 7 = 36.'
+        },
+        {
+          concept: 'Finding Intersection Cardinality',
+          prompt: 'In a class of 50 students, 32 like Maths, 28 like Science, all like at least one. How many like BOTH?',
+          options: ['10', '60', '18', '22'],
+          correctIndex: 0,
+          hint: 'n(M ∩ S) = n(M) + n(S) − n(M ∪ S) = 32 + 28 − 50 = 10 students!'
+        },
+        {
+          concept: 'De Morgan\'s Law for Set Difference',
+          prompt: 'In TN Class 9 syllabus,  A − (B ∪ C)  is equal to:',
+          options: ['(A − B) ∩ (A − C)', '(A − B) ∪ (A − C)', '(A ∪ B) − C', 'A − (B ∩ C)'],
+          correctIndex: 0,
+          hint: 'De Morgan\'s Law for Set Difference: A − (B ∪ C) = (A − B) ∩ (A − C).'
+        }
+      ]
+    };
+
+    // --- Game State ---
+    const state = {
+      level: 1,
+      qIndex: 0,
+      questionsInLevel: [],
+      score: 0,
+      combo: 1,
+      maxCombo: 1,
+      shields: 100,
+      totalShots: 0,
+      hits: 0,
+      roundLocked: false,
+      turretX: 0.5,         // Normalized 0..1 horizontal position
+      turretRecoil: 0,
+      pods: [],             // Drifting target pods with candidate answers
+      lasers: [],           // Active plasma bolts
+      particles: [],        // Explosion sparks & floating score popups
+      stars: [],            // Parallax starfield
+      keys: { left: false, right: false }
+    };
+
+    const POD_PALETTES = [
+      { fill: '#0ea5e9', stroke: '#7dd3fc', glow: 'rgba(56, 189, 248, 0.55)', badge: '#0369a1' },
+      { fill: '#8b5cf6', stroke: '#c4b5fd', glow: 'rgba(167, 139, 250, 0.55)', badge: '#5b21b6' },
+      { fill: '#ec4899', stroke: '#f9a8d4', glow: 'rgba(244, 114, 182, 0.55)', badge: '#9d174d' },
+      { fill: '#f59e0b', stroke: '#fde68a', glow: 'rgba(251, 191, 36, 0.55)', badge: '#b45309' }
+    ];
+
+    const canvas = document.getElementById('spaceCanvas');
+    const ctx = canvas.getContext('2d');
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function initStars() {
+      state.stars = Array.from({ length: 85 }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        r: Math.random() * 1.8 + 0.5,
+        speed: Math.random() * 0.0007 + 0.0002,
+        twinkle: Math.random() * Math.PI * 2
+      }));
+    }
+
+    function resizeArena() {
+      const wrapper = document.getElementById('arenaWrapper');
+      const rect = wrapper.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      repositionPodsForWidth(rect.width, rect.height);
+    }
+
+    function repositionPodsForWidth(w, h) {
+      if (!state.pods.length) return;
+      const count = state.pods.length;
+      const marginX = Math.min(95, w * 0.14);
+      const usableW = w - marginX * 2;
+      state.pods.forEach((pod, idx) => {
+        pod.baseX = marginX + (usableW / Math.max(1, count - 1)) * idx;
+        pod.podW = Math.min(185, Math.max(115, (w / count) - 18));
+        pod.podH = 64;
+        pod.baseY = (idx % 2 === 0) ? h * 0.23 : h * 0.37;
+      });
+    }
+
+    // --- Load Level & Round ---
+    function prepareLevel(lvl) {
+      state.level = lvl;
+      state.qIndex = 0;
+      state.questionsInLevel = shuffle(QUESTION_BANK[lvl]).slice(0, 4);
+      loadRound();
+    }
+
+    function loadRound() {
+      state.roundLocked = false;
+      state.lasers = [];
+      hideFeedback();
+
+      const q = state.questionsInLevel[state.qIndex];
+      const sectorTitles = {
+        1: 'SECTOR 1 • REPRESENTATION & TYPES OF SETS',
+        2: 'SECTOR 2 • SUBSETS, POWER SETS & RELATIONS',
+        3: 'SECTOR 3 • SET OPERATIONS (∪, ∩, −, Δ, \')',
+        4: 'SECTOR 4 • DE MORGAN\'S LAWS & CARDINALITY'
+      };
+
+      document.getElementById('sectorBadge').textContent = sectorTitles[state.level];
+      document.getElementById('conceptTag').textContent = q.concept;
+      document.getElementById('questionText').textContent = q.prompt;
+
+      // Update Level Buttons
+      [1, 2, 3, 4].forEach(i => {
+        const btn = document.getElementById(`lvlBtn${i}`);
+        if (i === state.level) {
+          btn.className = 'px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-amber-400 text-slate-950 shadow transition';
+        } else {
+          btn.className = 'px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-slate-800 text-cyan-200 hover:bg-slate-700 transition';
+        }
+      });
+
+      const totalSteps = 16;
+      const currentStep = (state.level - 1) * 4 + state.qIndex + 1;
+      document.getElementById('hudWaveBar').style.width = `${Math.round((currentStep / totalSteps) * 100)}%`;
+      document.getElementById('hudWaveText').textContent = `Target ${state.qIndex + 1}/4`;
+
+      // Shuffle answer options while tracking the correct one
+      const indexedOptions = q.options.map((text, idx) => ({
+        text,
+        isCorrect: idx === q.correctIndex
+      }));
+      const shuffledOptions = shuffle(indexedOptions);
+
+      const wrapper = document.getElementById('arenaWrapper');
+      const w = wrapper.clientWidth || 800;
+      const h = wrapper.clientHeight || 500;
+      const marginX = Math.min(95, w * 0.14);
+      const usableW = w - marginX * 2;
+
+      state.pods = shuffledOptions.map((opt, idx) => ({
+        text: opt.text,
+        isCorrect: opt.isCorrect,
+        palette: POD_PALETTES[idx % POD_PALETTES.length],
+        baseX: marginX + (usableW / 3) * idx,
+        baseY: (idx % 2 === 0) ? h * 0.23 : h * 0.37,
+        x: 0,
+        y: 0,
+        podW: Math.min(185, Math.max(115, (w / 4) - 18)),
+        podH: 64,
+        phase: idx * 1.4,
+        destroyed: false,
+        hitFlash: 0
+      }));
+
+      updateHUD();
+    }
+
+    // --- Firing & Hit Resolution ---
+    function fireAtTarget(targetX, targetY) {
+      if (state.roundLocked) return;
+      const wrapper = document.getElementById('arenaWrapper');
+      const w = wrapper.clientWidth;
+      const h = wrapper.clientHeight;
+
+      // Smoothly align turret toward targetX
+      state.turretX = Math.max(0.08, Math.min(0.92, targetX / w));
+      state.turretRecoil = 10;
+      ArcadeAudio.laser();
+
+      const startX = state.turretX * w;
+      const startY = h - 54;
+      const angle = Math.atan2(targetY - startY, targetX - startX);
+      const speed = 18;
+
+      state.lasers.push({
+        x: startX,
+        y: startY,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        color: '#22d3ee'
+      });
+    }
+
+    function fireTurretStraight() {
+      const wrapper = document.getElementById('arenaWrapper');
+      const w = wrapper.clientWidth;
+      fireAtTarget(state.turretX * w, 80);
+    }
+
+    function handlePodImpact(pod) {
+      if (state.roundLocked || pod.destroyed) return;
+      state.totalShots++;
+      const q = state.questionsInLevel[state.qIndex];
+
+      if (pod.isCorrect) {
+        // Direct Hit on Correct Set Pod!
+        state.roundLocked = true;
+        state.hits++;
+        pod.destroyed = true;
+
+        const pointsEarned = 100 * state.combo;
+        state.score += pointsEarned;
+        state.combo++;
+        state.maxCombo = Math.max(state.maxCombo, state.combo);
+
+        ArcadeAudio.boomSuccess();
+        spawnExplosion(pod.x, pod.y, '#10b981', 42);
+        spawnFloatingText(pod.x, pod.y - 15, `+${pointsEarned} PTS!`, '#fde047');
+
+        showFeedback(
+          'success',
+          `Direct Hit! Correct Answer: ${pod.text}`,
+          q.hint
+        );
+        updateHUD();
+
+        setTimeout(() => {
+          advanceAfterHit();
+        }, 1650);
+      } else {
+        // Wrong Pod Blasted!
+        pod.hitFlash = 1.0;
+        state.combo = 1;
+        state.shields = Math.max(0, state.shields - 20);
+
+        ArcadeAudio.shieldHit();
+        spawnExplosion(pod.x, pod.y, '#f43f5e', 24);
+        spawnFloatingText(pod.x, pod.y - 15, 'SHIELD -20%!', '#fb7185');
+
+        const arena = document.getElementById('arenaWrapper');
+        arena.classList.remove('shake-arena');
+        void arena.offsetWidth;
+        arena.classList.add('shake-arena');
+
+        showFeedback(
+          'error',
+          `Decoy Pod (${pod.text})! Check the Set Rule:`,
+          q.hint
+        );
+        updateHUD();
+
+        if (state.shields <= 0) {
+          state.roundLocked = true;
+          setTimeout(() => openEndModal(false), 900);
+        }
+      }
+    }
+
+    function advanceAfterHit() {
+      if (state.qIndex + 1 < state.questionsInLevel.length) {
+        state.qIndex++;
+        loadRound();
+      } else if (state.level < 4) {
+        state.level++;
+        prepareLevel(state.level);
+      } else {
+        ArcadeAudio.victory();
+        openEndModal(true);
+      }
+    }
+
+    // --- Particle & Floating Score Effects ---
+    function spawnExplosion(x, y, baseColor, count = 30) {
+      const colors = [baseColor, '#fbbf24', '#38bdf8', '#ffffff', '#f472b6'];
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 5.5 + 1.5;
+        state.particles.push({
+          type: 'spark',
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 1.0,
+          decay: Math.random() * 0.025 + 0.018,
+          size: Math.random() * 4.5 + 2,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        });
+      }
+    }
+
+    function spawnFloatingText(x, y, text, color) {
+      state.particles.push({
+        type: 'text',
+        x,
+        y,
+        vy: -1.4,
+        life: 1.0,
+        decay: 0.016,
+        text,
+        color
+      });
+    }
+
+    // --- Main Animation & Rendering Loop ---
+    let lastTime = 0;
+    function gameLoop(timestamp) {
+      const dt = Math.min(32, timestamp - lastTime || 16) / 16.67;
+      lastTime = timestamp;
+
+      const wrapper = document.getElementById('arenaWrapper');
+      const w = wrapper.clientWidth;
+      const h = wrapper.clientHeight;
+      if (w && h) {
+        updateSimulation(dt, timestamp / 1000, w, h);
+        renderArena(w, h, timestamp / 1000);
+      }
+      requestAnimationFrame(gameLoop);
+    }
+
+    function updateSimulation(dt, timeSec, w, h) {
+      // Keyboard turret movement
+      const moveSpeed = 0.014 * dt;
+      if (state.keys.left) state.turretX = Math.max(0.08, state.turretX - moveSpeed);
+      if (state.keys.right) state.turretX = Math.min(0.92, state.turretX + moveSpeed);
+      if (state.turretRecoil > 0) state.turretRecoil = Math.max(0, state.turretRecoil - 0.8 * dt);
+
+      // Update drifting Set Pods
+      state.pods.forEach((pod) => {
+        if (pod.destroyed) return;
+        const driftX = Math.sin(timeSec * 1.35 + pod.phase) * 18;
+        const driftY = Math.cos(timeSec * 1.85 + pod.phase) * 12;
+        pod.x = Math.max(pod.podW * 0.55, Math.min(w - pod.podW * 0.55, pod.baseX + driftX));
+        pod.y = pod.baseY + driftY;
+        if (pod.hitFlash > 0) pod.hitFlash = Math.max(0, pod.hitFlash - 0.04 * dt);
+      });
+
+      // Update Lasers & Collision Detection
+      for (let i = state.lasers.length - 1; i >= 0; i--) {
+        const b = state.lasers[i];
+        b.x += b.vx * dt;
+        b.y += b.vy * dt;
+
+        // Check collision against active pods
+        let hitSomething = false;
+        for (const pod of state.pods) {
+          if (pod.destroyed) continue;
+          const halfW = pod.podW * 0.5;
+          const halfH = pod.podH * 0.5;
+          if (
+            b.x >= pod.x - halfW &&
+            b.x <= pod.x + halfW &&
+            b.y >= pod.y - halfH &&
+            b.y <= pod.y + halfH
+          ) {
+            hitSomething = true;
+            handlePodImpact(pod);
+            break;
+          }
+        }
+
+        if (hitSomething || b.y < -20 || b.x < -20 || b.x > w + 20) {
+          state.lasers.splice(i, 1);
+        }
+      }
+
+      // Update Particles
+      for (let i = state.particles.length - 1; i >= 0; i--) {
+        const p = state.particles[i];
+        p.life -= p.decay * dt;
+        if (p.type === 'spark') {
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.vy += 0.08 * dt;
+        } else {
+          p.y += p.vy * dt;
+        }
+        if (p.life <= 0) state.particles.splice(i, 1);
+      }
+    }
+
+    function renderArena(w, h, timeSec) {
+      ctx.clearRect(0, 0, w, h);
+
+      // 1. Deep Space Nebula Backdrop
+      const spaceGrad = ctx.createLinearGradient(0, 0, 0, h);
+      spaceGrad.addColorStop(0, '#050816');
+      spaceGrad.addColorStop(0.55, '#0f172a');
+      spaceGrad.addColorStop(1, '#1e1b4b');
+      ctx.fillStyle = spaceGrad;
+      ctx.fillRect(0, 0, w, h);
+
+      // Colorful Cosmic Nebula Glows
+      const neb1 = ctx.createRadialGradient(w * 0.2, h * 0.25, 10, w * 0.2, h * 0.25, w * 0.35);
+      neb1.addColorStop(0, 'rgba(139, 92, 246, 0.22)');
+      neb1.addColorStop(1, 'rgba(139, 92, 246, 0)');
+      ctx.fillStyle = neb1;
+      ctx.fillRect(0, 0, w, h);
+
+      const neb2 = ctx.createRadialGradient(w * 0.8, h * 0.35, 10, w * 0.8, h * 0.35, w * 0.35);
+      neb2.addColorStop(0, 'rgba(14, 165, 233, 0.2)');
+      neb2.addColorStop(1, 'rgba(14, 165, 233, 0)');
+      ctx.fillStyle = neb2;
+      ctx.fillRect(0, 0, w, h);
+
+      // 2. Animated Twinkling Starfield
+      state.stars.forEach(s => {
+        s.y += s.speed;
+        if (s.y > 1) s.y = 0;
+        const alpha = 0.45 + 0.55 * Math.sin(timeSec * 3 + s.twinkle);
+        ctx.fillStyle = `rgba(255, 255, 255, ${alpha.toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(s.x * w, s.y * h, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // 3. Subtle Tactical Grid Lines at Bottom Horizon
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.12)';
+      ctx.lineWidth = 1;
+      for (let gx = 0; gx < w; gx += 48) {
+        ctx.beginPath();
+        ctx.moveTo(gx, h - 90);
+        ctx.lineTo(gx, h);
+        ctx.stroke();
+      }
+
+      // 4. Target Set Pods (UFO / Energy Capsules)
+      state.pods.forEach((pod, idx) => {
+        if (pod.destroyed) return;
+        const x = pod.x;
+        const y = pod.y;
+        const pw = pod.podW;
+        const ph = pod.podH;
+
+        ctx.save();
+
+        // Outer Neon Aura
+        ctx.shadowColor = pod.hitFlash > 0 ? '#f43f5e' : pod.palette.glow;
+        ctx.shadowBlur = 18;
+
+        // UFO Dome Top
+        ctx.beginPath();
+        ctx.arc(x, y - ph * 0.35, pw * 0.22, Math.PI, 0);
+        ctx.fillStyle = 'rgba(224, 242, 254, 0.35)';
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = pod.palette.stroke;
+        ctx.stroke();
+
+        // Main Pod Capsule Body
+        roundRect(ctx, x - pw / 2, y - ph / 2, pw, ph, 18);
+        ctx.fillStyle = pod.hitFlash > 0 ? '#9f1239' : '#0f172a';
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = pod.hitFlash > 0 ? '#fda4af' : pod.palette.stroke;
+        ctx.stroke();
+
+        // Colored Header Accent Strip inside Pod
+        roundRect(ctx, x - pw / 2 + 4, y - ph / 2 + 4, pw - 8, 14, 10);
+        ctx.fillStyle = pod.hitFlash > 0 ? '#e11d48' : pod.palette.fill;
+        ctx.fill();
+
+        // Pod Letter Tag (A, B, C, D)
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '800 10px Nunito, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(`POD ${String.fromCharCode(65 + idx)}`, x, y - ph / 2 + 11);
+
+        // Math Answer Text (Auto-scaled to fit pod width cleanly)
+        let fontSize = 15;
+        ctx.font = `800 ${fontSize}px "JetBrains Mono", monospace`;
+        while (ctx.measureText(pod.text).width > pw - 18 && fontSize > 10) {
+          fontSize--;
+          ctx.font = `800 ${fontSize}px "JetBrains Mono", monospace`;
+        }
+        ctx.fillStyle = '#fef08a';
+        ctx.fillText(pod.text, x, y + 8);
+
+        ctx.restore();
+      });
+
+      // 5. Plasma Lasers
+      state.lasers.forEach(b => {
+        ctx.save();
+        ctx.shadowColor = '#22d3ee';
+        ctx.shadowBlur = 14;
+        ctx.strokeStyle = '#67e8f9';
+        ctx.lineWidth = 6;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(b.x, b.y);
+        ctx.lineTo(b.x - b.vx * 1.4, b.y - b.vy * 1.4);
+        ctx.stroke();
+
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+        ctx.restore();
+      });
+
+      // 6. Player Starfighter Turret at Bottom
+      const shipX = state.turretX * w;
+      const shipY = h - 42 + state.turretRecoil;
+      drawStarfighter(shipX, shipY, timeSec);
+
+      // 7. Explosion Sparks & Floating Points
+      state.particles.forEach(p => {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.life);
+        if (p.type === 'spark') {
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.font = '900 18px Fredoka, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillStyle = p.color;
+          ctx.shadowColor = '#000000';
+          ctx.shadowBlur = 6;
+          ctx.fillText(p.text, p.x, p.y);
+        }
+        ctx.restore();
+      });
+    }
+
+    function drawStarfighter(x, y, timeSec) {
+      ctx.save();
+      ctx.translate(x, y);
+
+      // Thruster Flame
+      const flameH = 14 + Math.sin(timeSec * 35) * 5;
+      ctx.beginPath();
+      ctx.moveTo(-10, 18);
+      ctx.lineTo(0, 18 + flameH);
+      ctx.lineTo(10, 18);
+      ctx.closePath();
+      ctx.fillStyle = '#f59e0b';
+      ctx.fill();
+
+      // Wings
+      ctx.beginPath();
+      ctx.moveTo(0, -26);
+      ctx.lineTo(30, 16);
+      ctx.lineTo(12, 12);
+      ctx.lineTo(0, 20);
+      ctx.lineTo(-12, 12);
+      ctx.lineTo(-30, 16);
+      ctx.closePath();
+      ctx.fillStyle = '#0284c7';
+      ctx.fill();
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = '#7dd3fc';
+      ctx.stroke();
+
+      // Central Fuselage
+      ctx.beginPath();
+      ctx.moveTo(0, -32);
+      ctx.lineTo(11, 14);
+      ctx.lineTo(-11, 14);
+      ctx.closePath();
+      ctx.fillStyle = '#f8fafc';
+      ctx.fill();
+
+      // Glowing Cockpit
+      ctx.beginPath();
+      ctx.ellipse(0, -4, 5, 10, 0, 0, Math.PI * 2);
+      ctx.fillStyle = '#fbbf24';
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    // --- Input Listeners (Click, Touch, Keyboard) ---
+    canvas.addEventListener('click', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      fireAtTarget(e.clientX - rect.left, e.clientY - rect.top);
+    });
+
+    canvas.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      const rect = canvas.getBoundingClientRect();
+      const touch = e.touches[0];
+      fireAtTarget(touch.clientX - rect.left, touch.clientY - rect.top);
+    }, { passive: false });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') state.keys.left = true;
+      if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') state.keys.right = true;
+      if (e.code === 'Space' && document.activeElement.tagName !== 'BUTTON') {
+        e.preventDefault();
+        fireTurretStraight();
+      }
+    });
+
+    window.addEventListener('keyup', (e) => {
+      if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') state.keys.left = false;
+      if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') state.keys.right = false;
+    });
+
+    // Mobile hold buttons
+    const btnLeft = document.getElementById('btnLeftMobile');
+    const btnRight = document.getElementById('btnRightMobile');
+    if (btnLeft && btnRight) {
+      btnLeft.addEventListener('touchstart', (e) => { e.preventDefault(); state.keys.left = true; });
+      btnLeft.addEventListener('touchend', () => { state.keys.left = false; });
+      btnRight.addEventListener('touchstart', (e) => { e.preventDefault(); state.keys.right = true; });
+      btnRight.addEventListener('touchend', () => { state.keys.right = false; });
+    }
+
+    // --- HUD & Modals ---
+    function updateHUD() {
+      document.getElementById('hudScore').textContent = state.score;
+      document.getElementById('hudCombo').textContent = `${state.combo}x`;
+      document.getElementById('hudShieldText').textContent = `${state.shields}%`;
+      const bar = document.getElementById('hudShieldBar');
+      bar.style.width = `${state.shields}%`;
+      if (state.shields <= 40) {
+        bar.className = 'h-full rounded-full bg-gradient-to-r from-rose-500 to-orange-500 transition-all duration-300';
+      } else {
+        bar.className = 'h-full rounded-full bg-gradient-to-r from-emerald-400 via-cyan-400 to-sky-400 transition-all duration-300';
+      }
+    }
+
+    function showFeedback(type, title, detail) {
+      const strip = document.getElementById('feedbackStrip');
+      const icon = document.getElementById('fbIcon');
+      const tEl = document.getElementById('fbTitle');
+      const dEl = document.getElementById('fbDetail');
+
+      strip.classList.remove(
+        'hidden',
+        'bg-emerald-950/90', 'border-emerald-400', 'text-emerald-200',
+        'bg-rose-950/90', 'border-rose-400', 'text-rose-200'
+      );
+
+      if (type === 'success') {
+        strip.classList.add('bg-emerald-950/90', 'border-emerald-400', 'text-emerald-200');
+        icon.textContent = '💥';
+      } else {
+        strip.classList.add('bg-rose-950/90', 'border-rose-400', 'text-rose-200');
+        icon.textContent = '⚠️';
+      }
+      tEl.textContent = title;
+      dEl.textContent = detail;
+    }
+
+    function hideFeedback() {
+      document.getElementById('feedbackStrip').classList.add('hidden');
+    }
+
+    function selectLevel(lvl) {
+      prepareLevel(lvl);
+    }
+
+    function toggleAudio() {
+      const muted = ArcadeAudio.toggleMute();
+      document.getElementById('muteBtn').textContent = muted ? '🔇' : '🔊';
+    }
+
+    function openFormulaModal() {
+      document.getElementById('formulaModal').classList.remove('hidden');
+    }
+
+    function closeFormulaModal() {
+      document.getElementById('formulaModal').classList.add('hidden');
+    }
+
+    function openEndModal(won) {
+      const accuracy = state.totalShots > 0 ? Math.round((state.hits / state.totalShots) * 100) : 100;
+      document.getElementById('endEmoji').textContent = won ? '🏆' : '🛸';
+      document.getElementById('endTitle').textContent = won
+        ? 'Set Language Space Ace!'
+        : 'Shields Depleted — Recharge & Retry!';
+      document.getElementById('endSubtitle').textContent = won
+        ? 'Outstanding mastery of Tamil Nadu Class 9 Set Language!'
+        : 'Review the Set Formula Guide and blast back into orbit!';
+      document.getElementById('endScore').textContent = state.score;
+      document.getElementById('endAccuracy').textContent = `${accuracy}%`;
+      document.getElementById('endMaxCombo').textContent = `${state.maxCombo}x`;
+      document.getElementById('endModal').classList.remove('hidden');
+    }
+
+    function closeEndModalAndRestart() {
+      document.getElementById('endModal').classList.add('hidden');
+      restartWholeGame();
+    }
+
+    function restartWholeGame() {
+      state.score = 0;
+      state.combo = 1;
+      state.maxCombo = 1;
+      state.shields = 100;
+      state.totalShots = 0;
+      state.hits = 0;
+      prepareLevel(1);
+    }
+
+    // --- Boot Game on Window Load ---
+    window.addEventListener('resize', resizeArena);
+    window.onload = function () {
+      initStars();
+      resizeArena();
+      prepareLevel(1);
+      requestAnimationFrame(gameLoop);
+    };
+  </script>
+</body>
+</html>

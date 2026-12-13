@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Probability – Examples 8.18 & 8.19 | GHSS KANIYAMBADI</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg1:#fff3c4;--bg2:#ffd6ec;--bg3:#c9f3ee;--card:#fff;--ink:#2a1f4d;--mute:#5b5280;--pink:#ff3d8b;--teal:#00a99d;--violet:#6a3df0;--orange:#ff8a1f;--line:#e7defa;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#2b2250;--bg2:#3a1f48;--bg3:#12383c;--card:#241c42;--ink:#f6f1ff;--mute:#b9aedf;--line:#43386f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg1:#2b2250;--bg2:#3a1f48;--bg3:#12383c;--card:#241c42;--ink:#f6f1ff;--mute:#b9aedf;--line:#43386f;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;color:var(--ink);background:linear-gradient(120deg,var(--bg1),var(--bg2),var(--bg3));background-size:300% 300%;animation:bg 18s ease infinite;background-color:var(--bg1);line-height:1.5}
+@keyframes bg{50%{background-position:100% 50%}}
+.mq{background:linear-gradient(90deg,var(--violet),var(--pink),var(--orange));color:#fff;font-weight:900;font-size:clamp(20px,4.5vw,34px);letter-spacing:.12em;padding:8px 0}
+.wrap{max-width:980px;margin:0 auto;padding:16px}
+h1{font-size:clamp(24px,5vw,40px);margin:12px 0 4px;color:var(--violet)}
+h2{margin:0 0 10px;font-size:22px}
+.sub{color:var(--mute);margin:0 0 14px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;margin:14px 0;box-shadow:0 6px 0 var(--line)}
+.prob{border-left:8px solid var(--orange)}.prob b{color:var(--pink)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;align-items:center}
+button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:10px 16px;cursor:pointer;color:#fff;min-height:44px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+button:active{transform:scale(.96)}button:disabled{opacity:.5}
+.b1{background:var(--pink)}.b2{background:var(--teal)}.b3{background:var(--violet)}.b4{background:var(--orange)}.bg{background:#7d74a8}
+.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:14px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.bag{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:16px;border-radius:24px 24px 40px 40px;background:var(--bg1);border:3px dashed var(--orange);min-height:120px}
+.ball{width:46px;height:46px;border-radius:50%;box-shadow:inset -6px -6px 10px rgba(0,0,0,.25),inset 5px 5px 8px rgba(255,255,255,.5);transition:opacity .3s,transform .3s}
+.ball.B{background:#2563eb}.ball.G{background:#16a34a}
+.ball.dim{opacity:.2}.ball.hit{animation:hit .8s}
+@keyframes hit{30%{transform:scale(1.6) translateY(-12px)}}
+.tip{min-height:46px;background:var(--bg1);border-radius:12px;padding:8px 12px;font-weight:700;margin-top:6px}
+.step{background:var(--bg3);border-radius:12px;padding:10px 12px;margin:8px 0;animation:pop .4s}
+@keyframes pop{from{transform:scale(.94);opacity:0}}
+.f{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;line-height:1.15}
+.f i{font-style:normal;padding:0 3px}.f i:first-child{border-bottom:2px solid currentColor}
+.c{text-decoration:overline}.ans{font-size:1.15em;color:var(--violet);font-weight:900}
+.sl{display:grid;grid-template-columns:110px 1fr 36px;gap:8px;align-items:center;margin:6px 0}
+input[type=range]{width:100%;accent-color:var(--pink)}
+select{font:inherit;padding:8px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.sp{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.cell{background:var(--bg3);color:var(--ink);border-radius:8px;padding:6px 0;font-size:clamp(11px,2.6vw,15px);font-weight:700;text-align:center;min-height:0;transition:background .3s,transform .3s}
+.cell.on{background:var(--pink);color:#fff;transform:scale(1.08)}
+.cell.roll{outline:3px solid var(--orange);animation:hit .8s}
+.dice{font-size:54px;line-height:1;letter-spacing:6px}
+.q{margin:12px 0}.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{background:var(--violet)}.opt.ok{background:#17a34a}.opt.no{background:#dc2626}
+.score{font-weight:900;color:var(--pink)}
+footer{margin:20px 0 40px;text-align:center;background:linear-gradient(90deg,var(--teal),var(--violet));color:#fff;border-radius:18px;padding:16px;font-weight:700}
+footer b{font-size:1.25em}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:9}
+@media(prefers-reduced-motion:reduce){body,.step,.ball.hit,.cell.roll{animation:none}}
+</style>
+</head>
+<body>
+<marquee class="mq" scrollamount="7">GHSS KANIYAMBADI &nbsp;★&nbsp; GHSS KANIYAMBADI &nbsp;★&nbsp; GHSS KANIYAMBADI &nbsp;★&nbsp; GHSS KANIYAMBADI</marquee>
+<canvas id="fx"></canvas>
+<div class="wrap">
+<h1>Probability – Examples 8.18 & 8.19</h1>
+<p class="sub">Class 10 · Draw balls, roll dice, and watch the probabilities come alive.</p>
+
+<div class="card prob"><b>Example 8.18</b> A bag contains <b>5 blue balls</b> and <b>4 green balls</b>. A ball is drawn at random from the bag. Find the probability that the ball drawn is (i) blue (ii) not blue.</div>
+<div class="grid">
+<div class="card">
+<h2>The bag</h2>
+<div class="bag" id="bag" aria-label="Bag of balls"></div>
+<div class="row">
+<button class="b1" id="draw">Draw a ball</button>
+<button class="b3" id="hB">(i) Blue</button>
+<button class="b2" id="hG">(ii) Not blue</button>
+<button class="bg" id="hN">Clear</button>
+</div>
+<div class="sl"><label for="sb">Blue balls</label><input id="sb" type="range" min="1" max="12" value="5"><b id="vb">5</b></div>
+<div class="sl"><label for="sg">Green balls</label><input id="sg" type="range" min="1" max="12" value="4"><b id="vg">4</b></div>
+<div class="tip" id="bt" aria-live="polite">Draw a ball to start an experiment.</div>
+</div>
+<div class="card">
+<h2>Solution</h2>
+<div id="s1"></div>
+<div class="row"><button class="bg" data-s="1" data-d="-1">Previous</button><button class="b3" data-s="1" data-d="1">Next step</button><button class="b4" data-s="1" data-d="0">Reset</button></div>
+</div>
+</div>
+
+<div class="card prob"><b>Example 8.19</b> Two dice are rolled. Find the probability that the sum of outcomes is (i) equal to 4 (ii) greater than 10 (iii) less than 13.</div>
+<div class="grid">
+<div class="card">
+<h2>Sample space, n(S) = 36</h2>
+<div class="sp" id="sp"></div>
+<div class="row">
+<button class="b1" id="roll">Roll two dice</button>
+<span class="dice" id="dice" aria-live="polite">⚀ ⚀</span>
+</div>
+<div class="tip" id="dt">Pick an event below or roll the dice.</div>
+</div>
+<div class="card">
+<h2>Solution</h2>
+<div id="s2"></div>
+<div class="row"><button class="bg" data-s="2" data-d="-1">Previous</button><button class="b3" data-s="2" data-d="1">Next step</button><button class="b4" data-s="2" data-d="0">Reset</button></div>
+</div>
+</div>
+
+<div class="card">
+<h2>Build your own event</h2>
+<div class="row">
+<span>Sum of the two dice is</span>
+<select id="op" aria-label="Comparison"><option value="=">equal to</option><option value=">">greater than</option><option value="<">less than</option></select>
+<input id="num" type="range" min="1" max="13" value="7" aria-label="Number"><b id="nv">7</b>
+</div>
+<div id="cust"></div>
+</div>
+
+<div class="card">
+<h2>Quick quiz <span class="score" id="score"></span></h2>
+<div id="quiz"></div>
+</div>
+
+<footer>Created by<br><b>K.Sankar, BT Assistant</b><br>GHSS KANIYAMBADI</footer>
+</div>
+
+<script>
+function g(a,b){return b?g(b,a%b):a}
+function R(n,d){return '<span class="f"><i>'+n+'</i><i>'+d+'</i></span>'}
+function sf(n,d){if(n===0)return '<b>0</b>';var k=g(n,d);n/=k;d/=k;return d===1?'<b>'+n+'</b>':R(n,d)}
+var ca='<span class="c">A</span>';
+/* ---------- Example 8.18 ---------- */
+var nb=5,ng=4,g1=null,drawn=0,gotB=0;
+function bag(){
+ var h='';for(var i=0;i<nb;i++)h+='<div class="ball B"></div>';
+ for(i=0;i<ng;i++)h+='<div class="ball G"></div>';
+ document.getElementById('bag').innerHTML=h;
+}
+function hlBall(k){document.querySelectorAll('.ball').forEach(function(b){b.classList.remove('hit');b.classList.toggle('dim',k===''?false:!b.classList.contains(k))})}
+document.getElementById('hB').onclick=function(){hlBall('B')};
+document.getElementById('hG').onclick=function(){hlBall('G')};
+document.getElementById('hN').onclick=function(){hlBall('')};
+document.getElementById('draw').onclick=function(){
+ var bs=document.querySelectorAll('.ball'),i=Math.floor(Math.random()*bs.length);
+ bs.forEach(function(b){b.classList.remove('hit','dim')});void bs[0].offsetWidth;bs[i].classList.add('hit');
+ drawn++;var blue=bs[i].classList.contains('B');if(blue)gotB++;
+ document.getElementById('bt').textContent='Drew '+(blue?'blue':'green')+'. Blue in '+gotB+' of '+drawn+' draws ≈ '+(gotB/drawn).toFixed(2)+' (theory: '+(nb/(nb+ng)).toFixed(2)+')';
+};
+function setBag(){nb=+document.getElementById('sb').value;ng=+document.getElementById('sg').value;
+ document.getElementById('vb').textContent=nb;document.getElementById('vg').textContent=ng;
+ drawn=0;gotB=0;document.getElementById('bt').textContent='Draw a ball to start an experiment.';bag();st[1].i=Math.min(st[1].i,3);run(1)}
+document.getElementById('sb').oninput=setBag;document.getElementById('sg').oninput=setBag;
+function steps1(){var N=nb+ng;return [
+ ['Total number of possible outcomes n(S) = '+nb+' + '+ng+' = <b>'+N+'</b>','' ],
+ ['Let A be the event of getting a blue ball. Number of favourable outcomes n(A) = <b>'+nb+'</b>','B'],
+ ['<b>(i)</b> P(A) = '+R('n(A)','n(S)')+' = '+R(nb,N)+' = <span class="ans">'+sf(nb,N)+'</span>','B'],
+ ['<b>(ii)</b> '+ca+' is the event of not getting a blue ball. P('+ca+') = 1 − P(A) = 1 − '+sf(nb,N)+' = <span class="ans">'+sf(ng,N)+'</span>','G']]}
+/* ---------- Example 8.19 ---------- */
+var cells=[];
+(function(){var h='';for(var i=1;i<=6;i++)for(var j=1;j<=6;j++)h+='<div class="cell" data-s="'+(i+j)+'">'+i+','+j+'</div>';
+ document.getElementById('sp').innerHTML=h;cells=document.querySelectorAll('.cell')})();
+function show(f){cells.forEach(function(c){c.classList.remove('roll');c.classList.toggle('on',!!f&&f(+c.dataset.s))})}
+function pairs(f){var a=[];for(var i=1;i<=6;i++)for(var j=1;j<=6;j++)if(f(i+j))a.push('('+i+','+j+')');return a}
+var ev=[[function(s){return s===4},'A','sum equal to 4'],[function(s){return s>10},'B','sum greater than 10'],[function(s){return s<13},'C','sum less than 13']];
+function stepEv(k,roman){var e=ev[k],p=pairs(e[0]),n=p.length;
+ return '<b>('+roman+')</b> Let '+e[1]+' be the event of getting '+e[2]+'. '+(n===36?'All outcomes have a sum less than 13, so C = S.':e[1]+' = {'+p.join(', ')+'}')+'; n('+e[1]+') = <b>'+n+'</b><br>P('+e[1]+') = '+R('n('+e[1]+')','n(S)')+' = '+R(n,36)+' = <span class="ans">'+sf(n,36)+'</span>'}
+function steps2(){return [
+ ['Rolling two dice gives the sample space with n(S) = <b>36</b> outcomes (shown on the left).',null],
+ [stepEv(0,'i'),ev[0][0]],[stepEv(1,'ii'),ev[1][0]],[stepEv(2,'iii'),ev[2][0]]]}
+var faces=['⚀','⚁','⚂','⚃','⚄','⚅'],rolls=0,hits=0;
+document.getElementById('roll').onclick=function(){
+ var a=1+Math.floor(Math.random()*6),b=1+Math.floor(Math.random()*6);
+ document.getElementById('dice').textContent=faces[a-1]+' '+faces[b-1];
+ cells.forEach(function(c){c.classList.remove('roll')});
+ var c=cells[(a-1)*6+(b-1)];void c.offsetWidth;c.classList.add('roll');
+ document.getElementById('dt').textContent='Rolled ('+a+','+b+'), sum = '+(a+b)+'. One of 36 equally likely outcomes.';
+};
+/* custom */
+function cust(){var op=document.getElementById('op').value,v=+document.getElementById('num').value;
+ document.getElementById('nv').textContent=v;
+ var f=function(s){return op==='='?s===v:op==='>'?s>v:s<v};
+ var p=pairs(f),n=p.length;show(f);
+ document.getElementById('cust').innerHTML='<div class="step">n(E) = <b>'+n+'</b> outcomes'+(n&&n<=12?': {'+p.join(', ')+'}':'')+'<br>P(E) = '+R(n,36)+' = <span class="ans">'+sf(n,36)+'</span> ≈ '+(n/36).toFixed(3)+'</div>'+(n===0?'<div class="step">No outcome fits, so P(E) = 0: an impossible event.</div>':n===36?'<div class="step">Every outcome fits, so P(E) = 1: a certain event.</div>':'')}
+document.getElementById('op').onchange=cust;document.getElementById('num').oninput=cust;
+/* stepper */
+var st={1:{i:0,f:steps1},2:{i:0,f:steps2}};
+function run(k){var s=st[k].f(),h='';if(st[k].i>=s.length)st[k].i=s.length-1;
+ for(var i=0;i<=st[k].i;i++)h+='<div class="step">'+s[i][0]+'</div>';
+ document.getElementById('s'+k).innerHTML=h;var x=s[st[k].i][1];
+ if(k===1)hlBall(x===''||x==null?'':x);else show(x)}
+document.querySelectorAll('[data-s]').forEach(function(b){if(b.tagName!=='BUTTON')return;b.onclick=function(){
+ var k=+b.dataset.s,d=+b.dataset.d,m=st[k].f().length-1;
+ st[k].i=d===0?0:Math.max(0,Math.min(m,st[k].i+d));run(k)}});
+/* quiz */
+var Q=[['In Example 8.18, what is the probability that the ball is green?',['4/9','5/9','1/9','1/2'],0],
+ ['Two dice are rolled. What is P(sum = 7)?',['1/12','1/6','7/36','1/9'],1],
+ ['What is P(sum less than 2)?',['0','1/36','1/12','1'],0],
+ ['What is P(sum greater than 1)?',['1/2','35/36','1','0'],2],
+ ['What is the probability of drawing a blue ball in Example 8.18?',['4/9','5/9','1/2','9/5'],1],
+ ['What is P(sum greater than 10) when two dice are rolled?',['1/18','1/12','1/6','1/36'],1],
+ ['What is P(sum = 12)?',['1/36','1/12','1/6','1/18'],0],
+ ['If P(E) = 3/5, what is P(not E)?',['3/5','2/5','1/5','5/3'],1],
+ ['What is P(the sum is an even number)?',['1/3','1/2','2/3','5/12'],1]];
+var sc=0;
+(function(){var h='';Q.forEach(function(q,i){h+='<div class="q"><b>Q'+(i+1)+'.</b> '+q[0]+'<div class="opts">';
+ q[1].forEach(function(o,j){h+='<button class="opt" data-q="'+i+'" data-o="'+j+'">'+o+'</button>'});h+='</div></div>'});
+ document.getElementById('quiz').innerHTML=h})();
+document.getElementById('quiz').onclick=function(e){var b=e.target.closest('.opt');if(!b||b.disabled)return;
+ var q=+b.dataset.q,o=+b.dataset.o,bs=b.parentNode.querySelectorAll('.opt');bs.forEach(function(x){x.disabled=true});
+ if(o===Q[q][2]){b.classList.add('ok');b.textContent='✔ '+b.textContent;sc++;burst()}
+ else{b.classList.add('no');b.textContent='✘ '+b.textContent;bs[Q[q][2]].classList.add('ok')}
+ document.getElementById('score').textContent='Score: '+sc+' / '+Q.length};
+function burst(){var cv=document.getElementById('fx'),x=cv.getContext('2d');cv.width=innerWidth;cv.height=innerHeight;
+ var p=[],cl=['#ff3d8b','#00a99d','#6a3df0','#ff8a1f','#ffd400'];
+ for(var i=0;i<70;i++)p.push({x:innerWidth/2,y:innerHeight/2,vx:(Math.random()-.5)*14,vy:Math.random()*-12-2,c:cl[i%5],s:5+Math.random()*5});
+ var t=0;(function f(){x.clearRect(0,0,cv.width,cv.height);p.forEach(function(a){a.x+=a.vx;a.y+=a.vy;a.vy+=.4;x.fillStyle=a.c;x.fillRect(a.x,a.y,a.s,a.s)});
+ if(++t<60)requestAnimationFrame(f);else x.clearRect(0,0,cv.width,cv.height)})()}
+bag();run(1);run(2);cust();
+</script>
+</body>
+</html>
