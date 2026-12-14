@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Std 10 Maths Half Yearly 2025 – Tirunelveli – Solutions</title>
+<meta name="claude:search" content="Step-by-step solutions to the Tirunelveli District Std 10 Maths Common Half Yearly Examination 2025 (English medium paper), Parts I to IV. Switch between Tamil and English. Colourful teacher page by K. Sankar with a slow marquee and show-solution buttons.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--ink:#1d1b3a;--card:#fff;--a:#6a11cb;--b:#ff6a00;--c:#00a86b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI","Noto Sans Tamil",Latha,Arial,sans-serif;color:var(--ink);background:linear-gradient(135deg,#ffe29f,#ffa99f 35%,#c2a3ff 70%,#8ec5fc);background-attachment:fixed}
+.mq{background:#1d1b3a;color:#ffd84d;padding:7px 0;font-weight:700;overflow:hidden;white-space:nowrap}
+.mq span{display:inline-block;padding-left:100%;animation:m 70s linear infinite}
+@keyframes m{to{transform:translateX(-100%)}}
+header{text-align:center;padding:18px 12px;color:#fff;background:linear-gradient(90deg,var(--a),#2575fc,var(--b))}
+h1{margin:0;font-size:clamp(20px,4vw,32px)}
+header p{margin:6px 0 0}
+.bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:12px;position:sticky;top:env(safe-area-inset-top,0px);background:rgba(255,255,255,.85);backdrop-filter:blur(6px);z-index:5}
+button{font:inherit;border:0;border-radius:20px;padding:8px 14px;cursor:pointer;color:#fff;background:var(--a);font-weight:600}
+button.on{background:var(--b)}
+button.s{background:var(--c)}
+main{max-width:900px;margin:auto;padding:12px}
+h2{color:#fff;background:linear-gradient(90deg,#11998e,#38ef7d);padding:8px 14px;border-radius:12px;margin:22px 0 10px}
+.q{background:var(--card);border-radius:14px;padding:12px 14px;margin:10px 0;border-left:8px solid var(--b);box-shadow:0 3px 10px #0002}
+.q b.n{display:inline-block;background:var(--a);color:#fff;border-radius:50%;min-width:30px;height:30px;line-height:30px;text-align:center;margin-right:6px}
+.sol{display:none;margin-top:8px;background:#f3f0ff;border-radius:10px;padding:8px 12px}
+.sol.show{display:block}
+.sol li{margin:4px 0;line-height:1.5}
+.ans{background:#fff3c4;border:2px dashed var(--b);border-radius:10px;padding:6px 10px;margin-top:6px;font-weight:700;color:#b34700}
+footer{text-align:center;color:#fff;background:#1d1b3a;padding:14px;margin-top:20px;line-height:1.6}
+.note{font-size:13px;color:#555}
+</style>
+</head>
+<body>
+<div class="mq"><span id="mq"></span></div>
+<header>
+<h1 id="ttl"></h1>
+<p id="sub"></p>
+</header>
+<div class="bar">
+<button id="lE" onclick="setL('en')">English Medium</button>
+<button id="lT" onclick="setL('ta')">தமிழ் வழி</button>
+<button class="s" onclick="all(1)" id="bo"></button>
+<button class="s" onclick="all(0)" id="bc"></button>
+</div>
+<main id="m"></main>
+<footer id="ft"></footer>
+<script>
+// [part, no, question, answer, English steps | separated, Tamil steps | separated]
+const D=[
+[1,1,"1024 relations from A={1,2,3,4,5} to B ⇒ n(B)=?","(b) 2","Number of relations = 2^(n(A)·n(B))|2^(5·n(B)) = 1024 = 2^10|5·n(B) = 10 ⇒ n(B) = 2","உறவுகளின் எண்ணிக்கை = 2^(n(A)·n(B))|2^(5·n(B)) = 1024 = 2^10|5·n(B) = 10 ⇒ n(B) = 2"],
+[1,2,"f: A→B bijective, n(B)=7 ⇒ n(A)=?","(a) 7","Bijective = one-one and onto|So both sets have equal elements ⇒ n(A)=n(B)=7","இருபுறச் சார்பு = ஒன்றுக்கு ஒன்று + மேல்சார்பு|எனவே n(A)=n(B)=7"],
+[1,3,"Sum of exponents of prime factors of 1729","(c) 3","1729 = 7 × 13 × 19|Exponents 1+1+1 = 3","1729 = 7 × 13 × 19|அடுக்குகளின் கூட்டல் 1+1+1 = 3"],
+[1,4,"(1³+2³+…+15³) − (1+2+…+15)","(c) 14280","Σn³ = [n(n+1)/2]² = 120² = 14400|Σn = 15×16/2 = 120|14400 − 120 = 14280","Σn³ = [n(n+1)/2]² = 120² = 14400|Σn = 15×16/2 = 120|14400 − 120 = 14280"],
+[1,5,"Solution of (2x−1)² = 9","(c) −1, 2","2x−1 = ±3|2x−1=3 ⇒ x=2 ; 2x−1=−3 ⇒ x=−1","2x−1 = ±3|2x−1=3 ⇒ x=2 ; 2x−1=−3 ⇒ x=−1"],
+[1,6,"Transpose of a column matrix is","(d) row matrix","Column matrix has order m×1|Transpose has order 1×m = row matrix","நிரல் அணி வரிசை m×1|இடமாற்று அணி வரிசை 1×m = நிரை அணி"],
+[1,7,"∠BAC=90°, AD ⊥ BC","(c) BD·CD = AD²","In right triangle, altitude to hypotenuse|ΔABD ~ ΔCAD ⇒ AD² = BD × CD","செங்கோண முக்கோணத்தில் கர்ணத்திற்கு செங்குத்து|ΔABD ~ ΔCAD ⇒ AD² = BD × CD"],
+[1,8,"Man walks 10 units from wall (wall = y-axis)","(a) x = 10","Distance from y-axis is the x-coordinate|Constant ⇒ x = 10","y-அச்சிலிருந்து தூரம் = x ஆயத்தொலைவு|மாறிலி ⇒ x = 10"],
+[1,9,"Line through origin ⟂ 7x−3y+4=0 (scan reads 3x+7y=0)","(c) 3x + 7y = 0 (the option with 3x and 7y)","Given slope = 7/3|Perpendicular slope = −3/7|Through origin: y = −(3/7)x ⇒ 3x + 7y = 0","கொடுத்த கோட்டின் சாய்வு = 7/3|செங்குத்து சாய்வு = −3/7|ஆதி வழி: y = −(3/7)x ⇒ 3x + 7y = 0"],
+[1,10,"sinθ = cosθ ⇒ 2tanθ + cos²θ − 1 (as in paper)","(b) 3/2","sinθ = cosθ ⇒ θ = 45°|tan45° = 1, cos²45° = 1/2|2(1) + 1/2 − 1 = 3/2","sinθ = cosθ ⇒ θ = 45°|tan45° = 1, cos²45° = 1/2|2(1) + 1/2 − 1 = 3/2"],
+[1,11,"Height : shadow = √3 : 1, angle of elevation","(d) 60°","tanθ = height/shadow = √3|θ = 60°","tanθ = உயரம்/நிழல் = √3|θ = 60°"],
+[1,12,"Cone: r = 5 cm, l = 13 cm, h = ?","(a) 12 cm","h = √(l² − r²) = √(169 − 25)|= √144 = 12 cm","h = √(l² − r²) = √(169 − 25)|= √144 = 12 செ.மீ"],
+[1,13,"Variance of first 20 natural numbers","(c) 33.25","σ² = (n² − 1)/12|= (400 − 1)/12 = 399/12 = 33.25","σ² = (n² − 1)/12|= (400 − 1)/12 = 399/12 = 33.25"],
+[1,14,"SD of x,y,z is p; SD of 3x+5, 3y+5, 3z+5","(b) 3p","Adding 5 does not change SD|Multiplying by 3 multiplies SD by 3 ⇒ 3p","5 கூட்டினால் SD மாறாது|3 ஆல் பெருக்கினால் SD ×3 ⇒ 3p"],
+[2,15,"A×B = {(3,2),(3,4),(5,2),(5,4)}; find A and B","A={3,5}, B={2,4}","A = set of first coordinates = {3, 5}|B = set of second coordinates = {2, 4}","A = முதல் ஆயங்கள் = {3, 5}|B = இரண்டாம் ஆயங்கள் = {2, 4}"],
+[2,16,"f(x)=3−2x, find x such that f(x²) = (f(x))²","x = 1","f(x²) = 3 − 2x²; (f(x))² = (3−2x)² = 9 − 12x + 4x²|3 − 2x² = 9 − 12x + 4x²|6x² − 12x + 6 = 0 ⇒ (x−1)² = 0|x = 1","f(x²) = 3 − 2x²; (f(x))² = 9 − 12x + 4x²|3 − 2x² = 9 − 12x + 4x²|6x² − 12x + 6 = 0 ⇒ (x−1)² = 0|x = 1"],
+[2,17,"13824 = 2ᵃ × 3ᵇ, find a and b","a = 9, b = 3","13824 ÷ 2 repeatedly: 6912, 3456, 1728, 864, 432, 216, 108, 54, 27 (nine 2s)|27 = 3³|13824 = 2⁹ × 3³ ⇒ a=9, b=3","13824 ஐ 2 ஆல் 9 முறை வகுக்க 27 கிடைக்கும்|27 = 3³|13824 = 2⁹ × 3³ ⇒ a=9, b=3"],
+[2,18,"Find the sum 3 + 1 + 1/3 + …∞","9/2","GP: a = 3, r = 1/3 (|r| < 1)|S∞ = a/(1−r) = 3/(2/3)|= 9/2","பெருக்குத் தொடர்: a = 3, r = 1/3|S∞ = a/(1−r) = 3/(2/3)|= 9/2"],
+[2,19,"Simplify (x²−16)/(x+4) + (x−4)/(x+4)","(x−4)(x+5)/(x+4)","Same denominator: (x² − 16 + x − 4)/(x+4)|= (x² + x − 20)/(x+4)|= (x+5)(x−4)/(x+4)","ஒரே பகுதி: (x² − 16 + x − 4)/(x+4)|= (x² + x − 20)/(x+4)|= (x+5)(x−4)/(x+4)"],
+[2,20,"Incircle of ΔABC (tangent lengths 3, 4, 9 from figure): BC","BC = 10 cm","AN = AM = 3 cm (tangents from A)|AB = 3+4 = 7 ; AC = 9 ⇒ MC = 9 − 3 = 6|BL = BN = 4, LC = MC = 6|BC = 4 + 6 = 10 cm","A யிலிருந்து தொடுகோடுகள் AN = AM = 3 செ.மீ|MC = 9 − 3 = 6 ; BL = BN = 4|LC = MC = 6|BC = 4 + 6 = 10 செ.மீ"],
+[2,21,"Slope and y-intercept of 8x − 7y + 6 = 0","m = 8/7, c = 6/7","Slope = −(coeff of x)/(coeff of y) = −8/(−7) = 8/7|y-intercept = −(constant)/(coeff of y) = −6/(−7) = 6/7","சாய்வு = −x கெழு/y கெழு = 8/7|y வெட்டுத்துண்டு = −மாறிலி/y கெழு = 6/7"],
+[2,22,"Slope of line joining the points … and origin (question cut off in scan)","m = y₂/x₂ for point (x₂,y₂)","Slope = (y₂ − y₁)/(x₂ − x₁)|With the origin (0,0): m = y/x|Substitute the point given in your paper","சாய்வு = (y₂ − y₁)/(x₂ − x₁)|ஆதி (0,0) உடன்: m = y/x|உங்கள் தாளில் உள்ள புள்ளியை பிரதியிடுக"],
+[2,23,"Prove √((1+sinθ)/(1−sinθ)) = secθ + tanθ","Proved","Multiply numerator and denominator by (1+sinθ)|= √((1+sinθ)²/(1−sin²θ)) = √((1+sinθ)²/cos²θ)|= (1+sinθ)/cosθ = secθ + tanθ. Hence proved","தொகுதி, பகுதியை (1+sinθ) ஆல் பெருக்குக|= √((1+sinθ)²/cos²θ)|= (1+sinθ)/cosθ = secθ + tanθ. நிரூபிக்கப்பட்டது"],
+[2,24,"Tower, point 48 m away, elevation 30°; height","16√3 ≈ 27.71 m","tan30° = h/48|h = 48 × (1/√3) = 48√3/3|h = 16√3 ≈ 27.71 m","tan30° = h/48|h = 48 × (1/√3)|h = 16√3 ≈ 27.71 மீ"],
+[2,25,"Cone volume 11088 cm³, h = 24 cm; radius","r = 21 cm","V = (1/3)πr²h|11088 = (1/3)(22/7)r²(24)|r² = 11088 × 7/176 = 441 ⇒ r = 21 cm","V = (1/3)πr²h|11088 = (1/3)(22/7)r²(24)|r² = 441 ⇒ r = 21 செ.மீ"],
+[2,26,"Range = 13.67, largest = 70.08; smallest","56.41","Range = L − S|S = L − Range = 70.08 − 13.67|= 56.41","வீச்சு = L − S|S = 70.08 − 13.67|= 56.41"],
+[2,27,"Probability a leap year has 53 Saturdays","2/7","Leap year = 52 weeks + 2 extra days|Pairs: (Sun,Mon),(Mon,Tue),(Tue,Wed),(Wed,Thu),(Thu,Fri),(Fri,Sat),(Sat,Sun) → 7|Saturday in 2 pairs ⇒ P = 2/7","அதிக ஆண்டு = 52 வாரங்கள் + 2 நாட்கள்|7 இணைகளில் சனி உள்ளவை (Fri,Sat),(Sat,Sun) = 2|P = 2/7"],
+[2,28,"Verify (Aᵀ)ᵀ = A (compulsory)","Verified","Interchange rows and columns of A to get Aᵀ|Interchange rows and columns of Aᵀ again|Rows return to original positions ⇒ (Aᵀ)ᵀ = A. e.g. first row of A = (5, 2, 2) = first row of (Aᵀ)ᵀ","A யின் நிரை, நிரல்களை மாற்றி Aᵀ பெறுக|Aᵀ ன் நிரை, நிரல்களை மீண்டும் மாற்றுக|மீண்டும் அதே அணி கிடைக்கும் ⇒ (Aᵀ)ᵀ = A"],
+[3,29,"f(x)=3x−1 on A={1,2,3,4}, B={2,5,8,11,14}: represent","Range {2,5,8,11}","f(1)=2, f(2)=5, f(3)=8, f(4)=11|Arrow diagram: 1→2, 2→5, 3→8, 4→11 (14 is not an image)|Table: x: 1 2 3 4 | f(x): 2 5 8 11|Ordered pairs: {(1,2),(2,5),(3,8),(4,11)}|Graph: plot these four points (they lie on a line)","f(1)=2, f(2)=5, f(3)=8, f(4)=11|அம்புக்குறி: 1→2, 2→5, 3→8, 4→11 (14 படமில்லை)|அட்டவணை: x: 1 2 3 4 | f(x): 2 5 8 11|வரிசை சோடிகள்: {(1,2),(2,5),(3,8),(4,11)}|வரைபடம்: இந்த 4 புள்ளிகளைக் குறிக்க"],
+[3,30,"f(x)=x², g(x)=3x, h(x)=x−2: prove (f∘g)∘h = f∘(g∘h)","Proved","(f∘g)(x) = f(3x) = 9x²|((f∘g)∘h)(x) = 9(x−2)²|(g∘h)(x) = g(x−2) = 3(x−2)|(f∘(g∘h))(x) = [3(x−2)]² = 9(x−2)²|Both equal ⇒ proved","(f∘g)(x) = f(3x) = 9x²|((f∘g)∘h)(x) = 9(x−2)²|(g∘h)(x) = 3(x−2)|(f∘(g∘h))(x) = 9(x−2)²|இரண்டும் சமம் ⇒ நிரூபிக்கப்பட்டது"],
+[3,31,"3 consecutive AP terms: sum 27, product 288","2, 9, 16","Terms a−d, a, a+d|Sum: 3a = 27 ⇒ a = 9|Product: 9(81 − d²) = 288 ⇒ 81 − d² = 32|d² = 49 ⇒ d = ±7|Terms: 2, 9, 16 (or 16, 9, 2)","முறை a−d, a, a+d|கூடுதல்: 3a = 27 ⇒ a = 9|பெருக்கல்: 9(81 − d²) = 288 ⇒ d² = 49|d = ±7|உறுப்புகள்: 2, 9, 16"],
+[3,32,"Squares of side 10,11,…,24 cm: total area","4615 cm²","Area = 10² + 11² + … + 24² = Σ24² − Σ9²|Σ24² = 24·25·49/6 = 4900|Σ9² = 9·10·19/6 = 285|4900 − 285 = 4615 cm²","பரப்பு = 10² + 11² + … + 24² = Σ24² − Σ9²|Σ24² = 4900|Σ9² = 285|4900 − 285 = 4615 செ.மீ²"],
+[3,33,"Square root of 64x⁴−16x³+17x²−2x+1","8x² − x + 1","First term: √(64x⁴) = 8x²|Divide −16x³ by 2·8x² ⇒ −x|Next: 17x² − x² = 16x²; −2x ÷ ... gives +1|Check: (8x² − x + 1)² = 64x⁴ − 16x³ + 17x² − 2x + 1 ✓","முதல் உறுப்பு √(64x⁴) = 8x²|−16x³ ÷ 16x² ⇒ −x|அடுத்து +1|சரிபார்ப்பு: (8x² − x + 1)² = 64x⁴ − 16x³ + 17x² − 2x + 1 ✓"],
+[3,34,"A = [[3,1],[−1,2]]; show A² − 5A + 7I = 0","Shown","A² = [[9−1, 3+2],[−3−2, −1+4]] = [[8,5],[−5,3]]|5A = [[15,5],[−5,10]], 7I = [[7,0],[0,7]]|A² − 5A = [[−7,0],[0,−7]]|Add 7I ⇒ [[0,0],[0,0]] = 0 ✓","A² = [[8,5],[−5,3]]|5A = [[15,5],[−5,10]], 7I = [[7,0],[0,7]]|A² − 5A = [[−7,0],[0,−7]]|7I கூட்ட ⇒ பூஜ்ய அணி ✓"],
+[3,35,"State and prove Angle Bisector Theorem","BD/DC = AB/AC","Statement: internal bisector of an angle divides the opposite side in the ratio of the sides containing the angle|Given: in ΔABC, AD bisects ∠A, D on BC. To prove: BD/DC = AB/AC|Construction: draw CE ∥ DA to meet BA produced at E|∠BAD = ∠AEC (corresponding), ∠DAC = ∠ACE (alternate); ∠BAD = ∠DAC ⇒ ∠AEC = ∠ACE ⇒ AE = AC|In ΔBCE, AD ∥ CE ⇒ BD/DC = BA/AE (Thales)|So BD/DC = AB/AC. Hence proved","கூற்று: கோண இருசமவெட்டி எதிர்ப்பக்கத்தை அருகிலுள்ள பக்கங்களின் விகிதத்தில் பிரிக்கும்|கொடுத்தது: ΔABC இல் AD, ∠A இருசமவெட்டி. நிரூபிக்க: BD/DC = AB/AC|வரைதல்: CE ∥ DA, BA நீட்டித்து E இல் சந்திக்க|∠BAD = ∠AEC, ∠DAC = ∠ACE ⇒ AE = AC|ΔBCE இல் AD ∥ CE ⇒ BD/DC = BA/AE|எனவே BD/DC = AB/AC. நிரூபிக்கப்பட்டது"],
+[3,36,"Area of triangle (−10,−4), (−8,−1), (−3,−5)","11.5 sq. units","Area = ½|(x₁y₂+x₂y₃+x₃y₁) − (x₂y₁+x₃y₂+x₁y₃)||(10 + 40 + 12) = 62 ; (32 + 3 + 50) = 85|Area = ½|62 − 85| = 23/2 = 11.5 sq. units","பரப்பு = ½|(x₁y₂+x₂y₃+x₃y₁) − (x₂y₁+x₃y₂+x₁y₃)||(10+40+12) = 62 ; (32+3+50) = 85|பரப்பு = ½|62 − 85| = 11.5 ச.அலகு"],
+[3,37,"Tower 50 m; depression of top and bottom of tree 30° and 45°","≈ 21.13 m","Distance to tree d: tan45° = 50/d ⇒ d = 50 m|Top of tree is below tower top by d·tan30° = 50/√3 = 28.87 m|Tree height = 50 − 28.87 = 21.13 m","மரத்திற்கு தூரம்: tan45° = 50/d ⇒ d = 50 மீ|மரத்தின் உச்சி கோபுர உச்சியிலிருந்து 50/√3 = 28.87 மீ கீழே|மர உயரம் = 50 − 28.87 = 21.13 மீ"],
+[3,38,"Frustum bucket: D=10 m, d=4 m, h=4 m","CSA = 110 m², TSA ≈ 122.57 m²","R = 5, r = 2, h = 4|l = √(h² + (R−r)²) = √(16+9) = 5 m|CSA = π(R+r)l = (22/7)(7)(5) = 110 m²|TSA = CSA + πr² = 110 + (22/7)(4) = 122.57 m²","R = 5, r = 2, h = 4|l = √(16+9) = 5 மீ|வளைபரப்பு = π(R+r)l = 110 மீ²|மொத்தப்பரப்பு = 110 + (22/7)(4) = 122.57 மீ²"],
+[3,39,"Capsule: cylinder + 2 hemispheres, length 12 mm, diameter 3 mm","≈ 77.79 mm³","r = 1.5 mm; cylinder height = 12 − 2(1.5) = 9 mm|V = πr²h + (4/3)πr³|= π(2.25 × 9 + 4/3 × 3.375) = π(20.25 + 4.5)|= 24.75 × 22/7 ≈ 77.79 mm³","r = 1.5 மிமீ; உருளை உயரம் = 12 − 3 = 9 மிமீ|V = πr²h + (4/3)πr³|= π(20.25 + 4.5) = 24.75π|≈ 77.79 மிமீ³"],
+[3,40,"Coefficient of variation of 24,26,33,37,29,31","≈ 14.4 %","Mean = 180/6 = 30|Deviations: −6,−4,3,7,−1,1 ⇒ squares 36,16,9,49,1,1 = 112|σ = √(112/6) = √18.67 = 4.32|CV = (σ/mean)×100 = (4.32/30)×100 ≈ 14.4 %","சராசரி = 180/6 = 30|விலக்கங்கள்: −6,−4,3,7,−1,1 ⇒ வர்க்கக் கூட்டல் 112|σ = √(112/6) = 4.32|CV = (4.32/30)×100 ≈ 14.4 %"],
+[3,41,"50 students: NCC 28, NSS 30, both 18","(i) 1/5 (ii) 6/25 (iii) 11/25","NCC only = 28 − 18 = 10 ⇒ P = 10/50 = 1/5|NSS only = 30 − 18 = 12 ⇒ P = 12/50 = 6/25|Exactly one = 10 + 12 = 22 ⇒ P = 22/50 = 11/25","NCC மட்டும் = 10 ⇒ P = 1/5|NSS மட்டும் = 12 ⇒ P = 6/25|ஏதேனும் ஒன்று மட்டும் = 22 ⇒ P = 11/25"],
+[3,42,"Line through intersection of 8x+3y=18, 4x+5y=9, bisecting join of (5,−4),(−7,6) (compulsory)","4x + 13y − 9 = 0","Solve: 8x+3y=18 and 8x+10y=18 (2nd ×2) ⇒ 7y = 0 ⇒ y = 0, x = 9/4|Intersection P(9/4, 0)|Midpoint of (5,−4),(−7,6) = (−1, 1)|Slope = (1−0)/(−1−9/4) = −4/13|y = −(4/13)(x − 9/4) ⇒ 13y = −4x + 9|4x + 13y − 9 = 0","8x+3y=18 ; 8x+10y=18 ⇒ y = 0, x = 9/4|வெட்டும் புள்ளி (9/4, 0)|நடுப்புள்ளி = (−1, 1)|சாய்வு = 1/(−13/4) = −4/13|13y = −4x + 9|4x + 13y − 9 = 0"],
+[4,"43(a)","Construct ΔPQR: QR=5 cm, ∠P=40°, median PM=4.4 cm; find altitude","Altitude PN ≈ 2.2 cm","Draw QR = 5 cm|At Q draw QX making ∠RQX = 40°; draw QY ⟂ QX|Draw perpendicular bisector of QR; it meets QY at O (M = midpoint of QR)|With centre O, radius OQ draw the circle|With centre M, radius 4.4 cm cut the major arc at P|Join PQ, PR. Draw PN ⟂ QR and measure PN = altitude (about 2.2 cm)","QR = 5 செ.மீ வரைக|Q இல் ∠RQX = 40° வரைக; QY ⟂ QX வரைக|QR இன் மையக்குத்துக்கோடு QY ஐ O இல் வெட்டும் (M = QR நடுப்புள்ளி)|O மையம், OQ ஆரமாக வட்டம் வரைக|M மையம், 4.4 செ.மீ ஆரத்தில் வில்லை P இல் வெட்டுக|PQ, PR இணைக்க. PN ⟂ QR வரைந்து அளக்க (≈ 2.2 செ.மீ)"],
+[4,"43(b)","Tangents to circle of diameter 6 cm from a point 5 cm from centre","Tangent length = 4 cm","Radius = 3 cm. Draw circle centre O, radius 3 cm; mark P with OP = 5 cm|Draw perpendicular bisector of OP; midpoint M|With centre M, radius MO draw a circle cutting the first circle at A and B|Join PA and PB: the two tangents|Calculation check: PA = √(OP² − r²) = √(25 − 9) = 4 cm","விட்டம் 6 ⇒ ஆரம் 3 செ.மீ. O மையமாக வட்டம் வரைக; OP = 5 செ.மீ புள்ளி P|OP இன் மையக்குத்துக்கோடு; நடுப்புள்ளி M|M மையம், MO ஆரமாக வட்டம் வரைந்து A, B இல் வெட்டுக|PA, PB இணைக்க: தொடுகோடுகள்|சரிபார்ப்பு: PA = √(25 − 9) = 4 செ.மீ"],
+[4,"44(a)","Graph y = ½x; find constant of variation; y at x=9; x at y=7.5","k = 1/2 ; y = 4.5 ; x = 15","Constant of variation k = 1/2|Table: x = 0, 2, 4, 6, 8 ⇒ y = 0, 1, 2, 3, 4|Plot the points and join: straight line through origin|(i) x = 9 ⇒ y = 9/2 = 4.5|(ii) y = 7.5 ⇒ x = 2 × 7.5 = 15","மாறிலி k = 1/2|அட்டவணை: x = 0, 2, 4, 6, 8 ⇒ y = 0, 1, 2, 3, 4|புள்ளிகளை குறித்து இணைக்க: ஆதி வழி நேர்கோடு|(i) x = 9 ⇒ y = 4.5|(ii) y = 7.5 ⇒ x = 15"],
+[4,"44(b)","Graph y = x² − 6x + 9 and state nature of solutions","Equal real roots x = 3, 3","Table: x = 0,1,2,3,4,5,6 ⇒ y = 9,4,1,0,1,4,9|Plot and draw the smooth parabola|The curve touches the x-axis at one point (3, 0)|Hence roots are real and equal: x = 3, 3","அட்டவணை: x = 0..6 ⇒ y = 9,4,1,0,1,4,9|புள்ளிகளை குறித்து பரவளையம் வரைக|வளைவு x-அச்சை (3,0) இல் மட்டும் தொடும்|எனவே மெய்யான சம தீர்வுகள்: x = 3, 3"]
+];
+const T={
+en:{mq:"Tirunelveli District Common Half Yearly Examination 2025 – Std 10 Maths – Full Solutions – Prepared by K. Sankar, BT Maths, GHSS Kaniyambadi, Vellore Dist.",ttl:"Std 10 Maths – Half Yearly 2025 – Tirunelveli",sub:"Step-by-step answers for all 44 questions (Time: 3 hrs, Marks: 100)",p:["","Part I – 14 × 1 = 14 (Choose the answer)","Part II – 10 × 2 = 20 (Q.28 compulsory)","Part III – 10 × 5 = 50 (Q.42 compulsory)","Part IV – 2 × 8 = 16"],sh:"Show solution",hd:"Hide",bo:"Show all",bc:"Hide all",a:"Answer",ft:"K. Sankar, BT Maths<br>GHSS Kaniyambadi, Vellore Dist.",v:"Read aloud",st:"Solution"},
+ta:{mq:"திருநெல்வேலி மாவட்டம் பொதுவான அரையாண்டுத் தேர்வு 2025 – 10ஆம் வகுப்பு கணிதம் – முழு விடைகள் – தயாரிப்பு: கு. சங்கர், பட்டதாரி கணித ஆசிரியர், அ.மே.நி.பள்ளி கணியம்பாடி, வேலூர் மாவட்டம்.",ttl:"10ஆம் வகுப்பு கணிதம் – அரையாண்டு 2025 – திருநெல்வேலி",sub:"44 வினாக்களுக்கும் படிப்படியான விடைகள் (நேரம்: 3 மணி, மதிப்பெண்: 100)",p:["","பகுதி I – 14 × 1 = 14 (சரியான விடையைத் தேர்ந்தெடு)","பகுதி II – 10 × 2 = 20 (வினா 28 கட்டாயம்)","பகுதி III – 10 × 5 = 50 (வினா 42 கட்டாயம்)","பகுதி IV – 2 × 8 = 16"],sh:"விடையைக் காட்டு",hd:"மறை",bo:"அனைத்தும் காட்டு",bc:"அனைத்தும் மறை",a:"விடை",ft:"கு. சங்கர், பட்டதாரி கணித ஆசிரியர்<br>அ.மே.நி.பள்ளி கணியம்பாடி, வேலூர் மாவட்டம்",v:"வாசிக்க",st:"தீர்வு"}};
+const S=(w,h,b)=>'<svg viewBox="0 0 '+w+' '+h+'" style="width:100%;max-width:'+w+'px;background:#fff;border-radius:10px;border:2px solid #c9b8ff;margin-top:8px;font-family:Arial" fill="none" stroke-width="2">'+b+'</svg>';
+const tx=(x,y,s,c)=>'<text x="'+x+'" y="'+y+'" font-size="13" font-weight="700" fill="'+(c||'#1d1b3a')+'" stroke="none">'+s+'</text>';
+const ln=(a,b,c,d,col,dash)=>'<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+(col||'#6a11cb')+'"'+(dash?' stroke-dasharray="5 4"':'')+'/>';
+const dot=(x,y,c)=>'<circle cx="'+x+'" cy="'+y+'" r="4" fill="'+(c||'#e91e63')+'" stroke="none"/>';
+const ci=(x,y,r,c,d)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" stroke="'+c+'"'+(d?' stroke-dasharray="5 4"':'')+'/>';
+function ax(ox,oy,sx,sy,xm,ym,xs,ys){let r='';for(let i=0;i<=xm;i+=xs)r+=ln(ox+i*sx,oy,ox+i*sx,oy-ym*sy,'#e3dcff')+tx(ox+i*sx-4,oy+15,i);for(let j=0;j<=ym;j+=ys)r+=ln(ox,oy-j*sy,ox+xm*sx,oy-j*sy,'#e3dcff')+tx(ox-20,oy-j*sy+4,j);return r+ln(ox,oy,ox+xm*sx+8,oy,'#333')+ln(ox,oy,ox,oy-ym*sy-8,'#333')+tx(ox+xm*sx,oy+28,'X')+tx(ox-18,oy-ym*sy-10,'Y')}
+const arr=(()=>{let r='<defs><marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0L8,4L0,8z" fill="#ff6a00" stroke="none"/></marker></defs>'+ci(80,105,48,'#6a11cb')+ci(290,105,48,'#00a86b')+tx(70,14,'A')+tx(280,14,'B');const A=[45,85,125,165],B=[30,65,100,135,170],bv=[2,5,8,11,14];A.forEach((y,i)=>{r+=tx(72,y+4,i+1)+dot(95,y,'#6a11cb')});B.forEach((y,i)=>{r+=tx(282,y+4,bv[i])+dot(275,y,'#00a86b')});[0,1,2,3].forEach(i=>{r+='<line x1="100" y1="'+A[i]+'" x2="268" y2="'+B[i]+'" stroke="#ff6a00" marker-end="url(#ah)"/>'});return S(370,200,r)})();
+const gr=S(300,220,ax(30,190,50,13,5,12,1,2)+ln(80,164,230,34,'#6a11cb',1)+[[1,2],[2,5],[3,8],[4,11]].map(p=>dot(30+p[0]*50,190-p[1]*13)+tx(36+p[0]*50,184-p[1]*13,'('+p[0]+','+p[1]+')')).join(''));
+const par=(()=>{let p='';for(let x=0;x<=6;x+=.25)p+=(30+40*x)+','+(190-18*(x*x-6*x+9))+' ';return p})();
+const F={
+7:S(280,200,ln(40,170,240,170)+ln(40,170,100,78)+ln(240,170,100,78)+ln(100,78,100,170,'#e91e63',1)+'<rect x="100" y="158" width="12" height="12" stroke="#e91e63"/>'+tx(95,70,'A')+tx(24,185,'B')+tx(244,185,'C')+tx(96,188,'D')+tx(106,130,'AD','#e91e63')+tx(150,60,'∠A = 90°, AD ⟂ BC','#c2185b')),
+24:S(320,200,ln(40,170,280,170)+ln(40,170,40,32)+ln(40,32,280,170,'#ff6a00')+tx(22,185,'B')+tx(280,188,'P')+tx(25,30,'A')+tx(140,190,'48 m')+tx(46,110,'h = ?','#e91e63')+tx(225,165,'30°','#c2185b')),
+29:arr+gr,
+37:S(320,210,ln(60,30,60,180)+ln(210,180,210,117)+ln(60,180,210,180)+ln(60,30,210,117,'#ff6a00',1)+ln(60,30,210,180,'#e91e63',1)+ln(60,30,210,30,'#999',1)+tx(48,24,'A')+tx(46,196,'B')+tx(214,196,'D')+tx(214,114,'C')+tx(20,110,'50 m')+tx(120,198,'50 m')+tx(222,155,'h')+tx(160,48,'30°','#c2185b')+tx(95,68,'45°','#c2185b')),
+'43(a)':S(340,290,ci(175,141,117,'#b39ddb',1)+ln(100,230,250,230)+ln(100,230,161,281,'#999',1)+ln(100,230,175,141,'#999',1)+ln(175,230,175,141,'#999',1)+ln(40,230,100,230,'#6a11cb',1)+ln(100,230,61,164)+ln(250,230,61,164)+ln(175,230,61,164,'#ff6a00')+ln(61,164,61,230,'#e91e63',1)+dot(175,141,'#00a86b')+tx(88,247,'Q')+tx(254,247,'R')+tx(170,247,'M')+tx(180,136,'O','#00a86b')+tx(40,160,'P')+tx(52,247,'N')+tx(150,264,'5 cm')+tx(100,190,'4.4','#ff6a00')+tx(8,205,'h','#e91e63')+tx(66,152,'40°','#c2185b')+tx(166,282,'X','#999')),
+'43(b)':S(330,300,ci(120,150,105,'#6a11cb')+ci(207.5,150,87.5,'#ff6a00',1)+ln(120,150,295,150,'#999',1)+ln(295,150,183,66)+ln(295,150,183,234)+ln(120,150,183,66,'#999',1)+ln(120,150,183,234,'#999',1)+dot(120,150,'#00a86b')+dot(207.5,150,'#ff6a00')+tx(104,154,'O')+tx(300,154,'P')+tx(176,58,'A')+tx(176,254,'B')+tx(204,142,'M','#ff6a00')+tx(140,168,'5 cm')+tx(248,100,'4 cm','#c2185b')+tx(140,100,'3 cm')),
+'44(a)':S(380,210,ax(30,180,20,18,16,8,2,1)+ln(30,180,350,36,'#6a11cb')+ln(210,99,210,180,'#e91e63',1)+ln(210,99,30,99,'#e91e63',1)+ln(330,45,330,180,'#00a86b',1)+ln(330,45,30,45,'#00a86b',1)+dot(210,99)+dot(330,45,'#00a86b')+tx(214,92,'(9, 4.5)','#e91e63')+tx(262,38,'(15, 7.5)','#00a86b')+tx(60,150,'y = x/2','#6a11cb')),
+'44(b)':S(320,220,ax(30,190,40,18,6,9,1,1)+'<polyline stroke="#e91e63" points="'+par+'"/>'+[0,1,2,3,4,5,6].map(x=>dot(30+40*x,190-18*(x*x-6*x+9))).join('')+tx(156,178,'(3, 0)','#00a86b')+tx(190,60,'y = x² − 6x + 9','#6a11cb'))
+};
+let L='en';
+function setL(l){L=l;document.documentElement.lang=l;render()}
+function tg(i){const s=document.getElementById('s'+i);s.classList.toggle('show');document.getElementById('b'+i).textContent=s.classList.contains('show')?T[L].hd:T[L].sh}
+function all(on){D.forEach((_,i)=>{const s=document.getElementById('s'+i);s.classList.toggle('show',!!on);document.getElementById('b'+i).textContent=on?T[L].hd:T[L].sh})}
+function render(){
+ const t=T[L];
+ document.getElementById('mq').textContent=t.mq+'   ★   '+t.mq;
+ document.getElementById('ttl').textContent=t.ttl;
+ document.getElementById('sub').textContent=t.sub;
+ document.getElementById('bo').textContent=t.bo;document.getElementById('bc').textContent=t.bc;
+ document.getElementById('lE').className=L=='en'?'on':'';document.getElementById('lT').className=L=='ta'?'on':'';
+ document.getElementById('ft').innerHTML=t.ft;
+ let h='',p=0;
+ D.forEach((d,i)=>{
+  if(d[0]!=p){p=d[0];h+='<h2>'+t.p[p]+'</h2>'}
+  const st=d[L=='en'?4:5].split('|').map(x=>'<li>'+x+'</li>').join('');
+  h+='<div class="q"><b class="n">'+d[1]+'</b>'+d[2]+'<div><button id="b'+i+'" onclick="tg('+i+')">'+t.sh+'</button> </div><div class="sol" id="s'+i+'"><ol>'+st+'</ol>'+(F[d[1]]||'')+'<div class="ans">'+t.a+': '+d[3]+'</div></div></div>';
+ });
+ document.getElementById('m').innerHTML=h;
+}
+render();
+</script>
+</body>
+</html>
