@@ -1,0 +1,1703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Surface Surfer: Mensuration Rush — TN Class 10 Maths</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800;900&family=JetBrains+Mono:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sky-top: #0284c7;
+      --ocean-teal: #0d9488;
+      --neon-gold: #facc15;
+      --neon-pink: #ec4899;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(165deg, #0c4a6e 0%, #1e1b4b 50%, #0f172a 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    .font-math {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Smooth continuous school marquee animation */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .school-marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 24s linear infinite;
+    }
+    .school-marquee-wrapper:hover .school-marquee-track {
+      animation-play-state: paused;
+    }
+
+    /* Tactile Arcade Buttons */
+    .btn-surf {
+      transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.38);
+    }
+    .btn-surf:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.07);
+      box-shadow: 0 6px 0 rgba(0, 0, 0, 0.38);
+    }
+    .btn-surf:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.38);
+    }
+
+    /* Responsive 3D Runner Canvas Container */
+    #runnerContainer {
+      position: relative;
+      width: 100%;
+      height: 450px;
+    }
+    @media (min-width: 640px) {
+      #runnerContainer {
+        height: 500px;
+      }
+    }
+    @media (min-width: 1024px) {
+      #runnerContainer {
+        height: 530px;
+      }
+    }
+
+    canvas#surfCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 1.25rem;
+      cursor: pointer;
+      touch-action: none;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.86); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    @keyframes shakeHit {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-7px); }
+      40%, 80% { transform: translateX(7px); }
+    }
+    .shake-runner {
+      animation: shakeHit 0.36s ease-in-out;
+    }
+  </style>
+</head>
+<body class="pb-10">
+
+  <!-- TOP SCHOOL IDENTITY SCROLLING MARQUEE -->
+  <div class="school-marquee-wrapper bg-gradient-to-r from-sky-950 via-indigo-950 to-sky-950 text-amber-300 border-b-2 border-amber-400 py-1.5 overflow-hidden relative z-40 shadow-lg">
+    <div class="school-marquee-track flex items-center">
+      <div class="flex items-center gap-8 sm:gap-14 px-5 font-display font-bold tracking-widest text-xs sm:text-sm md:text-base uppercase drop-shadow-[0_0_8px_rgba(251,191,36,0.65)]">
+        <span class="flex items-center gap-2">🏫 <span class="text-amber-300">GHSS KANIYAMBADI</span></span>
+        <span class="text-cyan-300">★</span>
+        <span class="flex items-center gap-2 text-cyan-200">TAMIL NADU CLASS 10 MATHEMATICS • MENSURATION</span>
+        <span class="text-cyan-300">★</span>
+        <span class="flex items-center gap-2">🏫 <span class="text-amber-300">GHSS KANIYAMBADI</span></span>
+        <span class="text-cyan-300">🏄‍♂️</span>
+        <span class="flex items-center gap-2 text-emerald-300">CYLINDER • CONE • SPHERE • HEMISPHERE • FRUSTUM • COMBINED SOLIDS</span>
+        <span class="text-cyan-300">★</span>
+      </div>
+      <!-- Duplicate track for seamless loop -->
+      <div class="flex items-center gap-8 sm:gap-14 px-5 font-display font-bold tracking-widest text-xs sm:text-sm md:text-base uppercase drop-shadow-[0_0_8px_rgba(251,191,36,0.65)]" aria-hidden="true">
+        <span class="flex items-center gap-2">🏫 <span class="text-amber-300">GHSS KANIYAMBADI</span></span>
+        <span class="text-cyan-300">★</span>
+        <span class="flex items-center gap-2 text-cyan-200">TAMIL NADU CLASS 10 MATHEMATICS • MENSURATION</span>
+        <span class="text-cyan-300">★</span>
+        <span class="flex items-center gap-2">🏫 <span class="text-amber-300">GHSS KANIYAMBADI</span></span>
+        <span class="text-cyan-300">🏄‍♂️</span>
+        <span class="flex items-center gap-2 text-emerald-300">CYLINDER • CONE • SPHERE • HEMISPHERE • FRUSTUM • COMBINED SOLIDS</span>
+        <span class="text-cyan-300">★</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIBRANT TROPICAL ARCADE HEADER -->
+  <header class="bg-gradient-to-r from-cyan-600 via-teal-600 to-indigo-700 border-b-4 border-amber-400 shadow-2xl sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- Title & Educator Identity -->
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-300 via-orange-400 to-pink-500 text-slate-950 flex items-center justify-center text-2xl shadow-lg border-2 border-white">
+          🏄‍♂️
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight leading-none drop-shadow">
+              SURFACE SURFER: <span class="text-amber-300">MENSURATION RUSH</span>
+            </h1>
+            <span class="inline-flex items-center gap-1.5 bg-slate-950/90 text-amber-300 border-2 border-amber-300 px-2.5 py-0.5 rounded-full text-xs sm:text-sm font-extrabold shadow-md">
+              <span>👨‍🏫</span>
+              <span>K. Sankar, BT Assistant</span>
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm font-bold text-cyan-100 mt-0.5">
+            Tamil Nadu Grade 10 • Unit 7: Mensuration 3-Lane Hoverboard Runner
+          </p>
+        </div>
+      </div>
+
+      <!-- Top Action Controls -->
+      <div class="flex items-center gap-2">
+        <button id="pauseStudyBtn" onclick="togglePauseStudy()"
+          class="btn-surf bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-extrabold px-3 py-2 rounded-xl border-2 border-white flex items-center gap-1.5">
+          <span id="pauseIcon">⏸️</span>
+          <span id="pauseLabel">Pause &amp; Study</span>
+        </button>
+
+        <button onclick="openFormulaModal()"
+          class="btn-surf bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs sm:text-sm font-extrabold px-3 py-2 rounded-xl border-2 border-emerald-200 flex items-center gap-1.5">
+          <span>📐</span>
+          <span>Formula Sheet</span>
+        </button>
+
+        <button id="muteBtn" onclick="toggleMute()"
+          class="btn-surf bg-slate-900 hover:bg-slate-800 text-amber-300 text-sm font-bold p-2 rounded-xl border-2 border-cyan-300/70"
+          title="Toggle Sound Effects">
+          🔊
+        </button>
+
+        <button onclick="restartExpedition()"
+          class="btn-surf bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-sm font-extrabold px-3 py-2 rounded-xl border-2 border-rose-200 flex items-center gap-1">
+          <span>🔄</span>
+          <span class="hidden sm:inline">Restart</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 pt-4">
+
+    <!-- HUD TELEMETRY BAR (Score, Combo, Shields, Surf Speed, Zone Selector) -->
+    <section class="grid grid-cols-2 lg:grid-cols-12 gap-2.5 sm:gap-3 mb-4">
+      <!-- Surf Score -->
+      <div class="lg:col-span-2 bg-slate-900/90 backdrop-blur border-2 border-cyan-400/50 rounded-2xl p-2.5 sm:p-3 flex items-center gap-2.5 shadow-lg">
+        <div class="w-10 h-10 rounded-xl bg-amber-400/20 border border-amber-400 flex items-center justify-center text-xl">💎</div>
+        <div>
+          <div class="text-[10px] uppercase tracking-wider text-cyan-300 font-extrabold">Surf Score</div>
+          <div id="hudScore" class="font-display text-xl sm:text-2xl font-bold text-amber-300">0</div>
+        </div>
+      </div>
+
+      <!-- Hoverboard Shields & Combo -->
+      <div class="lg:col-span-2 bg-slate-900/90 backdrop-blur border-2 border-cyan-400/50 rounded-2xl p-2.5 sm:p-3 flex flex-col justify-center shadow-lg">
+        <div class="flex items-center justify-between text-[10px] uppercase tracking-wider text-cyan-300 font-extrabold mb-0.5">
+          <span>Shields</span>
+          <span id="hudCombo" class="text-pink-400">Combo x1</span>
+        </div>
+        <div id="hudShields" class="text-base sm:text-lg font-bold tracking-widest leading-tight">🛡️🛡️🛡️</div>
+      </div>
+
+      <!-- Student-Friendly Surf Speed Selector -->
+      <div class="col-span-2 lg:col-span-3 bg-slate-900/90 backdrop-blur border-2 border-emerald-400/70 rounded-2xl p-2.5 sm:p-3 flex flex-col justify-between shadow-lg">
+        <div class="flex items-center justify-between mb-1">
+          <span class="text-[10px] uppercase tracking-wider text-emerald-300 font-extrabold">⏱️ Surf Speed (Calc Time)</span>
+          <span id="speedTimeHint" class="text-[10px] font-bold text-amber-300">~12s / gate</span>
+        </div>
+        <div class="grid grid-cols-3 gap-1">
+          <button onclick="setSurfSpeed('relaxed')" id="spdBtn_relaxed"
+            class="px-1.5 py-1 rounded-lg text-[11px] font-extrabold bg-emerald-400 text-slate-950 shadow transition">
+            🐢 Relaxed
+          </button>
+          <button onclick="setSurfSpeed('normal')" id="spdBtn_normal"
+            class="px-1.5 py-1 rounded-lg text-[11px] font-extrabold bg-slate-800 text-cyan-200 hover:bg-slate-700 transition">
+            🏄 Normal
+          </button>
+          <button onclick="setSurfSpeed('fast')" id="spdBtn_fast"
+            class="px-1.5 py-1 rounded-lg text-[11px] font-extrabold bg-slate-800 text-cyan-200 hover:bg-slate-700 transition">
+            ⚡ Fast
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 Samacheer Kalvi Zones Selector -->
+      <div class="col-span-2 lg:col-span-5 bg-slate-900/90 backdrop-blur border-2 border-amber-400/80 rounded-2xl p-2.5 sm:p-3 flex flex-col justify-between shadow-lg">
+        <div class="flex flex-wrap items-center justify-between gap-1 mb-1.5">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-300">TN Class 10 Mensuration Zone</span>
+          <div class="flex gap-1">
+            <button onclick="switchZone(1)" id="zoneBtn1" class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-amber-400 text-slate-950 transition">Z1: CSA/TSA</button>
+            <button onclick="switchZone(2)" id="zoneBtn2" class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-slate-800 text-cyan-200 hover:bg-slate-700 transition">Z2: Volumes</button>
+            <button onclick="switchZone(3)" id="zoneBtn3" class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-slate-800 text-cyan-200 hover:bg-slate-700 transition">Z3: Frustum</button>
+            <button onclick="switchZone(4)" id="zoneBtn4" class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-slate-800 text-cyan-200 hover:bg-slate-700 transition">Z4: Combined</button>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="flex-1 bg-slate-950 h-2.5 rounded-full overflow-hidden border border-cyan-500/50">
+            <div id="hudProgressBar" class="h-full bg-gradient-to-r from-cyan-400 via-amber-400 to-pink-500 transition-all duration-500" style="width: 10%"></div>
+          </div>
+          <span id="hudGateCounter" class="text-[11px] font-extrabold text-cyan-200 whitespace-nowrap">Gate 1/4</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- HIGH-CONTRAST QUESTION & 3D SOLID DIAGRAM HUD CARD -->
+    <section class="bg-slate-900/95 backdrop-blur-md rounded-3xl p-4 sm:p-5 mb-4 border-2 border-amber-400 shadow-2xl">
+      <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+        <!-- Left: Zone Tag + Question Text -->
+        <div class="flex-1 space-y-1.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="zoneTitleBadge" class="bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 text-xs font-black uppercase tracking-wider px-3 py-0.5 rounded-full">
+              ZONE 1 • CURVED &amp; TOTAL SURFACE AREA
+            </span>
+            <span id="solidTag" class="bg-cyan-950 text-cyan-300 border border-cyan-500/60 text-xs font-bold px-2.5 py-0.5 rounded-full">
+              Right Circular Cylinder
+            </span>
+          </div>
+          <h2 id="questionPrompt" class="font-display text-lg sm:text-2xl font-bold text-white leading-snug pt-0.5">
+            Find the Curved Surface Area (CSA) of a cylinder with radius r = 7 cm and height h = 10 cm (π = 22/7):
+          </h2>
+          <div class="text-xs text-cyan-200/90 font-bold flex flex-wrap items-center gap-3 pt-0.5">
+            <span>🎮 <b>Steer:</b> Tap any Lane (Left / Center / Right), Swipe, or press <b>◀ / ▶</b></span>
+            <span>🦘 <b>Jump Hurdles:</b> Tap Surfer, Swipe Up, or press <b>▲ / SPACE</b></span>
+          </div>
+        </div>
+
+        <!-- Right: Crisp Labeled SVG Geometric Solid Diagram -->
+        <div id="solidDiagramBox" class="w-full md:w-52 h-28 bg-slate-950/90 rounded-2xl border-2 border-cyan-500/50 flex items-center justify-center p-2 shrink-0 shadow-inner">
+          <!-- Populated dynamically with SVG diagram of Cylinder, Cone, Sphere, Hemisphere, Frustum, or Combined Solid -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-LANE ENDLESS RUNNER CANVAS ARENA -->
+    <section id="runnerContainer" class="rounded-3xl border-4 border-cyan-300 shadow-[0_0_40px_rgba(34,211,238,0.28)] bg-slate-950 overflow-hidden">
+      <canvas id="surfCanvas"></canvas>
+
+      <!-- STEP-BY-STEP FORMULA BREAKDOWN OVERLAY (Shown on Shield Hit / Wrong Gate) -->
+      <div id="breakdownOverlay" class="hidden absolute inset-0 z-20 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="bg-gradient-to-b from-slate-900 to-indigo-950 border-3 border-amber-400 rounded-3xl p-5 sm:p-6 max-w-lg w-full shadow-2xl animate-pop text-left">
+          <div class="flex items-center gap-2.5 mb-2">
+            <span class="text-3xl">🛡️</span>
+            <div>
+              <h3 id="bdHeader" class="font-display text-xl sm:text-2xl font-bold text-rose-400">
+                Shield Hit! Wrong Portal Gate
+              </h3>
+              <p id="bdChosenInfo" class="text-xs font-bold text-slate-300">
+                You surfed into: <span class="text-rose-300 font-math">...</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-slate-950/90 border border-emerald-400/60 rounded-2xl p-3.5 my-3 space-y-1.5">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">
+              ✅ Samacheer Kalvi Step-by-Step Solution:
+            </div>
+            <div id="bdCorrectAns" class="font-math text-base sm:text-lg font-extrabold text-amber-300">
+              Correct Gate: 440 cm²
+            </div>
+            <p id="bdExplanation" class="text-xs sm:text-sm text-cyan-100 leading-relaxed font-semibold">
+              CSA of Cylinder = 2πrh = 2 × (22/7) × 7 × 10 = 440 cm².
+            </p>
+          </div>
+
+          <button onclick="resumeAfterBreakdown()"
+            class="btn-surf w-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-display font-extrabold text-base py-3 rounded-2xl border-2 border-white">
+            🏄‍♂️ Back on the Hoverboard!
+          </button>
+        </div>
+      </div>
+
+      <!-- PAUSE & STUDY OVERLAY -->
+      <div id="pauseOverlay" class="hidden absolute inset-0 z-20 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-slate-900 border-2 border-amber-400 rounded-3xl p-6 max-w-md w-full text-center animate-pop shadow-2xl">
+          <div class="text-4xl mb-2">⏸️</div>
+          <h3 class="font-display text-2xl font-bold text-amber-300 mb-1">Track Paused — Study Time!</h3>
+          <p class="text-xs sm:text-sm text-cyan-200 font-semibold mb-4">
+            Take your time to calculate the formula above, pick your target lane below, or open the Formula Sheet!
+          </p>
+          <div class="grid grid-cols-3 gap-2 mb-4">
+            <button onclick="selectLaneAndResume(0)" class="btn-surf bg-cyan-600 text-white font-display font-bold py-2.5 rounded-xl text-xs sm:text-sm">◀ Left Lane</button>
+            <button onclick="selectLaneAndResume(1)" class="btn-surf bg-amber-400 text-slate-950 font-display font-bold py-2.5 rounded-xl text-xs sm:text-sm">▲ Center</button>
+            <button onclick="selectLaneAndResume(2)" class="btn-surf bg-pink-600 text-white font-display font-bold py-2.5 rounded-xl text-xs sm:text-sm">Right Lane ▶</button>
+          </div>
+          <button onclick="togglePauseStudy()" class="btn-surf w-full bg-emerald-500 text-slate-950 font-display font-extrabold py-2.5 rounded-2xl">
+            ▶️ Resume Surfing
+          </button>
+        </div>
+      </div>
+
+      <!-- Touch / Quick Lane Controls Strip at Bottom of Canvas -->
+      <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none">
+        <button onclick="steerLeft()" class="pointer-events-auto btn-surf bg-slate-900/85 hover:bg-cyan-600 text-cyan-300 hover:text-white border-2 border-cyan-400 font-display font-bold px-3.5 py-2 rounded-2xl text-xs sm:text-sm">
+          ◀ LEFT
+        </button>
+        <button onclick="triggerJump()" class="pointer-events-auto btn-surf bg-amber-400/95 hover:bg-amber-300 text-slate-950 border-2 border-white font-display font-extrabold px-4 py-2 rounded-2xl text-xs sm:text-sm">
+          🦘 JUMP
+        </button>
+        <button onclick="steerRight()" class="pointer-events-auto btn-surf bg-slate-900/85 hover:bg-pink-600 text-pink-300 hover:text-white border-2 border-pink-400 font-display font-bold px-3.5 py-2 rounded-2xl text-xs sm:text-sm">
+          RIGHT ▶
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL 1: TAMIL NADU CLASS 10 MENSURATION FORMULA SHEET -->
+  <div id="formulaModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border-3 border-amber-400 max-w-3xl w-full rounded-3xl p-5 sm:p-7 relative animate-pop max-h-[90vh] overflow-y-auto shadow-2xl">
+      <button onclick="closeFormulaModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-rose-600 text-white font-bold hover:bg-rose-500 flex items-center justify-center">✕</button>
+
+      <div class="flex items-center gap-3 mb-4">
+        <span class="text-3xl">📐</span>
+        <div>
+          <h2 class="font-display text-2xl font-bold text-amber-300">TN Class 10 Mensuration Formula Sheet</h2>
+          <p class="text-xs font-bold text-cyan-300">Samacheer Kalvi Unit 7 — Complete Surface Area &amp; Volume Reference</p>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto rounded-2xl border border-cyan-500/40">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-gradient-to-r from-cyan-800 to-indigo-800 text-amber-300 font-display">
+              <th class="p-3 border-b border-cyan-500/40">3D Solid Shape</th>
+              <th class="p-3 border-b border-cyan-500/40">CSA (sq. units)</th>
+              <th class="p-3 border-b border-cyan-500/40">TSA (sq. units)</th>
+              <th class="p-3 border-b border-cyan-500/40">Volume (cu. units)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800 font-math text-xs">
+            <tr class="bg-slate-950/70">
+              <td class="p-2.5 font-sans font-extrabold text-cyan-300">Right Circular Cylinder</td>
+              <td class="p-2.5 text-amber-200">2πrh</td>
+              <td class="p-2.5 text-emerald-200">2πr(h + r)</td>
+              <td class="p-2.5 text-pink-200">πr²h</td>
+            </tr>
+            <tr class="bg-slate-900/70">
+              <td class="p-2.5 font-sans font-extrabold text-cyan-300">Hollow Cylinder (R &gt; r)</td>
+              <td class="p-2.5 text-amber-200">2π(R + r)h</td>
+              <td class="p-2.5 text-emerald-200">2π(R + r)(R − r + h)</td>
+              <td class="p-2.5 text-pink-200">π(R² − r²)h</td>
+            </tr>
+            <tr class="bg-slate-950/70">
+              <td class="p-2.5 font-sans font-extrabold text-cyan-300">Right Circular Cone<br><span class="text-[10px] text-slate-400 font-normal">l = √(r² + h²)</span></td>
+              <td class="p-2.5 text-amber-200">πrl</td>
+              <td class="p-2.5 text-emerald-200">πr(l + r)</td>
+              <td class="p-2.5 text-pink-200">⅓πr²h</td>
+            </tr>
+            <tr class="bg-slate-900/70">
+              <td class="p-2.5 font-sans font-extrabold text-cyan-300">Sphere</td>
+              <td class="p-2.5 text-amber-200">4πr²</td>
+              <td class="p-2.5 text-emerald-200">4πr²</td>
+              <td class="p-2.5 text-pink-200">⁴⁄₃πr³</td>
+            </tr>
+            <tr class="bg-slate-950/70">
+              <td class="p-2.5 font-sans font-extrabold text-cyan-300">Solid Hemisphere</td>
+              <td class="p-2.5 text-amber-200">2πr²</td>
+              <td class="p-2.5 text-emerald-200">3πr²</td>
+              <td class="p-2.5 text-pink-200">⅔πr³</td>
+            </tr>
+            <tr class="bg-slate-900/70">
+              <td class="p-2.5 font-sans font-extrabold text-cyan-300">Hollow Hemisphere</td>
+              <td class="p-2.5 text-amber-200">2π(R² + r²)</td>
+              <td class="p-2.5 text-emerald-200">π(3R² + r²)</td>
+              <td class="p-2.5 text-pink-200">⅔π(R³ − r³)</td>
+            </tr>
+            <tr class="bg-slate-950/70">
+              <td class="p-2.5 font-sans font-extrabold text-amber-300">Frustum of a Cone<br><span class="text-[10px] text-slate-400 font-normal">l = √(h² + (R−r)²)</span></td>
+              <td class="p-2.5 text-amber-200">π(R + r)l</td>
+              <td class="p-2.5 text-emerald-200">π(R + r)l + πR² + πr²</td>
+              <td class="p-2.5 text-pink-200">⅓πh(R² + Rr + r²)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="mt-4 bg-indigo-950/90 border border-indigo-400/50 rounded-2xl p-3 text-xs text-cyan-100">
+        <b class="text-amber-300">💡 Board Exam Tip (Combined Solids):</b> When two solids are joined (e.g., a cone on a hemisphere), the <b>Total Surface Area</b> of the new toy is the sum of their <b>Curved Surface Areas</b> (the hidden joined circular base is NOT included!), while the <b>Total Volume</b> is the sum of their individual volumes.
+      </div>
+
+      <div class="mt-5 text-right">
+        <button onclick="closeFormulaModal()" class="btn-surf bg-amber-400 hover:bg-amber-300 text-slate-950 font-display font-extrabold px-6 py-2.5 rounded-2xl">
+          Resume Surfing! 🏄‍♂️
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: MISSION CERTIFICATE / HIGH SCORE SUMMARY -->
+  <div id="certificateModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-gradient-to-b from-slate-900 via-indigo-950 to-slate-900 border-4 border-amber-400 max-w-lg w-full rounded-3xl p-6 sm:p-8 text-center relative animate-pop shadow-2xl">
+      <div id="certEmoji" class="text-6xl mb-2 animate-bounce">🏆</div>
+      <h2 id="certTitle" class="font-display text-2xl sm:text-3xl font-bold text-amber-300 mb-1">
+        Mensuration Surf Champion!
+      </h2>
+      <p id="certSubtitle" class="text-sm font-bold text-cyan-200 mb-5">
+        You conquered all 4 Tamil Nadu Class 10 Mensuration Zones!
+      </p>
+
+      <!-- Stats -->
+      <div class="grid grid-cols-3 gap-2.5 mb-5">
+        <div class="bg-slate-950/90 p-3 rounded-2xl border border-amber-400">
+          <div class="text-[11px] font-extrabold text-slate-400 uppercase">Surf Score</div>
+          <div id="certScore" class="font-display text-2xl font-bold text-amber-300">0</div>
+        </div>
+        <div class="bg-slate-950/90 p-3 rounded-2xl border border-emerald-400">
+          <div class="text-[11px] font-extrabold text-slate-400 uppercase">Gate Accuracy</div>
+          <div id="certAccuracy" class="font-display text-2xl font-bold text-emerald-400">100%</div>
+        </div>
+        <div class="bg-slate-950/90 p-3 rounded-2xl border border-pink-400">
+          <div class="text-[11px] font-extrabold text-slate-400 uppercase">Max Combo</div>
+          <div id="certMaxCombo" class="font-display text-2xl font-bold text-pink-400">x1</div>
+        </div>
+      </div>
+
+      <!-- Grade 10 Syllabus Mastery Checklist -->
+      <div class="bg-slate-950/85 border border-cyan-500/40 rounded-2xl p-3.5 text-left text-xs font-bold text-slate-200 mb-4 space-y-1.5">
+        <div class="text-amber-300 uppercase tracking-wider text-[11px] mb-1">TN Class 10 Samacheer Kalvi Topics Cleared:</div>
+        <div>✅ CSA &amp; TSA of Cylinder, Cone, Sphere &amp; Hemisphere</div>
+        <div>✅ Volumes &amp; Ratios of 3D Solids</div>
+        <div>✅ Frustum of a Cone &amp; Hollow Solids Formulas</div>
+        <div>✅ Combined Solids &amp; Recasting Conversion Problems</div>
+      </div>
+
+      <!-- Educator & School Attribution Stamp -->
+      <div class="bg-gradient-to-r from-sky-950 via-indigo-950 to-sky-950 text-amber-300 border-2 border-amber-400 rounded-2xl px-4 py-2.5 mb-5 text-xs sm:text-sm font-extrabold shadow-inner flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2">
+        <span>👨‍🏫 <span class="text-white">K. Sankar, BT Assistant</span></span>
+        <span class="hidden sm:inline text-cyan-400">•</span>
+        <span>🏫 <span class="text-amber-300">GHSS KANIYAMBADI</span></span>
+      </div>
+
+      <button onclick="closeCertAndRestart()"
+        class="btn-surf w-full bg-gradient-to-r from-amber-400 via-orange-400 to-pink-500 text-slate-950 font-display font-extrabold text-lg py-3 rounded-2xl border-2 border-white">
+        🏄‍♂️ Start a New Mensuration Run!
+      </button>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * ============================================================================
+     * SURFACE SURFER: MENSURATION RUSH — TN CLASS 10 SAMACHEER KALVI RUNNER ENGINE
+     * School: GHSS KANIYAMBADI | Educator: K. Sankar, BT Assistant
+     * ============================================================================
+     */
+
+    // --- Procedural Web Audio API Sound Synthesizer ---
+    const SurfAudio = (() => {
+      let ctx = null;
+      let muted = false;
+
+      function ensureCtx() {
+        if (!ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) ctx = new AC();
+        }
+        if (ctx && ctx.state === 'suspended') ctx.resume();
+      }
+
+      function tone(f1, f2, dur, type = 'sine', vol = 0.13, delay = 0) {
+        if (muted) return;
+        try {
+          ensureCtx();
+          if (!ctx) return;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(f1, ctx.currentTime + delay);
+          osc.frequency.exponentialRampToValueAtTime(Math.max(25, f2), ctx.currentTime + delay + dur);
+          gain.gain.setValueAtTime(vol, ctx.currentTime + delay);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + dur);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + delay);
+          osc.stop(ctx.currentTime + delay + dur);
+        } catch (e) {}
+      }
+
+      return {
+        toggleMute() {
+          muted = !muted;
+          return muted;
+        },
+        whoosh() {
+          tone(280, 520, 0.11, 'sine', 0.09);
+        },
+        jump() {
+          tone(320, 680, 0.18, 'triangle', 0.12);
+        },
+        gem() {
+          tone(784, 1046.5, 0.12, 'sine', 0.11);
+        },
+        gateSmash() {
+          tone(523.25, 659.25, 0.14, 'triangle', 0.16, 0);
+          tone(659.25, 783.99, 0.14, 'triangle', 0.16, 0.08);
+          tone(783.99, 1046.5, 0.28, 'triangle', 0.18, 0.16);
+        },
+        shieldHit() {
+          tone(190, 70, 0.3, 'sawtooth', 0.17, 0);
+          tone(140, 55, 0.26, 'square', 0.14, 0.07);
+        },
+        zoneClear() {
+          const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
+          notes.forEach((n, i) => tone(n, n * 1.02, 0.22, 'triangle', 0.15, i * 0.09));
+        }
+      };
+    })();
+
+    // --- SVG Mini Geometric Solid Diagrams for Question Card ---
+    const SOLID_SVGS = {
+      cylinder: `
+        <svg viewBox="0 0 160 100" class="w-full h-full">
+          <ellipse cx="80" cy="22" rx="34" ry="10" fill="#0284c7" stroke="#38bdf8" stroke-width="2"/>
+          <path d="M46,22 L46,78 A34,10 0 0,0 114,78 L114,22" fill="rgba(14,165,233,0.28)" stroke="#38bdf8" stroke-width="2"/>
+          <ellipse cx="80" cy="78" rx="34" ry="10" fill="none" stroke="#7dd3fc" stroke-width="1.5" stroke-dasharray="3,3"/>
+          <line x1="80" y1="22" x2="114" y2="22" stroke="#facc15" stroke-width="2"/>
+          <text x="93" y="18" fill="#fde047" font-size="11" font-weight="bold">r</text>
+          <line x1="122" y1="22" x2="122" y2="78" stroke="#f472b6" stroke-width="2"/>
+          <text x="128" y="54" fill="#f9a8d4" font-size="11" font-weight="bold">h</text>
+        </svg>`,
+      cone: `
+        <svg viewBox="0 0 160 100" class="w-full h-full">
+          <polygon points="80,14 44,78 116,78" fill="rgba(236,72,153,0.28)" stroke="#f472b6" stroke-width="2"/>
+          <ellipse cx="80" cy="78" rx="36" ry="10" fill="rgba(236,72,153,0.35)" stroke="#f9a8d4" stroke-width="2"/>
+          <line x1="80" y1="14" x2="80" y2="78" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="3,3"/>
+          <text x="70" y="52" fill="#7dd3fc" font-size="11" font-weight="bold">h</text>
+          <line x1="80" y1="78" x2="116" y2="78" stroke="#facc15" stroke-width="2"/>
+          <text x="95" y="74" fill="#fde047" font-size="11" font-weight="bold">r</text>
+          <text x="103" y="45" fill="#fde047" font-size="11" font-weight="bold">l</text>
+        </svg>`,
+      sphere: `
+        <svg viewBox="0 0 160 100" class="w-full h-full">
+          <circle cx="80" cy="50" r="36" fill="rgba(16,185,129,0.28)" stroke="#34d399" stroke-width="2.2"/>
+          <ellipse cx="80" cy="50" rx="36" ry="11" fill="none" stroke="#6ee7b7" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <circle cx="80" cy="50" r="2.5" fill="#facc15"/>
+          <line x1="80" y1="50" x2="116" y2="50" stroke="#facc15" stroke-width="2"/>
+          <text x="96" y="45" fill="#fde047" font-size="11" font-weight="bold">r</text>
+        </svg>`,
+      hemisphere: `
+        <svg viewBox="0 0 160 100" class="w-full h-full">
+          <path d="M40,44 A40,40 0 0,0 120,44 Z" fill="rgba(245,158,11,0.32)" stroke="#fbbf24" stroke-width="2.2"/>
+          <ellipse cx="80" cy="44" rx="40" ry="11" fill="rgba(251,191,36,0.4)" stroke="#fde68a" stroke-width="2"/>
+          <line x1="80" y1="44" x2="120" y2="44" stroke="#38bdf8" stroke-width="2"/>
+          <text x="98" y="40" fill="#7dd3fc" font-size="11" font-weight="bold">r</text>
+        </svg>`,
+      hollow_cylinder: `
+        <svg viewBox="0 0 160 100" class="w-full h-full">
+          <ellipse cx="80" cy="22" rx="38" ry="11" fill="rgba(139,92,246,0.25)" stroke="#a78bfa" stroke-width="2"/>
+          <ellipse cx="80" cy="22" rx="20" ry="6" fill="#0f172a" stroke="#c4b5fd" stroke-width="1.8"/>
+          <path d="M42,22 L42,78 A38,11 0 0,0 118,78 L118,22" fill="rgba(139,92,246,0.22)" stroke="#a78bfa" stroke-width="2"/>
+          <line x1="60" y1="22" x2="60" y2="78" stroke="#c4b5fd" stroke-width="1.2" stroke-dasharray="3,3"/>
+          <line x1="100" y1="22" x2="100" y2="78" stroke="#c4b5fd" stroke-width="1.2" stroke-dasharray="3,3"/>
+          <text x="124" y="54" fill="#fde047" font-size="11" font-weight="bold">h</text>
+          <text x="80" y="13" fill="#7dd3fc" font-size="10" font-weight="bold">r, R</text>
+        </svg>`,
+      frustum: `
+        <svg viewBox="0 0 160 100" class="w-full h-full">
+          <polygon points="58,22 102,22 120,78 40,78" fill="rgba(244,63,94,0.28)" stroke="#fb7185" stroke-width="2"/>
+          <ellipse cx="80" cy="22" rx="22" ry="7" fill="rgba(244,63,94,0.4)" stroke="#fda4af" stroke-width="1.8"/>
+          <ellipse cx="80" cy="78" rx="40" ry="10" fill="rgba(244,63,94,0.35)" stroke="#fda4af" stroke-width="2"/>
+          <line x1="80" y1="22" x2="102" y2="22" stroke="#facc15" stroke-width="1.8"/>
+          <text x="88" y="18" fill="#fde047" font-size="10" font-weight="bold">r</text>
+          <line x1="80" y1="78" x2="120" y2="78" stroke="#facc15" stroke-width="1.8"/>
+          <text x="98" y="74" fill="#fde047" font-size="10" font-weight="bold">R</text>
+          <line x1="80" y1="22" x2="80" y2="78" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3,3"/>
+          <text x="70" y="54" fill="#7dd3fc" font-size="10" font-weight="bold">h</text>
+        </svg>`,
+      combined_toy: `
+        <svg viewBox="0 0 160 100" class="w-full h-full">
+          <polygon points="80,10 52,54 108,54" fill="rgba(56,189,248,0.32)" stroke="#38bdf8" stroke-width="2"/>
+          <path d="M52,54 A28,28 0 0,0 108,54 Z" fill="rgba(251,191,36,0.35)" stroke="#fbbf24" stroke-width="2"/>
+          <ellipse cx="80" cy="54" rx="28" ry="7" fill="none" stroke="#fde68a" stroke-width="1.4" stroke-dasharray="3,3"/>
+          <text x="114" y="38" fill="#7dd3fc" font-size="10" font-weight="bold">Cone</text>
+          <text x="112" y="72" fill="#fde047" font-size="10" font-weight="bold">Hemi</text>
+        </svg>`
+    };
+
+    // --- Tamil Nadu Class 10 Samacheer Kalvi Mensuration Question Bank (24 Questions across 4 Zones) ---
+    const MENSURATION_BANK = {
+      1: [
+        {
+          solidType: 'cylinder',
+          solidName: 'Right Circular Cylinder',
+          prompt: 'Find the Curved Surface Area (CSA) of a cylinder with radius r = 7 cm and height h = 10 cm (π = 22/7):',
+          options: ['440 cm²', '220 cm²', '748 cm²', '1540 cm²'],
+          correctIndex: 0,
+          explanation: 'CSA of Cylinder = 2πrh = 2 × (22/7) × 7 × 10 = 44 × 10 = 440 cm².'
+        },
+        {
+          solidType: 'cone',
+          solidName: 'Right Circular Cone',
+          prompt: 'A cone has radius r = 7 cm and slant height l = 25 cm. What is its Curved Surface Area (πrl)?',
+          options: ['550 cm²', '704 cm²', '175 cm²', '1100 cm²'],
+          correctIndex: 0,
+          explanation: 'CSA of Cone = πrl = (22/7) × 7 × 25 = 22 × 25 = 550 cm².'
+        },
+        {
+          solidType: 'cone',
+          solidName: 'Cone Slant Height & TSA',
+          prompt: 'Find the Total Surface Area (TSA) of a cone with radius r = 7 cm and height h = 24 cm:',
+          options: ['704 cm²', '550 cm²', '528 cm²', '616 cm²'],
+          correctIndex: 0,
+          explanation: 'First, slant height l = √(r² + h²) = √(7² + 24²) = √625 = 25 cm. TSA = πr(l + r) = (22/7) × 7 × (25 + 7) = 22 × 32 = 704 cm².'
+        },
+        {
+          solidType: 'sphere',
+          solidName: 'Solid Sphere',
+          prompt: 'Find the Surface Area of a sphere of radius r = 7 cm (π = 22/7):',
+          options: ['616 cm²', '154 cm²', '308 cm²', '1232 cm²'],
+          correctIndex: 0,
+          explanation: 'Surface Area of Sphere = 4πr² = 4 × (22/7) × 7 × 7 = 88 × 7 = 616 cm².'
+        },
+        {
+          solidType: 'hemisphere',
+          solidName: 'Solid Hemisphere',
+          prompt: 'What is the Total Surface Area (TSA) of a solid hemisphere of radius r = 7 cm?',
+          options: ['462 cm²', '308 cm²', '616 cm²', '154 cm²'],
+          correctIndex: 0,
+          explanation: 'TSA of a Solid Hemisphere = 3πr² = 3 × (22/7) × 7 × 7 = 66 × 7 = 462 cm² (CSA 2πr² + flat circular base πr²).'
+        },
+        {
+          solidType: 'cylinder',
+          solidName: 'Cylinder TSA Formula',
+          prompt: 'If the radius of a cylinder is doubled and height is halved, its Curved Surface Area (2πrh) will:',
+          options: ['Remain Same', 'Be Doubled', 'Be Halved', 'Become 4 Times'],
+          correctIndex: 0,
+          explanation: 'New CSA = 2π(2r)(h/2) = 2πrh — the factor of 2 and 1/2 cancel out, so CSA remains unchanged!'
+        }
+      ],
+      2: [
+        {
+          solidType: 'cylinder',
+          solidName: 'Volume of Cylinder',
+          prompt: 'Find the Volume of a right circular cylinder with radius r = 7 cm and height h = 10 cm:',
+          options: ['1540 cm³', '440 cm³', '770 cm³', '3080 cm³'],
+          correctIndex: 0,
+          explanation: 'Volume of Cylinder = πr²h = (22/7) × 7 × 7 × 10 = 154 × 10 = 1540 cm³.'
+        },
+        {
+          solidType: 'cone',
+          solidName: 'Volume of Cone',
+          prompt: 'A cone has base radius r = 7 cm and vertical height h = 12 cm. Find its Volume (⅓πr²h):',
+          options: ['616 cm³', '1848 cm³', '264 cm³', '924 cm³'],
+          correctIndex: 0,
+          explanation: 'Volume of Cone = ⅓πr²h = (1/3) × (22/7) × 7 × 7 × 12 = 154 × 4 = 616 cm³.'
+        },
+        {
+          solidType: 'sphere',
+          solidName: 'Volume of Sphere',
+          prompt: 'Calculate the Volume of a sphere of radius r = 3 cm in terms of π:',
+          options: ['36π cm³', '12π cm³', '27π cm³', '108π cm³'],
+          correctIndex: 0,
+          explanation: 'Volume of Sphere = (4/3)πr³ = (4/3) × π × 3³ = (4/3) × 27π = 36π cm³.'
+        },
+        {
+          solidType: 'hemisphere',
+          solidName: 'Volume of Hemisphere',
+          prompt: 'Find the Volume of a hemisphere whose radius is r = 6 cm (in terms of π):',
+          options: ['144π cm³', '288π cm³', '72π cm³', '108π cm³'],
+          correctIndex: 0,
+          explanation: 'Volume of Hemisphere = (2/3)πr³ = (2/3) × π × 6³ = (2/3) × 216π = 144π cm³.'
+        },
+        {
+          solidType: 'cone',
+          solidName: 'Volume Ratio (Cone vs Cylinder)',
+          prompt: 'A cone and a cylinder have the SAME base radius and SAME height. What is the ratio of their volumes?',
+          options: ['1 : 3', '3 : 1', '1 : 2', '2 : 3'],
+          correctIndex: 0,
+          explanation: 'Volume of Cone : Volume of Cylinder = (⅓πr²h) : (πr²h) = 1 : 3.'
+        },
+        {
+          solidType: 'sphere',
+          solidName: 'Sphere Radius & Volume',
+          prompt: 'If the ratio of radii of two spheres is 2 : 3, what is the ratio of their Volumes?',
+          options: ['8 : 27', '4 : 9', '2 : 3', '6 : 9'],
+          correctIndex: 0,
+          explanation: 'Volume of a sphere is proportional to r³. So V₁ : V₂ = 2³ : 3³ = 8 : 27.'
+        }
+      ],
+      3: [
+        {
+          solidType: 'frustum',
+          solidName: 'Frustum Slant Height',
+          prompt: 'A frustum of a cone has height h = 4 cm and end radii R = 10 cm, r = 7 cm. Find its slant height l:',
+          options: ['5 cm', '7 cm', '3 cm', '25 cm'],
+          correctIndex: 0,
+          explanation: 'Slant height of frustum l = √[h² + (R − r)²] = √[4² + (10 − 7)²] = √(16 + 9) = √25 = 5 cm.'
+        },
+        {
+          solidType: 'frustum',
+          solidName: 'CSA of Frustum',
+          prompt: 'Find the CSA of a frustum with radii R = 8 cm, r = 6 cm and slant height l = 10 cm (in terms of π):',
+          options: ['140π cm²', '480π cm²', '20π cm²', '100π cm²'],
+          correctIndex: 0,
+          explanation: 'CSA of Frustum = π(R + r)l = π × (8 + 6) × 10 = 140π cm².'
+        },
+        {
+          solidType: 'frustum',
+          solidName: 'Volume of Frustum',
+          prompt: 'Find the Volume of a frustum bucket with height h = 3 cm and radii R = 4 cm, r = 2 cm (in terms of π):',
+          options: ['28π cm³', '84π cm³', '20π cm³', '36π cm³'],
+          correctIndex: 0,
+          explanation: 'Volume of Frustum = ⅓πh(R² + Rr + r²) = (1/3) × π × 3 × (4² + 4×2 + 2²) = π(16 + 8 + 4) = 28π cm³.'
+        },
+        {
+          solidType: 'hollow_cylinder',
+          solidName: 'Volume of Hollow Cylinder',
+          prompt: 'A hollow cylindrical pipe has outer radius R = 5 cm, inner radius r = 3 cm, and height h = 10 cm. Find its Volume:',
+          options: ['160π cm³', '250π cm³', '90π cm³', '80π cm³'],
+          correctIndex: 0,
+          explanation: 'Volume of Hollow Cylinder = π(R² − r²)h = π(5² − 3²) × 10 = π(25 − 9) × 10 = 160π cm³.'
+        },
+        {
+          solidType: 'hemisphere',
+          solidName: 'Hollow Hemisphere TSA',
+          prompt: 'Identify the correct Total Surface Area (TSA) formula for a hollow hemisphere of outer radius R and inner radius r:',
+          options: ['π(3R² + r²)', '2π(R² + r²)', '3π(R² − r²)', 'π(R² + 3r²)'],
+          correctIndex: 0,
+          explanation: 'TSA of Hollow Hemisphere = Outer CSA (2πR²) + Inner CSA (2πr²) + Top Ring Area π(R² − r²) = π(3R² + r²).'
+        }
+      ],
+      4: [
+        {
+          solidType: 'combined_toy',
+          solidName: 'Cone + Hemisphere Toy',
+          prompt: 'A toy is a cone of slant height l = 10 cm mounted on a hemisphere of radius r = 7 cm. Find its Total Surface Area:',
+          options: ['528 cm²', '220 cm²', '308 cm²', '682 cm²'],
+          correctIndex: 0,
+          explanation: 'TSA of Toy = CSA of Cone + CSA of Hemisphere = πrl + 2πr² = (22/7)×7×10 + 2×(22/7)×7×7 = 220 + 308 = 528 cm².'
+        },
+        {
+          solidType: 'cylinder',
+          solidName: 'Capsule (Cylinder + 2 Hemispheres)',
+          prompt: 'A medicine capsule consists of a cylinder (r = 2 mm, h = 10 mm) with two hemispherical ends (r = 2 mm). Find its Surface Area:',
+          options: ['56π mm²', '40π mm²', '48π mm²', '64π mm²'],
+          correctIndex: 0,
+          explanation: 'Surface Area = CSA of Cylinder (2πrh) + 2 × CSA of Hemisphere (4πr²) = 2π(2)(10) + 4π(2²) = 40π + 16π = 56π mm².'
+        },
+        {
+          solidType: 'sphere',
+          solidName: 'Recasting Sphere into Cones',
+          prompt: 'A metallic sphere of radius R = 6 cm is melted and recast into small cones of radius r = 3 cm and height h = 6 cm. How many cones are formed?',
+          options: ['16 cones', '8 cones', '12 cones', '4 cones'],
+          correctIndex: 0,
+          explanation: 'Number of cones = Volume of Sphere ÷ Volume of 1 Cone = [(4/3)π(6³)] ÷ [(1/3)π(3²)(6)] = (4 × 216) ÷ (9 × 6) = 864 ÷ 54 = 16 cones.'
+        },
+        {
+          solidType: 'cylinder',
+          solidName: 'Recasting Cylinder into Spheres',
+          prompt: 'A solid cylinder of radius 4 cm and height 9 cm is melted into spheres of radius 3 cm. How many spheres can be made?',
+          options: ['4 spheres', '3 spheres', '6 spheres', '12 spheres'],
+          correctIndex: 0,
+          explanation: 'Number of spheres = Volume of Cylinder ÷ Volume of 1 Sphere = [π × 4² × 9] ÷ [(4/3)π × 3³] = 144π ÷ 36π = 4 spheres.'
+        },
+        {
+          solidType: 'combined_toy',
+          solidName: 'Volume of Combined Toy',
+          prompt: 'A solid consists of a cone (r = 3 cm, h = 4 cm) surmounted on a hemisphere of radius r = 3 cm. Find its Total Volume:',
+          options: ['30π cm³', '12π cm³', '18π cm³', '36π cm³'],
+          correctIndex: 0,
+          explanation: 'Total Volume = Volume of Cone + Volume of Hemisphere = ⅓π(3²)(4) + ⅔π(3³) = 12π + 18π = 30π cm³.'
+        }
+      ]
+    };
+
+    // --- Game State ---
+    const state = {
+      zone: 1,
+      gateIndex: 0,
+      zoneQuestions: [],
+      score: 0,
+      combo: 1,
+      maxCombo: 1,
+      shields: 3,
+      totalGatesAttempted: 0,
+      correctGates: 0,
+      paused: false,
+      modalOpen: false,
+
+      // Surfer Physics (3 Lanes: 0 = Left, 1 = Center, 2 = Right)
+      currentLane: 1,
+      visualLane: 1.0,
+      jumpY: 0,
+      jumpVel: 0,
+      isJumping: false,
+      boostTimer: 0,
+
+      // World Track Entities
+      trackScroll: 0,
+      speedPreset: 'relaxed', // 'relaxed' (~12s), 'normal' (~9s), 'fast' (~6.5s)
+      baseSpeed: 0.082,       // Gentle student-friendly approach speed (~12s per gate on Relaxed)
+      lastLaneChangeTime: 0,  // Tracks recent steering for gentle approach slow-down
+      gate: null,             // Active 3-lane answer gate: { z, options: [{text, isCorrect, color}], resolved }
+      gems: [],               // Collectible bonus gems along lanes: { lane, z, collected }
+      hurdles: [],            // Low jumpable beach hurdles: { lane, z, passed }
+      particles: [],          // Smash & boost particles
+      palmScroll: 0
+    };
+
+    const SPEED_PRESETS = {
+      relaxed: { speed: 0.082, label: '~12s / gate' },
+      normal:  { speed: 0.112, label: '~9s / gate' },
+      fast:    { speed: 0.155, label: '~6.5s / gate' }
+    };
+
+    const GATE_STYLES = [
+      { bg: '#0284c7', border: '#7dd3fc', glow: 'rgba(56, 189, 248, 0.7)' },
+      { bg: '#9333ea', border: '#d8b4fe', glow: 'rgba(192, 132, 252, 0.7)' },
+      { bg: '#e11d48', border: '#fda4af', glow: 'rgba(251, 113, 133, 0.7)' }
+    ];
+
+    const canvas = document.getElementById('surfCanvas');
+    const ctx = canvas.getContext('2d');
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function resizeCanvas() {
+      const box = document.getElementById('runnerContainer');
+      const rect = box.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    // --- Zone & Gate Setup ---
+    function loadZone(zoneNum) {
+      state.zone = zoneNum;
+      state.gateIndex = 0;
+      state.zoneQuestions = shuffle(MENSURATION_BANK[zoneNum]).slice(0, 4);
+      spawnNextGate();
+    }
+
+    function spawnNextGate() {
+      const q = state.zoneQuestions[state.gateIndex];
+      const zoneNames = {
+        1: 'ZONE 1 • CURVED & TOTAL SURFACE AREA',
+        2: 'ZONE 2 • VOLUMES OF 3D SOLIDS',
+        3: 'ZONE 3 • FRUSTUM & HOLLOW SOLIDS',
+        4: 'ZONE 4 • COMBINED & RECAST SOLIDS'
+      };
+
+      document.getElementById('zoneTitleBadge').textContent = zoneNames[state.zone];
+      document.getElementById('solidTag').textContent = q.solidName;
+      document.getElementById('questionPrompt').textContent = q.prompt;
+      document.getElementById('solidDiagramBox').innerHTML = SOLID_SVGS[q.solidType] || SOLID_SVGS.cylinder;
+
+      // Highlight active Zone pill
+      [1, 2, 3, 4].forEach(z => {
+        const btn = document.getElementById(`zoneBtn${z}`);
+        if (z === state.zone) {
+          btn.className = 'px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-amber-400 text-slate-950 shadow transition';
+        } else {
+          btn.className = 'px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-slate-800 text-cyan-200 hover:bg-slate-700 transition';
+        }
+      });
+
+      const totalGates = 16;
+      const doneGates = (state.zone - 1) * 4 + state.gateIndex + 1;
+      document.getElementById('hudProgressBar').style.width = `${Math.round((doneGates / totalGates) * 100)}%`;
+      document.getElementById('hudGateCounter').textContent = `Gate ${state.gateIndex + 1}/4`;
+
+      // Pick 3 options (1 correct + 2 distractors) and shuffle across the 3 lanes!
+      const correctOpt = { text: q.options[q.correctIndex], isCorrect: true };
+      const wrongOpts = shuffle(
+        q.options.filter((_, idx) => idx !== q.correctIndex).map(t => ({ text: t, isCorrect: false }))
+      ).slice(0, 2);
+
+      const laneOptions = shuffle([correctOpt, ...wrongOpts]).map((opt, idx) => ({
+        ...opt,
+        style: GATE_STYLES[idx]
+      }));
+
+      state.gate = {
+        z: 0.02, // Starts far away near the horizon
+        options: laneOptions,
+        resolved: false
+      };
+
+      // Spawn bonus gems in lanes leading toward the gate
+      state.gems = [];
+      const gemLane = Math.floor(Math.random() * 3);
+      for (let i = 0; i < 3; i++) {
+        state.gems.push({
+          lane: gemLane,
+          z: 0.25 + i * 0.15,
+          collected: false
+        });
+      }
+
+      // Spawn 1 well-spaced, easy-to-jump low beach hurdle early in the run
+      const hurdleLane = (gemLane + 1) % 3;
+      state.hurdles = [{
+        lane: hurdleLane,
+        z: 0.34,
+        passed: false
+      }];
+
+      state.lastLaneChangeTime = performance.now();
+      updateHUD();
+    }
+
+    // --- Player Controls (Steer & Jump) ---
+    function steerLeft() {
+      if (state.paused || state.modalOpen) return;
+      if (state.currentLane > 0) {
+        state.currentLane--;
+        state.lastLaneChangeTime = performance.now();
+        SurfAudio.whoosh();
+      }
+    }
+
+    function steerRight() {
+      if (state.paused || state.modalOpen) return;
+      if (state.currentLane < 2) {
+        state.currentLane++;
+        state.lastLaneChangeTime = performance.now();
+        SurfAudio.whoosh();
+      }
+    }
+
+    function steerRight() {
+      if (state.paused || state.modalOpen) return;
+      if (state.currentLane < 2) {
+        state.currentLane++;
+        SurfAudio.whoosh();
+      }
+    }
+
+    function triggerJump() {
+      if (state.paused || state.modalOpen) return;
+      if (!state.isJumping) {
+        state.isJumping = true;
+        state.jumpVel = 12.5;
+        SurfAudio.jump();
+      }
+    }
+
+    function selectLaneAndResume(laneIdx) {
+      state.currentLane = laneIdx;
+      if (state.paused) togglePauseStudy();
+    }
+
+    // --- Gate & Obstacle Collision Resolution ---
+    function resolveGatePass() {
+      if (!state.gate || state.gate.resolved) return;
+      state.gate.resolved = true;
+      state.totalGatesAttempted++;
+
+      const chosenOption = state.gate.options[state.currentLane];
+      const q = state.zoneQuestions[state.gateIndex];
+      const box = document.getElementById('runnerContainer');
+
+      if (chosenOption.isCorrect) {
+        // Smashed through the right Mensuration portal!
+        state.correctGates++;
+        const pts = 150 * state.combo;
+        state.score += pts;
+        state.combo++;
+        state.maxCombo = Math.max(state.maxCombo, state.combo);
+        state.boostTimer = 1.2;
+
+        SurfAudio.gateSmash();
+        spawnBurst(box.clientWidth * [0.25, 0.5, 0.75][state.currentLane], box.clientHeight * 0.72, '#10b981', 42);
+        updateHUD();
+
+        setTimeout(() => {
+          advanceGateOrZone();
+        }, 450);
+      } else {
+        // Hit a wrong gate! Deduct shield & show Step-by-Step Solution Overlay
+        state.combo = 1;
+        state.shields = Math.max(0, state.shields - 1);
+        SurfAudio.shieldHit();
+
+        box.classList.remove('shake-runner');
+        void box.offsetWidth;
+        box.classList.add('shake-runner');
+
+        updateHUD();
+
+        const correctOpt = state.gate.options.find(o => o.isCorrect);
+        document.getElementById('bdChosenInfo').innerHTML =
+          `You surfed into: <span class="text-rose-300 font-math font-extrabold">${chosenOption.text}</span>`;
+        document.getElementById('bdCorrectAns').textContent =
+          `Correct Portal: ${correctOpt.text}`;
+        document.getElementById('bdExplanation').textContent = q.explanation;
+
+        state.modalOpen = true;
+        document.getElementById('breakdownOverlay').classList.remove('hidden');
+      }
+    }
+
+    function resumeAfterBreakdown() {
+      document.getElementById('breakdownOverlay').classList.add('hidden');
+      state.modalOpen = false;
+      if (state.shields <= 0) {
+        openCertificateModal(false);
+      } else {
+        // Respawn a fresh gate for the next challenge
+        advanceGateOrZone();
+      }
+    }
+
+    function advanceGateOrZone() {
+      if (state.gateIndex + 1 < state.zoneQuestions.length) {
+        state.gateIndex++;
+        spawnNextGate();
+      } else if (state.zone < 4) {
+        state.zone++;
+        SurfAudio.zoneClear();
+        loadZone(state.zone);
+      } else {
+        SurfAudio.zoneClear();
+        openCertificateModal(true);
+      }
+    }
+
+    // --- Pseudo-3D Perspective Projection Helpers ---
+    // z = 0 is the distant horizon; z = 1 is the surfer's position near the bottom
+    function projectTrack(laneOffset, z, w, h) {
+      const horizonY = h * 0.24;
+      const bottomY = h * 0.96;
+      // Non-linear perspective curve so objects accelerate smoothly as they near the camera
+      const persp = Math.pow(z, 1.45);
+      const y = horizonY + (bottomY - horizonY) * persp;
+
+      const roadHalfTop = w * 0.09;
+      const roadHalfBottom = w * 0.44;
+      const roadHalf = roadHalfTop + (roadHalfBottom - roadHalfTop) * persp;
+
+      // laneOffset: -1 (Left), 0 (Center), +1 (Right)
+      const laneWidth = (roadHalf * 2) / 3;
+      const x = w * 0.5 + laneOffset * laneWidth;
+      const scale = 0.22 + 0.88 * persp;
+
+      return { x, y, roadHalf, laneWidth, scale };
+    }
+
+    // --- Simulation & Rendering Loop ---
+    let lastTimestamp = 0;
+    function loop(ts) {
+      const dt = Math.min(0.05, (ts - lastTimestamp) / 1000 || 0.016);
+      lastTimestamp = ts;
+
+      const box = document.getElementById('runnerContainer');
+      const w = box.clientWidth;
+      const h = box.clientHeight;
+
+      if (w && h) {
+        if (!state.paused && !state.modalOpen) {
+          updateWorld(dt, w, h);
+        }
+        renderWorld(w, h, ts / 1000);
+      }
+      requestAnimationFrame(loop);
+    }
+
+    function updateWorld(dt, w, h) {
+      // Smooth horizontal lane interpolation
+      state.visualLane += (state.currentLane - state.visualLane) * Math.min(1, dt * 14);
+
+      // Jump arc physics
+      if (state.isJumping) {
+        state.jumpY += state.jumpVel * dt * 28;
+        state.jumpVel -= 34 * dt;
+        if (state.jumpY <= 0) {
+          state.jumpY = 0;
+          state.jumpVel = 0;
+          state.isJumping = false;
+        }
+      }
+
+      if (state.boostTimer > 0) state.boostTimer = Math.max(0, state.boostTimer - dt);
+
+      // Gentle student-friendly speed scaling + automatic approach cushion near gate (z > 0.72)
+      let approachFactor = 1.0;
+      if (state.gate && !state.gate.resolved && state.gate.z > 0.72) {
+        const msSinceSteer = performance.now() - state.lastLaneChangeTime;
+        // Gently ease down speed near the portal if student is still deciding/calculating
+        approachFactor = msSinceSteer > 1400 ? 0.62 : 0.82;
+      }
+
+      const speedMult = (1 + (state.zone - 1) * 0.04) * (state.boostTimer > 0 ? 1.25 : 1.0) * approachFactor;
+      const dz = state.baseSpeed * speedMult * dt;
+
+      state.trackScroll = (state.trackScroll + dz * 4.5) % 1;
+      state.palmScroll = (state.palmScroll + dz * 1.8) % 1;
+
+      // Move Bonus Gems (synced smoothly with gate pace)
+      state.gems.forEach(g => {
+        if (g.collected) return;
+        g.z += dz * 1.15;
+        if (g.z >= 0.86 && g.z <= 0.96 && g.lane === state.currentLane) {
+          g.collected = true;
+          state.score += 25 * state.combo;
+          SurfAudio.gem();
+          const proj = projectTrack(g.lane - 1, 0.9, w, h);
+          spawnBurst(proj.x, proj.y - 25, '#facc15', 14);
+          updateHUD();
+        }
+      });
+
+      // Move Low Hurdles (synced smoothly so students have plenty of reaction time)
+      state.hurdles.forEach(hr => {
+        if (hr.passed) return;
+        hr.z += dz * 1.15;
+        if (hr.z >= 0.87 && hr.z <= 0.95 && hr.lane === state.currentLane) {
+          if (state.jumpY > 20) {
+            hr.passed = true;
+            state.score += 50;
+            SurfAudio.gem();
+            updateHUD();
+          } else {
+            hr.passed = true;
+            // Small stumble slows speed briefly without losing a shield
+            state.boostTimer = 0;
+            SurfAudio.whoosh();
+          }
+        }
+      });
+
+      // Advance the 3-Lane Mensuration Gate
+      if (state.gate && !state.gate.resolved) {
+        state.gate.z += dz;
+        if (state.gate.z >= 0.91) {
+          resolveGatePass();
+        }
+      }
+
+      // Update Particles
+      for (let i = state.particles.length - 1; i >= 0; i--) {
+        const p = state.particles[i];
+        p.x += p.vx * dt * 60;
+        p.y += p.vy * dt * 60;
+        p.vy += 0.25;
+        p.life -= dt * 1.8;
+        if (p.life <= 0) state.particles.splice(i, 1);
+      }
+    }
+
+    function renderWorld(w, h, timeSec) {
+      ctx.clearRect(0, 0, w, h);
+      const horizonY = h * 0.24;
+
+      // 1. Sunlit Tropical Sky & Ocean Backdrop
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, horizonY);
+      skyGrad.addColorStop(0, '#0284c7');
+      skyGrad.addColorStop(0.55, '#38bdf8');
+      skyGrad.addColorStop(1, '#fde68a');
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, w, horizonY);
+
+      // Glowing Tropical Sun
+      const sunGrad = ctx.createRadialGradient(w * 0.5, horizonY * 0.72, 6, w * 0.5, horizonY * 0.72, 75);
+      sunGrad.addColorStop(0, '#fef08a');
+      sunGrad.addColorStop(0.5, 'rgba(251, 191, 36, 0.55)');
+      sunGrad.addColorStop(1, 'rgba(251, 191, 36, 0)');
+      ctx.fillStyle = sunGrad;
+      ctx.beginPath();
+      ctx.arc(w * 0.5, horizonY * 0.72, 75, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Distant Island Silhouettes on Horizon
+      ctx.fillStyle = '#0f766e';
+      ctx.beginPath();
+      ctx.moveTo(0, horizonY);
+      ctx.quadraticCurveTo(w * 0.18, horizonY - 26, w * 0.36, horizonY);
+      ctx.quadraticCurveTo(w * 0.72, horizonY - 22, w, horizonY);
+      ctx.fill();
+
+      // 2. Ocean & Golden Beach Ground Below Horizon
+      const groundGrad = ctx.createLinearGradient(0, horizonY, 0, h);
+      groundGrad.addColorStop(0, '#0d9488');
+      groundGrad.addColorStop(0.45, '#0369a1');
+      groundGrad.addColorStop(1, '#1e1b4b');
+      ctx.fillStyle = groundGrad;
+      ctx.fillRect(0, horizonY, w, h - horizonY);
+
+      // 3. Pseudo-3D Neon Surf Track Trapezoid
+      const topLeft = w * 0.5 - w * 0.09;
+      const topRight = w * 0.5 + w * 0.09;
+      const botLeft = w * 0.5 - w * 0.44;
+      const botRight = w * 0.5 + w * 0.44;
+
+      const trackGrad = ctx.createLinearGradient(0, horizonY, 0, h);
+      trackGrad.addColorStop(0, '#1e293b');
+      trackGrad.addColorStop(0.5, '#0f172a');
+      trackGrad.addColorStop(1, '#1e1b4b');
+
+      ctx.beginPath();
+      ctx.moveTo(topLeft, horizonY);
+      ctx.lineTo(topRight, horizonY);
+      ctx.lineTo(botRight, h);
+      ctx.lineTo(botLeft, h);
+      ctx.closePath();
+      ctx.fillStyle = trackGrad;
+      ctx.fill();
+
+      // Glowing Track Side Rails
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = '#38bdf8';
+      ctx.stroke();
+
+      // Scrolling Horizontal Perspective Speed Ties
+      for (let i = 0; i < 12; i++) {
+        const z = ((i + state.trackScroll) / 12);
+        const p = projectTrack(0, z, w, h);
+        ctx.strokeStyle = `rgba(56, 189, 248, ${(0.08 + z * 0.22).toFixed(2)})`;
+        ctx.lineWidth = 1 + z * 2;
+        ctx.beginPath();
+        ctx.moveTo(w * 0.5 - p.roadHalf, p.y);
+        ctx.lineTo(w * 0.5 + p.roadHalf, p.y);
+        ctx.stroke();
+      }
+
+      // 3-Lane Divider Lines
+      [-0.5, 0.5].forEach(divOffset => {
+        ctx.beginPath();
+        ctx.moveTo(w * 0.5 + divOffset * (w * 0.12), horizonY);
+        ctx.lineTo(w * 0.5 + divOffset * (w * 0.586), h);
+        ctx.strokeStyle = 'rgba(250, 204, 21, 0.45)';
+        ctx.lineWidth = 2.5;
+        ctx.setLineDash([14, 12]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      });
+
+      // Highlight Currently Selected Lane Strip
+      const activeLaneOffset = state.currentLane - 1;
+      const pTop = projectTrack(activeLaneOffset, 0, w, h);
+      const pBot = projectTrack(activeLaneOffset, 1, w, h);
+      ctx.beginPath();
+      ctx.moveTo(pTop.x - pTop.laneWidth * 0.48, horizonY);
+      ctx.lineTo(pTop.x + pTop.laneWidth * 0.48, horizonY);
+      ctx.lineTo(pBot.x + pBot.laneWidth * 0.48, h);
+      ctx.lineTo(pBot.x - pBot.laneWidth * 0.48, h);
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(34, 211, 238, 0.12)';
+      ctx.fill();
+
+      // 4. Roadside Tropical Palm Pylons (Scrolling)
+      for (let i = 0; i < 6; i++) {
+        const z = (i + state.palmScroll) / 6;
+        const p = projectTrack(0, z, w, h);
+        const s = p.scale;
+        drawRoadsidePalm(w * 0.5 - p.roadHalf - 22 * s, p.y, s, -1);
+        drawRoadsidePalm(w * 0.5 + p.roadHalf + 22 * s, p.y, s, 1);
+      }
+
+      // 5. Low Beach Hurdles
+      state.hurdles.forEach(hr => {
+        if (hr.passed || hr.z > 1) return;
+        const p = projectTrack(hr.lane - 1, hr.z, w, h);
+        const hw = p.laneWidth * 0.68;
+        const hh = 20 * p.scale;
+        ctx.save();
+        roundRect(ctx, p.x - hw / 2, p.y - hh, hw, hh, 6 * p.scale);
+        ctx.fillStyle = '#f97316';
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#fef08a';
+        ctx.stroke();
+        ctx.restore();
+      });
+
+      // 6. Collectible Mensuration Gems
+      state.gems.forEach(g => {
+        if (g.collected || g.z > 1) return;
+        const p = projectTrack(g.lane - 1, g.z, w, h);
+        const r = 13 * p.scale;
+        const bob = Math.sin(timeSec * 6 + g.z * 10) * 4 * p.scale;
+        ctx.save();
+        ctx.translate(p.x, p.y - r - 6 * p.scale + bob);
+        ctx.shadowColor = '#facc15';
+        ctx.shadowBlur = 12;
+        ctx.beginPath();
+        ctx.moveTo(0, -r);
+        ctx.lineTo(r * 0.8, 0);
+        ctx.lineTo(0, r);
+        ctx.lineTo(-r * 0.8, 0);
+        ctx.closePath();
+        ctx.fillStyle = '#fde047';
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#ffffff';
+        ctx.stroke();
+        ctx.restore();
+      });
+
+      // 7. Approaching 3-Lane Mensuration Answer Gate
+      if (state.gate && !state.gate.resolved) {
+        drawAnswerGate(state.gate, w, h);
+      }
+
+      // 8. Hoverboard Surfer Character at Bottom
+      const surferProj = projectTrack(state.visualLane - 1, 0.91, w, h);
+      const leanAngle = (state.currentLane - state.visualLane) * 0.35;
+      drawHoverboardSurfer(surferProj.x, surferProj.y - state.jumpY, leanAngle, timeSec);
+
+      // 9. Smash Particles
+      state.particles.forEach(p => {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      });
+    }
+
+    function drawAnswerGate(gate, w, h) {
+      const z = gate.z;
+      const centerProj = projectTrack(0, z, w, h);
+      const gateHeight = 76 * centerProj.scale;
+
+      gate.options.forEach((opt, laneIdx) => {
+        const p = projectTrack(laneIdx - 1, z, w, h);
+        const portalW = p.laneWidth * 0.86;
+        const portalH = gateHeight;
+        const left = p.x - portalW / 2;
+        const top = p.y - portalH;
+
+        ctx.save();
+        ctx.shadowColor = opt.style.glow;
+        ctx.shadowBlur = 16 * p.scale;
+
+        // Portal Arch Frame
+        roundRect(ctx, left, top, portalW, portalH, 14 * p.scale);
+        ctx.fillStyle = opt.style.bg;
+        ctx.globalAlpha = 0.92;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+        ctx.lineWidth = Math.max(2, 3.5 * p.scale);
+        ctx.strokeStyle = opt.style.border;
+        ctx.stroke();
+
+        // Inner High-Contrast White Banner Pill for Formula Readability
+        const pillW = portalW * 0.88;
+        const pillH = portalH * 0.54;
+        roundRect(ctx, p.x - pillW / 2, top + portalH * 0.24, pillW, pillH, 9 * p.scale);
+        ctx.fillStyle = '#0f172a';
+        ctx.fill();
+
+        // Answer Text (Auto-fit font size)
+        ctx.shadowBlur = 0;
+        let fontSize = Math.max(10, Math.round(18 * p.scale));
+        ctx.font = `800 ${fontSize}px "JetBrains Mono", monospace`;
+        while (ctx.measureText(opt.text).width > pillW - 10 && fontSize > 8) {
+          fontSize--;
+          ctx.font = `800 ${fontSize}px "JetBrains Mono", monospace`;
+        }
+        ctx.fillStyle = '#fef08a';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(opt.text, p.x, top + portalH * 0.51);
+
+        ctx.restore();
+      });
+    }
+
+    function drawHoverboardSurfer(x, y, lean, timeSec) {
+      ctx.save();
+      ctx.translate(x, y);
+
+      // Ground Shadow
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.42)';
+      ctx.beginPath();
+      ctx.ellipse(0, 12 + state.jumpY * 0.4, 28, 8, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.rotate(lean);
+
+      // Hoverboard Neon Thruster Trail
+      const trailW = 46 + Math.sin(timeSec * 30) * 6;
+      const boardGrad = ctx.createLinearGradient(-trailW / 2, 0, trailW / 2, 0);
+      boardGrad.addColorStop(0, '#ec4899');
+      boardGrad.addColorStop(0.5, '#facc15');
+      boardGrad.addColorStop(1, '#22d3ee');
+
+      roundRect(ctx, -trailW / 2, -2, trailW, 11, 6);
+      ctx.fillStyle = boardGrad;
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = '#ffffff';
+      ctx.stroke();
+
+      // Surfer Legs
+      ctx.strokeStyle = '#1e293b';
+      ctx.lineWidth = 6;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-10, -2);
+      ctx.lineTo(-6, -22);
+      ctx.moveTo(10, -2);
+      ctx.lineTo(6, -22);
+      ctx.stroke();
+
+      // Vibrant Hoodie Torso
+      roundRect(ctx, -13, -48, 26, 28, 9);
+      ctx.fillStyle = state.boostTimer > 0 ? '#facc15' : '#06b6d4';
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = '#ffffff';
+      ctx.stroke();
+
+      // Surfer Head & Visor
+      ctx.beginPath();
+      ctx.arc(0, -58, 11, 0, Math.PI * 2);
+      ctx.fillStyle = '#fde68a';
+      ctx.fill();
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Cool Neon Sunglasses / Cap
+      roundRect(ctx, -10, -61, 20, 6, 3);
+      ctx.fillStyle = '#ec4899';
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    function drawRoadsidePalm(x, y, scale, dir) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(scale, scale);
+      // Trunk
+      ctx.strokeStyle = '#92400e';
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.quadraticCurveTo(dir * 8, -28, dir * 4, -55);
+      ctx.stroke();
+      // Leaves
+      ctx.fillStyle = '#10b981';
+      [-0.8, -0.2, 0.4, 1.0].forEach(ang => {
+        ctx.save();
+        ctx.translate(dir * 4, -55);
+        ctx.rotate(ang);
+        ctx.beginPath();
+        ctx.ellipse(14, 0, 16, 5, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      });
+      ctx.restore();
+    }
+
+    function spawnBurst(x, y, baseColor, count = 24) {
+      const palette = [baseColor, '#facc15', '#38bdf8', '#f472b6', '#ffffff'];
+      for (let i = 0; i < count; i++) {
+        const a = Math.random() * Math.PI * 2;
+        const spd = Math.random() * 5 + 1.5;
+        state.particles.push({
+          x,
+          y,
+          vx: Math.cos(a) * spd,
+          vy: Math.sin(a) * spd - 2,
+          size: Math.random() * 4.5 + 2,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          life: 1.0
+        });
+      }
+    }
+
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    // --- Canvas Click & Swipe Controls ---
+    let touchStartX = 0;
+    let touchStartY = 0;
+
+    canvas.addEventListener('click', (e) => {
+      if (state.paused || state.modalOpen) return;
+      const rect = canvas.getBoundingClientRect();
+      const relX = (e.clientX - rect.left) / rect.width;
+      if (relX < 0.36) {
+        state.currentLane = 0;
+        SurfAudio.whoosh();
+      } else if (relX > 0.64) {
+        state.currentLane = 2;
+        SurfAudio.whoosh();
+      } else {
+        if (state.currentLane === 1) triggerJump();
+        else {
+          state.currentLane = 1;
+          SurfAudio.whoosh();
+        }
+      }
+    });
+
+    canvas.addEventListener('touchstart', (e) => {
+      const t = e.touches[0];
+      touchStartX = t.clientX;
+      touchStartY = t.clientY;
+    }, { passive: true });
+
+    canvas.addEventListener('touchend', (e) => {
+      if (state.paused || state.modalOpen) return;
+      const t = e.changedTouches[0];
+      const dx = t.clientX - touchStartX;
+      const dy = t.clientY - touchStartY;
+      if (Math.abs(dx) > 28 && Math.abs(dx) > Math.abs(dy)) {
+        if (dx < 0) steerLeft();
+        else steerRight();
+      } else if (dy < -28) {
+        triggerJump();
+      }
+    }, { passive: true });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') steerLeft();
+      if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') steerRight();
+      if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W' || e.code === 'Space') {
+        if (document.activeElement.tagName !== 'BUTTON') {
+          e.preventDefault();
+          triggerJump();
+        }
+      }
+    });
+
+    // --- HUD & Modals Management ---
+    function setSurfSpeed(presetKey) {
+      const cfg = SPEED_PRESETS[presetKey];
+      if (!cfg) return;
+      state.speedPreset = presetKey;
+      state.baseSpeed = cfg.speed;
+      document.getElementById('speedTimeHint').textContent = cfg.label;
+
+      ['relaxed', 'normal', 'fast'].forEach(key => {
+        const btn = document.getElementById(`spdBtn_${key}`);
+        if (!btn) return;
+        if (key === presetKey) {
+          btn.className = 'px-1.5 py-1 rounded-lg text-[11px] font-extrabold bg-emerald-400 text-slate-950 shadow transition';
+        } else {
+          btn.className = 'px-1.5 py-1 rounded-lg text-[11px] font-extrabold bg-slate-800 text-cyan-200 hover:bg-slate-700 transition';
+        }
+      });
+      SurfAudio.whoosh();
+    }
+
+    function updateHUD() {
+      document.getElementById('hudScore').textContent = state.score;
+      document.getElementById('hudCombo').textContent = `Combo x${state.combo}`;
+      document.getElementById('hudShields').textContent =
+        '🛡️'.repeat(state.shields) + '🖤'.repeat(3 - state.shields);
+    }
+
+    function switchZone(zoneNum) {
+      loadZone(zoneNum);
+    }
+
+    function togglePauseStudy() {
+      if (state.modalOpen && !state.paused) return;
+      state.paused = !state.paused;
+      const overlay = document.getElementById('pauseOverlay');
+      if (state.paused) {
+        overlay.classList.remove('hidden');
+        document.getElementById('pauseIcon').textContent = '▶️';
+        document.getElementById('pauseLabel').textContent = 'Resume';
+      } else {
+        overlay.classList.add('hidden');
+        document.getElementById('pauseIcon').textContent = '⏸️';
+        document.getElementById('pauseLabel').textContent = 'Pause & Study';
+      }
+    }
+
+    function toggleMute() {
+      const m = SurfAudio.toggleMute();
+      document.getElementById('muteBtn').textContent = m ? '🔇' : '🔊';
+    }
+
+    function openFormulaModal() {
+      state.paused = true;
+      document.getElementById('formulaModal').classList.remove('hidden');
+    }
+
+    function closeFormulaModal() {
+      document.getElementById('formulaModal').classList.add('hidden');
+      if (document.getElementById('pauseOverlay').classList.contains('hidden')) {
+        state.paused = false;
+      }
+    }
+
+    function openCertificateModal(won) {
+      state.modalOpen = true;
+      const acc = state.totalGatesAttempted > 0
+        ? Math.round((state.correctGates / state.totalGatesAttempted) * 100)
+        : 100;
+
+      document.getElementById('certEmoji').textContent = won ? '🏆' : '🏄‍♂️';
+      document.getElementById('certTitle').textContent = won
+        ? 'Mensuration Surf Champion!'
+        : 'Shields Recharging — Great Effort!';
+      document.getElementById('certSubtitle').textContent = won
+        ? 'Incredible mastery of Tamil Nadu Class 10 Mensuration!'
+        : 'Review the Formula Sheet and surf back onto the track!';
+      document.getElementById('certScore').textContent = state.score;
+      document.getElementById('certAccuracy').textContent = `${acc}%`;
+      document.getElementById('certMaxCombo').textContent = `x${state.maxCombo}`;
+      document.getElementById('certificateModal').classList.remove('hidden');
+    }
+
+    function closeCertAndRestart() {
+      document.getElementById('certificateModal').classList.add('hidden');
+      restartExpedition();
+    }
+
+    function restartExpedition() {
+      state.score = 0;
+      state.combo = 1;
+      state.maxCombo = 1;
+      state.shields = 3;
+      state.totalGatesAttempted = 0;
+      state.correctGates = 0;
+      state.currentLane = 1;
+      state.visualLane = 1;
+      state.paused = false;
+      state.modalOpen = false;
+      document.getElementById('pauseOverlay').classList.add('hidden');
+      document.getElementById('breakdownOverlay').classList.add('hidden');
+      loadZone(1);
+    }
+
+    // --- Boot Game on Window Load ---
+    window.addEventListener('resize', resizeCanvas);
+    window.onload = function () {
+      resizeCanvas();
+      loadZone(1);
+      requestAnimationFrame(loop);
+    };
+  </script>
+</body>
+</html>
