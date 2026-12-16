@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ta"><head><meta charset="utf-8"><title>அணிகளின் பெருக்கல் – Multiplication of Matrices</title>
+<meta name="claude:search" content="Class 10 Tamil Nadu maths interactive blackboard lesson on multiplication of matrices, properties, Examples 3.67 to 3.73 and Exercise 3.19, in Tamil and English with voice-over and a quiz. Colourful teacher-style board.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fff3d6;--fg:#222;--card:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1c1c30;--fg:#f2f2f2;--card:#2b2b45}}
+:root[data-theme=dark]{--bg:#1c1c30;--fg:#f2f2f2;--card:#2b2b45}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;font-family:system-ui,'Noto Sans Tamil',sans-serif;background:var(--bg);color:var(--fg);padding:8px;max-width:900px;margin:auto}
+h1{text-align:center;color:#d6336c;font-size:1.3rem;margin:6px}.sub{text-align:center;margin:2px;font-size:.85rem}
+.mq{overflow:hidden;white-space:nowrap;background:#6741d9;color:#fff;border-radius:8px;padding:6px}
+.mq span{display:inline-block;padding-left:100%;animation:m 50s linear infinite}@keyframes m{to{transform:translateX(-100%)}}
+button{font:inherit;border:0;border-radius:18px;padding:6px 12px;margin:3px;color:#fff;cursor:pointer;background:#1c7ed6}
+.bar,.tabs,.ctl{display:flex;flex-wrap:wrap;justify-content:center}.tabs button{font-size:.8rem;padding:5px 9px}.tabs .on{outline:3px solid #fab005}
+.board{background:#1f4d3a;color:#f8f5dc;border:8px solid #8d5a2b;border-radius:10px;padding:10px;margin:8px 0;min-height:260px;font-family:'Comic Sans MS','Segoe Print',system-ui,sans-serif}
+.tch{color:#ffd43b;font-size:.9rem;border-bottom:1px dashed #8fbc8f;margin-bottom:6px}
+.st{margin:8px 0;padding-bottom:6px;border-bottom:1px dotted #5f8f76}.st p{margin:4px 0;line-height:1.5}.now{animation:f .8s}@keyframes f{from{opacity:0;transform:translateY(8px)}}
+.eq{display:flex;align-items:center;flex-wrap:wrap;gap:6px;overflow-x:auto;font-size:1.05rem;color:#fff59d}
+table.m{border-collapse:collapse;border-left:2px solid #ffd43b;border-right:2px solid #ffd43b;border-radius:8px}table.m td{padding:2px 7px;text-align:center;white-space:nowrap}
+.card{background:var(--card);border-radius:10px;padding:10px;margin:8px 0}.o{display:block;width:100%;text-align:left;background:#7048e8;margin:4px 0}
+footer{text-align:center;font-size:.8rem;margin:12px 0;font-weight:bold;color:#d6336c}
+</style></head><body>
+<div class="mq"><span>கு.சங்கர், பட்டதாரி ஆசிரியர், அ.மே.நி.பள்ளி கணியம்பாடி, வேலூர் மாவட்டம் &nbsp;•&nbsp; K.SANKAR BT.ASSISTANT GHSS KANIYAMBADI VELLORE DIST</span></div>
+<h1>🧮 அணிகளின் பெருக்கல் • Multiplication of Matrices</h1>
+<p class="sub">10ஆம் வகுப்பு கணிதம் • பக்கம் 149–153 • 10th Std Maths</p>
+<div class="bar"><button id="lg" style="background:#e8590c">தமிழ் ⇄ English</button><button id="vo" style="background:#2f9e44">🔊 குரல் / Voice ON</button><button id="au" style="background:#d6336c">▶ தானியங்கி / Auto</button></div>
+<div id="tabs" class="tabs"></div>
+<div class="board"><div class="tch">👨‍🏫 <span id="ti"></span></div><div id="b"></div></div>
+<div class="ctl"><button id="pv">◀</button><b id="cnt" style="align-self:center"></b><button id="nx">▶ அடுத்து / Next</button></div>
+<div class="card"><h3 id="qh"></h3><div id="qz"></div></div>
+<footer>கு.சங்கர், பட்டதாரி ஆசிரியர், அ.மே.நி.பள்ளி கணியம்பாடி, வேலூர் மாவட்டம்<br>K.SANKAR BT.ASSISTANT GHSS KANIYAMBADI VELLORE DIST</footer>
+<script>
+const mul=(A,B)=>A.map(r=>B[0].map((_,j)=>r.reduce((s,x,k)=>s+x*B[k][j],0)));
+const Tr=A=>A[0].map((_,j)=>A.map(r=>r[j]));
+const ad=(A,B,s=1)=>A.map((r,i)=>r.map((x,j)=>x+s*B[i][j]));
+const sc=(A,k)=>A.map(r=>r.map(x=>x*k));
+const p=x=>x<0?'('+x+')':x;
+const ex=(A,B)=>A.map(r=>B[0].map((_,j)=>r.map((x,k)=>p(x)+'×'+p(B[k][j])).join(' + ')));
+const M=A=>'<table class="m">'+A.map(r=>'<tr>'+r.map(x=>'<td>'+String(x).replace(/(^|[^a-z])-/g,'$1−')+'</td>').join('')+'</tr>').join('')+'</table>';
+const q=(...a)=>'<div class="eq">'+a.map(x=>/^<t/.test(x)?x:'<span>'+x+'</span>').join('')+'</div>';
+const eq=(A,B)=>JSON.stringify(A)==JSON.stringify(B);
+const S=(t,e,h)=>({t,e,h:h||''});
+const I2=[[1,0],[0,1]],Z2=[[0,0],[0,0]];
+function mS(a,b,A,B){const R=mul(A,B),r=A.length,c=A[0].length,d=B[0].length;return{R,s:[
+S(`${a} = ${r}×${c}, ${b} = ${c}×${d}. ${a}-இன் நிரல்கள் (${c}) = ${b}-இன் நிரைகள் (${c}). எனவே ${a}${b} வரையறுக்கப்படும்; வரிசை ${r}×${d}.`,`${a} is ${r}×${c} and ${b} is ${c}×${d}. Columns of ${a} (${c}) = rows of ${b} (${c}), so the product is defined; its order is ${r}×${d}.`),
+S(`${a}-இன் ஒவ்வொரு நிரையையும் ${b}-இன் நிரலுடன் பெருக்கிக் கூட்டுக.`,`Multiply each row of ${a} with each column of ${b}, then add.`,q(a+b+' =',M(A),'×',M(B),'=',M(ex(A,B)))),
+S('கூட்டினால்:','Adding:',q(a+b+' =',M(R)))]}}
+const nonComm=(A,B)=>{const a=mS('A','B',A,B),b=mS('B','A',B,A);return[S('முதலில் AB காண்போம்.','First find AB.'),...a.s,S('இப்போது BA காண்போம்.','Now find BA.'),...b.s,eq(a.R,b.R)?S('AB = BA. எனவே பரிமாற்றுப் பண்பு நிறைவேறுகிறது.','AB = BA. So the commutative property holds here.',q('AB =',M(a.R),' = BA')):S('எனவே AB ≠ BA.','Therefore AB ≠ BA.',q('AB =',M(a.R),'≠',M(b.R),'= BA'))]};
+const assoc=(A,B,C)=>{const a=mS('A','B',A,B),b=mS('AB','C',a.R,C),c=mS('B','C',B,C),d=mS('A','BC',A,c.R);return[S('இடப்பக்கம் LHS = (AB)C. முதலில் AB.','LHS = (AB)C. First AB.'),...a.s,...b.s,S('வலப்பக்கம் RHS = A(BC). முதலில் BC.','RHS = A(BC). First BC.'),...c.s,...d.s,S('LHS, RHS சமம். (AB)C = A(BC). நிரூபிக்கப்பட்டது.','LHS = RHS. (AB)C = A(BC). Hence proved.',q('(AB)C =',M(b.R),' = A(BC) =',M(d.R)))]};
+const distR=(A,B,C)=>{const s=ad(B,C),a=mS('A','(B+C)',A,s),b=mS('A','B',A,B),c=mS('A','C',A,C),t=ad(b.R,c.R);return[S('LHS = A(B+C). முதலில் B + C.','LHS = A(B+C). First B + C.',q('B + C =',M(B),'+',M(C),'=',M(s))),...a.s,S('RHS = AB + AC. முதலில் AB, AC.','RHS = AB + AC. First AB and AC.'),...b.s,...c.s,S('இரண்டையும் கூட்டுக.','Add the two.',q('AB + AC =',M(b.R),'+',M(c.R),'=',M(t))),S('A(B+C) = AB + AC. நிரூபிக்கப்பட்டது.','A(B+C) = AB + AC. Hence proved.')]};
+const distL=(A,B,C)=>{const d=ad(A,B,-1),a=mS('(A−B)','C',d,C),b=mS('A','C',A,C),c=mS('B','C',B,C),t=ad(b.R,c.R,-1);return[S('LHS = (A−B)C. முதலில் A − B.','LHS = (A−B)C. First A − B.',q('A − B =',M(d))),...a.s,S('RHS = AC − BC.','RHS = AC − BC.'),...b.s,...c.s,S('கழிக்க.','Subtract.',q('AC − BC =',M(t))),S('LHS = RHS. நிரூபிக்கப்பட்டது.','LHS = RHS. Hence proved.')]};
+const transp=(A,B)=>{const a=mS('A','B',A,B),Bt=Tr(B),At=Tr(A),c=mS('Bᵀ','Aᵀ',Bt,At);return[S('LHS = (AB)ᵀ. முதலில் AB.','LHS = (AB)ᵀ. First AB.'),...a.s,S('நிரைகளை நிரல்களாக மாற்றினால் (AB)ᵀ கிடைக்கும்.','Writing rows as columns gives (AB)ᵀ.',q('(AB)ᵀ =',M(Tr(a.R)),'…(1)')),S('RHS = BᵀAᵀ. முதலில் Bᵀ, Aᵀ.','RHS = BᵀAᵀ. First Bᵀ and Aᵀ.',q('Bᵀ =',M(Bt),'  Aᵀ =',M(At))),...c.s,S('(1), (2) இலிருந்து (AB)ᵀ = BᵀAᵀ. நிரூபிக்கப்பட்டது.','From (1) and (2), (AB)ᵀ = BᵀAᵀ. Hence proved.')]};
+const sq=A=>{const a=mS('A','A',A,A);return[...a.s,S(eq(a.R,I2)?'A² = I. சரிபார்க்கப்பட்டது.':'A² காணப்பட்டது.',eq(a.R,I2)?'A² = I. Verified.':'A² found.')]};
+const T=[
+{n:'விதி Rule',f:()=>[S('இரு அணிகளைப் பெருக்க, முதல் அணியின் நிரல்களின் எண்ணிக்கை, இரண்டாம் அணியின் நிரைகளின் எண்ணிக்கைக்குச் சமம் ஆக வேண்டும்.','To multiply two matrices, the number of columns of the first must equal the number of rows of the second.',q('(m×n) × (n×p) → (m×p)')),S('முதல் அணியின் நிரையை, இரண்டாம் அணியின் நிரலுடன் பெருக்கிக் கூட்டுக.','Multiply a row of the first matrix by a column of the second, and add.',q(M([['a','b'],['c','d'],['e','f']]),'×',M([['g','h','i'],['k','l','m']]),'=',M([['ag+bk','ah+bl','ai+bm'],['cg+dk','ch+dl','ci+dm'],['eg+fk','eh+fl','ei+fm']]))),S('இங்கு (3×2) × (2×3) = (3×3).','Here (3×2) × (2×3) = (3×3).')]},
+{n:'பண்புகள் Properties',f:()=>{const a=mS('A','B',[[1,-1],[-1,1]],[[1,1],[1,1]]);return[S('(a) அணிப் பெருக்கல் பொதுவாகப் பரிமாற்றுப் பண்பு உடையதல்ல: பொதுவாக AB ≠ BA.','(a) Matrix multiplication is not commutative in general: AB ≠ BA.'),S('(b) கூட்டலின் மீது பங்கீட்டுப் பண்பு: A(B+C) = AB + AC; (A+B)C = AC + BC.','(b) Distributive over addition: A(B+C) = AB + AC; (A+B)C = AC + BC.'),S('(c) எப்போதும் சேர்ப்புப் பண்பு: (AB)C = A(BC).','(c) Always associative: (AB)C = A(BC).'),S('(d) அலகு அணி: AI = IA = A.','(d) Unit matrix: AI = IA = A.'),S('குறிப்பு: xy = 0 எனில் x = 0 அல்லது y = 0. ஆனால் அணிகளில் AB = 0 எனில் A = 0 அல்லது B = 0 என்பது அவசியமில்லை. எடுத்துக்காட்டு:','Note: for numbers xy = 0 means x = 0 or y = 0. But for matrices AB = 0 does not mean A = 0 or B = 0. Illustration:'),...a.s,S('A ≠ 0, B ≠ 0 ஆனால் AB = 0.','A ≠ 0, B ≠ 0 but AB = 0.')]}},
+{n:'Ex 3.67',f:()=>{const a=mS('A','B',[[1,2,0],[3,1,5]],[[8,3,1],[2,4,1],[5,3,1]]);return[S('A = 2×3, B = 3×3. AB காண்க.','A is 2×3, B is 3×3. Find AB.'),...a.s]}},
+{n:'Ex 3.68',f:()=>[S('A, B இரண்டும் 2×2. AB, BA காண்க; AB = BA எனச் சரிபார்க்க.','A and B are both 2×2. Find AB and BA; verify AB = BA.'),...nonComm([[2,1],[1,3]],[[2,0],[1,3]])]},
+{n:'Ex 3.69',f:()=>{const r2='√2';return[S('A, B இரண்டும் 2×2. AB = BA எனக் காட்டுக.','A and B are both 2×2. Show AB = BA.'),
+S('LHS = AB','LHS = AB',q('AB =',M([[2,'−2'+r2],[r2,2]]),'×',M([[2,'2'+r2],['−'+r2,2]]),'=',M([['4+4','4'+r2+'−4'+r2],['2'+r2+'−2'+r2,'4+4']]),'=',M([[8,0],[0,8]]))),
+S('RHS = BA','RHS = BA',q('BA =',M([[2,'2'+r2],['−'+r2,2]]),'×',M([[2,'−2'+r2],[r2,2]]),'=',M([['4+4','−4'+r2+'+4'+r2],['−2'+r2+'+2'+r2,'4+4']]),'=',M([[8,0],[0,8]]))),
+S('LHS = RHS, அதாவது AB = BA.','Hence LHS = RHS, i.e. AB = BA.')]}},
+{n:'Ex 3.70',f:()=>[S('2×2 அணி × 2×1 அணி = 2×1 அணி.','(2×2) × (2×1) = (2×1).',q(M([[2,1],[1,2]]),'×',M([['x'],['y']]),'=',M([[4],[5]]))),S('பெருக்கினால்:','By multiplication:',q(M([['2x + y'],['x + 2y']]),'=',M([[4],[5]]))),S('சமன்பாடுகள்: 2x + y = 4 …(1); x + 2y = 5 …(2)','Equations: 2x + y = 4 …(1); x + 2y = 5 …(2)'),S('(2)-ஐ 2ஆல் பெருக்கி (1)-இலிருந்து கழிக்க: 2x + 4y = 10; பின் −3y = −6, ஆகவே y = 2.','Multiply (2) by 2: 2x + 4y = 10. Subtract from (1): −3y = −6, so y = 2.'),S('y = 2 ஐ (1)-இல் பிரதியிட: 2x + 2 = 4 ⇒ x = 1.','Put y = 2 in (1): 2x + 2 = 4 ⇒ x = 1.'),S('விடை: x = 1, y = 2.','Answer: x = 1, y = 2.')]},
+{n:'Ex 3.71',f:()=>[S('A = (1 −1 2), B = 3×2, C = 2×2. (AB)C = A(BC) எனக் காட்டுக.','A = (1 −1 2), B is 3×2, C is 2×2. Show (AB)C = A(BC).'),...assoc([[1,-1,2]],[[1,-1],[2,1],[1,3]],[[1,2],[2,-1]])]},
+{n:'Ex 3.72',f:()=>[S('A(B+C) = AB + AC எனச் சரிபார்க்க.','Verify A(B+C) = AB + AC.'),...distR([[1,1],[-1,3]],[[1,2],[-4,2]],[[-7,6],[3,2]])]},
+{n:'Ex 3.73',f:()=>[S('(AB)ᵀ = BᵀAᵀ எனக் காட்டுக. A = 2×3, B = 3×2.','Show (AB)ᵀ = BᵀAᵀ. A is 2×3, B is 3×2.'),...transp([[1,2,1],[2,-1,1]],[[2,-1],[-1,4],[0,2]])]},
+{n:'Q1',f:()=>[[3,3,3,3],[4,3,3,2],[4,2,2,2],[4,5,5,1],[1,1,1,3]].map((x,i)=>S(`(${['i','ii','iii','iv','v'][i]}) A = ${x[0]}×${x[1]}, B = ${x[2]}×${x[3]}. நிரல் ${x[1]} = நிரை ${x[2]}. AB-இன் வரிசை ${x[0]}×${x[3]}.`,`(${['i','ii','iii','iv','v'][i]}) A is ${x[0]}×${x[1]}, B is ${x[2]}×${x[3]}. Columns ${x[1]} = rows ${x[2]}. Order of AB = ${x[0]}×${x[3]}.`))},
+{n:'Q2',f:()=>[S('A = p×q, B = q×r. A-இன் நிரல் q = B-இன் நிரை q. எனவே AB வரிசை p×r.','A is p×q, B is q×r. Columns of A (q) = rows of B (q). So AB has order p×r.'),S('BA: B-இன் நிரல் r, A-இன் நிரை p. r = p எனில் மட்டுமே BA உண்டு; அதன் வரிசை q×q. இல்லையெனில் BA வரையறுக்கப்படாது.','BA: columns of B = r, rows of A = p. BA exists only if r = p, and then its order is q×q. Otherwise BA is not defined.')]},
+{n:'Q3',f:()=>[S('A = a×(a+3), B = b×(17−b).','A is a×(a+3), B is b×(17−b).'),S('AB உண்டு: A-இன் நிரல் = B-இன் நிரை ⇒ a + 3 = b …(1)','AB exists: columns of A = rows of B ⇒ a + 3 = b …(1)'),S('BA உண்டு: B-இன் நிரல் = A-இன் நிரை ⇒ 17 − b = a ⇒ a + b = 17 …(2)','BA exists: columns of B = rows of A ⇒ 17 − b = a ⇒ a + b = 17 …(2)'),S('(1)-ஐ (2)-இல் பிரதியிட: 2a + 3 = 17 ⇒ a = 7, b = 10.','Put (1) in (2): 2a + 3 = 17 ⇒ a = 7, b = 10.'),S('சரிபார்ப்பு: A = 7×10, B = 10×7. AB = 7×7, BA = 10×10 ✓','Check: A is 7×10, B is 10×7. AB is 7×7, BA is 10×10 ✓')]},
+{n:'Q4',f:()=>nonComm([[2,5],[4,3]],[[1,-3],[2,5]])},
+{n:'Q5',f:()=>distR([[1,3],[5,-1]],[[1,-1,2],[3,5,2]],[[1,3,2],[-4,1,3]])},
+{n:'Q6',f:()=>[S('AB = BA எனக் காட்டுக.','Show AB = BA.'),...nonComm([[1,2],[3,1]],[[1,-2],[-3,1]])]},
+{n:'Q7(i)',f:()=>assoc([[1,2],[1,3]],[[4,0],[1,5]],[[2,0],[1,2]])},
+{n:'Q7(ii)',f:()=>distL([[1,2],[1,3]],[[4,0],[1,5]],[[2,0],[1,2]])},
+{n:'Q7(iii)',f:()=>{const A=[[1,2],[1,3]],B=[[4,0],[1,5]],d=ad(A,B,-1);return[S('LHS = (A−B)ᵀ','LHS = (A−B)ᵀ',q('A − B =',M(d),'⇒ (A−B)ᵀ =',M(Tr(d)))),S('RHS = Aᵀ − Bᵀ','RHS = Aᵀ − Bᵀ',q(M(Tr(A)),'−',M(Tr(B)),'=',M(ad(Tr(A),Tr(B),-1)))),S('LHS = RHS. நிரூபிக்கப்பட்டது.','LHS = RHS. Hence proved.')]}},
+{n:'Q8',f:()=>{const c='cos²θ',s='sin²θ';return[S('A = cosθ·I, B = sinθ·I (2×2).','A = cosθ·I, B = sinθ·I (2×2).'),S('A² = A × A',' A² = A × A',q('A² =',M([['cosθ',0],[0,'cosθ']]),'×',M([['cosθ',0],[0,'cosθ']]),'=',M([[c,0],[0,c]]))),S('B² = B × B','B² = B × B',q('B² =',M([[s,0],[0,s]]))),S('இரண்டையும் கூட்டுக; cos²θ + sin²θ = 1.','Add; cos²θ + sin²θ = 1.',q('A² + B² =',M([[c+' + '+s,0],[0,c+' + '+s]]),'=',M(I2),'= I')),S('நிரூபிக்கப்பட்டது.','Hence proved.')]}},
+{n:'Q9',f:()=>[S('A-இன் நிரைமாற்று Aᵀ காண்போம்.','First write Aᵀ (rows as columns).',q('A =',M([['cosθ','sinθ'],['−sinθ','cosθ']]),' Aᵀ =',M([['cosθ','−sinθ'],['sinθ','cosθ']]))),S('AAᵀ காண்க.','Now AAᵀ.',q('AAᵀ =',M([['cos²θ + sin²θ','−cosθsinθ + sinθcosθ'],['−sinθcosθ + cosθsinθ','sin²θ + cos²θ']]),'=',M(I2))),S('cos²θ + sin²θ = 1. ஆகவே AAᵀ = I.','cos²θ + sin²θ = 1. Hence AAᵀ = I.')]},
+{n:'Q10',f:()=>[S('A = (5 −4; 6 −5). A² = I எனச் சரிபார்க்க.','A = (5 −4; 6 −5). Verify A² = I.'),...sq([[5,-4],[6,-5]])]},
+{n:'Q11',f:()=>[S('A = (a b; c d). A² காண்போம்.','A = (a b; c d). Find A².',q('A² =',M([['a²+bc','ab+bd'],['ac+cd','bc+d²']]))),S('(a+d)A காண்போம்.','Find (a+d)A.',q('(a+d)A =',M([['a²+ad','ab+bd'],['ac+cd','ad+d²']]))),S('கழிக்க:','Subtract:',q('A² − (a+d)A =',M([['bc−ad','0'],['0','bc−ad']]),'= (bc−ad)I₂')),S('நிரூபிக்கப்பட்டது.','Hence proved.')]},
+{n:'Q12',f:()=>[S('(AB)ᵀ = BᵀAᵀ எனச் சரிபார்க்க. A = 2×3, B = 3×2.','Verify (AB)ᵀ = BᵀAᵀ. A is 2×3, B is 3×2.'),...transp([[5,2,9],[1,2,8]],[[1,7],[1,2],[5,-1]])]},
+{n:'Q13',f:()=>{const A=[[3,1],[-1,2]],a=mS('A','A',A,A),f=sc(A,5),r=ad(ad(a.R,f,-1),[[7,0],[0,7]]);return[S('A² − 5A + 7I₂ = 0 எனக் காட்டுக. முதலில் A².','Show A² − 5A + 7I₂ = 0. First A².'),...a.s,S('5A, 7I₂ காண்போம்.','Now 5A and 7I₂.',q('5A =',M(f),' 7I₂ =',M([[7,0],[0,7]]))),S('A² − 5A + 7I₂','A² − 5A + 7I₂',q(M(a.R),'−',M(f),'+',M([[7,0],[0,7]]),'=',M(r))),S(eq(r,Z2)?'விடை பூச்சிய அணி. நிரூபிக்கப்பட்டது.':'','The result is the zero matrix. Hence proved.')]}}
+];
+const $=s=>document.querySelector(s);let L='ta',V=true,AU=false,cur=[],idx=0,ti=0,tm;
+$('#tabs').innerHTML=T.map((t,i)=>`<button style="background:hsl(${i*47%360},60%,40%)" data-i="${i}">${t.n}</button>`).join('');
+$('#tabs').onclick=e=>{if(e.target.dataset.i!=null)load(+e.target.dataset.i)};
+function say(s){if(!V||!window.speechSynthesis)return;speechSynthesis.cancel();const ta=L=='ta',u=new SpeechSynthesisUtterance((ta?s.t:s.e).replace(/×/g,ta?' பெருக்கல் ':' times ').replace(/=/g,ta?' சமம் ':' equals ').replace(/−/g,' minus ').replace(/\.\s/g,'. , , '));u.lang=ta?'ta-IN':'en-IN';u.rate=.7;u.pitch=.8;const v=speechSynthesis.getVoices().filter(x=>x.lang.startsWith(ta?'ta':'en'));u.voice=v.find(x=>/male|ravi|hemant|rishi|valluvar/i.test(x.name)&&!/female/i.test(x.name))||v[0]||null;u.onend=()=>{if(AU)tm=setTimeout(nx,1800)};speechSynthesis.speak(u)}
+function show(sp){clearTimeout(tm);const s=cur[idx];$('#b').innerHTML=cur.slice(0,idx+1).map((x,i)=>`<div class="st${i==idx?' now':''}"><p>${L=='ta'?x.t:x.e}</p>${x.h}</div>`).join('');$('#cnt').textContent=(idx+1)+' / '+cur.length;$('#ti').textContent=(L=='ta'?'ஆசிரியர் விளக்குகிறார் – ':'Teacher explains – ')+T[ti].n;$('#b').lastChild.scrollIntoView({block:'nearest',behavior:'smooth'});if(sp){say(s);if(AU&&!V)tm=setTimeout(nx,7000)}}
+function load(i){ti=i;cur=T[i].f();idx=0;document.querySelectorAll('#tabs button').forEach((b,j)=>b.classList.toggle('on',j==i));show(true)}
+function nx(){if(idx<cur.length-1){idx++;show(true)}else AU=false}
+$('#nx').onclick=nx;$('#pv').onclick=()=>{if(idx>0){idx--;show(true)}};
+$('#lg').onclick=()=>{L=L=='ta'?'en':'ta';show(true);quiz()};
+$('#vo').onclick=()=>{V=!V;speechSynthesis.cancel();$('#vo').textContent=V?'🔊 குரல் / Voice ON':'🔇 குரல் / Voice OFF'};
+$('#au').onclick=()=>{AU=!AU;$('#au').textContent=AU?'⏸ நிறுத்து / Stop':'▶ தானியங்கி / Auto';if(AU)show(true);else{clearTimeout(tm);speechSynthesis.cancel()}};
+const Q=[{t:'A = 3×2, B = 2×4 எனில் AB-இன் வரிசை?',e:'If A is 3×2 and B is 2×4, the order of AB is?',o:['3×4','2×2','4×3','2×4'],a:0},
+{t:'A = 2×3, B = 2×3 எனில் AB?',e:'If A is 2×3 and B is 2×3, then AB is?',o:['2×3','3×3','வரையறுக்கப்படவில்லை / Not defined','2×2'],a:2},
+{t:'A சதுர அணி, I அதே வரிசை அலகு அணி எனில் AI = ?',e:'A is a square matrix and I the unit matrix of same order. AI = ?',o:['0','I','A','A²'],a:2},
+{t:'A = (2 1; 1 3), B = (2 0; 1 3) எனில் AB-இன் முதல் நிரை?',e:'For A = (2 1; 1 3), B = (2 0; 1 3), the first row of AB is?',o:['(5, 3)','(4, 2)','(5, 9)','(4, 3)'],a:0},
+{t:'அணிப் பெருக்கல் எப்போதும்...',e:'Matrix multiplication is always...',o:['பரிமாற்று / Commutative','சேர்ப்பு / Associative','AB=0 ⇒ A=0 or B=0','BA defined'],a:1}];
+let qi=0,qs=0;
+function quiz(){$('#qh').textContent=L=='ta'?'📝 வினாடி வினா (5 கேள்விகள்)':'📝 Quiz (5 questions)';if(qi>=Q.length){$('#qz').innerHTML=`<b>${L=='ta'?'மதிப்பெண்':'Score'}: ${qs} / 5</b> <button onclick="qi=0;qs=0;quiz()">↻</button>`;return}const x=Q[qi];$('#qz').innerHTML=`<p><b>${qi+1}. ${L=='ta'?x.t:x.e}</b></p>`+x.o.map((o,i)=>`<button class="o" data-i="${i}">${o}</button>`).join('')+'<p id="qr"></p>'}
+$('#qz').onclick=e=>{const i=e.target.dataset.i;if(i==null)return;const x=Q[qi],ok=+i==x.a;if(ok)qs++;e.target.style.background=ok?'#2f9e44':'#e03131';$('#qr').innerHTML=(ok?'✅ சரி! Correct!':'❌ சரியான விடை / Correct: '+x.o[x.a])+' <button onclick="qi++;quiz()">▶</button>';document.querySelectorAll('.o').forEach(b=>b.disabled=true)};
+quiz();load(0);speechSynthesis&&speechSynthesis.cancel();
+</script></body></html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Square Root of a Polynomial – Division Method</title>
+<meta name="claude:search" content="Bilingual (Tamil and English) Class 10 algebra study page on finding the square root of a polynomial by the long division method. Includes animated step-by-step division simulator, a perfect-square builder, Examples 3.21 and 3.22 and all Exercise 3.8 problems solved, with slow marquee and cheerful music.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#e8f7ff;--card:#fff;--ink:#1d1b4a;--p:#6a1b9a;--a:#ff6f00;--g:#00897b;--r:#d81b60;--b:#1565c0;--hl:#fff3b0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14213d;--card:#25305a;--ink:#fff7d6;--p:#e1a8ff;--a:#ffb74d;--g:#4db6ac;--r:#ff80ab;--b:#82b1ff;--hl:#4a3d00;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14213d;--card:#25305a;--ink:#fff7d6;--p:#e1a8ff;--a:#ffb74d;--g:#4db6ac;--r:#ff80ab;--b:#82b1ff;--hl:#4a3d00;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:700 18px/1.65 "Noto Sans Tamil","Latha",system-ui,sans-serif}
+header{background:linear-gradient(120deg,#00897b,#1565c0,#8e24aa);color:#fff;padding:14px 12px;text-align:center}
+header h1{margin:0;font-size:22px;font-weight:800}header p{margin:4px 0 0;font-size:16px}
+marquee{background:#ffeb3b;color:#b71c1c;font-size:18px;padding:6px 0;font-weight:800}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);padding:8px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;border-bottom:3px solid var(--a)}
+button{font:inherit;font-weight:800;border:0;border-radius:12px;padding:9px 13px;color:#fff;background:var(--p);cursor:pointer}
+button.on{background:var(--a)}button.l{background:var(--g)}button.m{background:var(--r)}
+main{max-width:800px;margin:auto;padding:10px}
+.card{background:var(--card);border-radius:16px;padding:12px;margin:12px 0;border-left:8px solid var(--b)}
+details{background:var(--card);border-radius:14px;margin:10px 0;border-left:8px solid var(--g);padding:4px 12px}
+details:nth-of-type(3n){border-color:var(--r)}details:nth-of-type(3n+1){border-color:var(--a)}
+summary{cursor:pointer;padding:8px 0}
+.st{background:var(--hl);border-radius:10px;padding:8px 10px;margin:8px 0;overflow-x:auto}
+.stp{background:var(--hl);border-left:6px solid var(--r);border-radius:10px;padding:8px 10px;margin:8px 0;animation:in .7s}
+@keyframes in{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
+.q{font-size:26px;text-align:center;color:var(--r);margin:6px 0;animation:pop .6s;word-break:break-word}
+@keyframes pop{from{transform:scale(.7)}to{transform:scale(1)}}
+.win{font-size:46px;text-align:center;animation:bn 1s infinite alternate}@keyframes bn{to{transform:translateY(-12px) rotate(8deg)}}
+input[type=range]{width:100%}input[type=number]{width:62px;font:inherit;font-weight:800;padding:6px;border:2px solid var(--p);border-radius:8px;background:var(--card);color:var(--ink)}
+h2{color:var(--p);margin:14px 0 4px}
+footer{text-align:center;padding:16px;background:#311b92;color:#fff;font-size:16px}
+.bdw{overflow-x:auto;border:9px solid #8d5524;border-radius:12px;background:linear-gradient(135deg,#1f5a43,#17402f);padding:10px 6px;margin:10px 0;box-shadow:inset 0 0 40px #0009}
+.rw{display:grid;grid-template-columns:104px repeat(5,minmax(64px,1fr));min-width:490px;align-items:center;min-height:34px;font:800 17px 'Segoe Print','Comic Sans MS','Chalkboard SE',cursive;color:#fff;text-shadow:0 0 4px #fff7;text-align:right}
+.rw .lf{color:#ffeb3b;font-size:15px;padding-right:8px;border-right:3px solid #fff;align-self:stretch;display:flex;align-items:center;justify-content:flex-end}
+.rw .cl{padding:2px 5px;white-space:nowrap}.rw.d .cl{border-top:3px solid #fff}.qr .lf{border-right:0}.qc{color:#80ff80}.rw.s .cl{color:#ffb3c1}
+.rw.ln .bar{grid-column:2/7;border-top:2px solid #fff;height:0;align-self:center}
+.ch{clip-path:inset(-12px 100% -12px -12px);transition:clip-path 1.1s linear}.ch.on{clip-path:inset(-12px -12px -12px -12px)}
+.fin{font:800 24px 'Segoe Print','Comic Sans MS',cursive;color:#ffeb3b;text-align:center;margin-top:12px;min-height:34px}
+.tch{display:flex;gap:8px;align-items:flex-start;margin:10px 0}.av{font-size:46px}
+.bub{flex:1;min-height:96px;background:#fff8e1;color:#3e2723;border:3px solid #ff6f00;border-radius:16px;padding:10px 12px;font-size:17px;line-height:1.6}
+@media (prefers-reduced-motion:reduce){.stp,.q,.win{animation:none}.ch{transition:none}}
+</style></head><body>
+<header><h1 id="ti"></h1><p id="id"></p></header>
+<marquee id="mq" scrollamount="2"></marquee>
+<div class="bar" id="bar"></div>
+<main id="m"></main>
+<footer id="ft"></footer>
+<script>
+let L=0,tab=0,mt=false,ac,mtm,k=0;
+const T=s=>s.replace(/\{([^|}]*)\|([^}]*)\}/g,(m,e,t)=>L?t:e);
+const X=['x⁴','x³','x²','x',''];
+function P(a){let r='';const e=X.slice(5-a.length);a.forEach((v,i)=>{if(!v)return;v=+v.toFixed(3);const ab=Math.abs(v),c=(ab==1&&e[i])?'':ab;r+=(v<0?(r?' − ':'−'):(r?' + ':''))+c+e[i]});return r||'0'}
+function steps(c){const[A,B,C,D,E]=c,p=Math.sqrt(A);
+if(!(A>0)||!Number.isInteger(p))return['{The first term must be a perfect square (positive).|முதல் உறுப்பு முழு வர்க்கமாக (மிகை) இருக்க வேண்டும்.}'];
+const q=B/(2*p),r=(C-q*q)/(2*p),r1=D-2*q*r,r0=E-r*r,ok=Math.abs(r1)<1e-9&&Math.abs(r0)<1e-9;
+return[
+`<b>{Arrange in descending powers|இறங்கு வரிசையில் எழுது}</b><br>${P(c)}`,
+`<b>{Step 1|படி 1}</b> √(${P([A,0,0,0,0])}) = <b>${P([p,0,0])}</b> → {quotient|ஈவு}<br>{Subtract|கழி} (${P([p,0,0])})² = ${P([A,0,0,0,0])}<br>{Remainder|மீதி}: ${P([B,C,D,E])}`,
+`<b>{Step 2|படி 2}</b> {Divisor = 2 × quotient|வகுப்பான் = 2 × ஈவு} = ${P([2*p,0,0])}<br>${P([B,0,0,0])} ÷ ${P([2*p,0,0])} = <b>${P([q,0])}</b><br>{New divisor|புதிய வகுப்பான்}: ${P([2*p,q,0])}; × (${P([q,0])}) = ${P([2*p*q,q*q,0,0])}<br>{Subtract → remainder|கழிக்க → மீதி}: ${P([C-q*q,D,E])}`,
+`<b>{Step 3|படி 3}</b> {Divisor = 2 × quotient|வகுப்பான் = 2 × ஈவு} = ${P([2*p,2*q,0])}<br>${P([C-q*q,0,0])} ÷ ${P([2*p,0,0])} = <b>${P([r])}</b><br>{New divisor|புதிய வகுப்பான்}: ${P([2*p,2*q,r])}; × (${P([r])}) = ${P([2*p*r,2*q*r,r*r])}<br>{Subtract → remainder|கழிக்க → மீதி}: ${P([r1,r0])}`,
+ok?`<b>{Remainder = 0 ⇒ perfect square ✔|மீதி = 0 ⇒ முழு வர்க்கம் ✔}</b><br>√ = <b>∣${P([p,q,r])}∣</b>`:`<b>{Remainder ≠ 0 ⇒ NOT a perfect square|மீதி ≠ 0 ⇒ முழு வர்க்கம் அல்ல}</b>`]}
+const PRE=[['Ex 3.21',[64,-16,17,-2,1]],['1(i)',[1,-12,42,-36,9]],['1(ii)',[4,-28,37,42,9]],['1(iii)',[16,0,8,0,1]],['1(iv)',[121,-198,-183,216,144]]];
+const sim={c:[64,-16,17,-2,1],n:0,t:0};
+function card(t,c){return`<details><summary>${t}: ${P(c)}</summary><div class="st">${steps(c).join('</div><div class="st">')}</div></details>`}
+function man(t,h){return`<details><summary>${t}</summary><div class="st">${h}</div></details>`}
+function learn(){return`<div class="card"><h2>🧠 {Idea|கருத்து}</h2>{A polynomial is a perfect square if it equals (px²+qx+r)². The division method finds that root step by step.|பல்லுறுப்புக்கோவை (px²+qx+r)² எனில் அது முழு வர்க்கம். வகுத்தல் முறை அதன் மூலத்தை படிப்படியாகக் காணும்.}
+<div class="st">1. {Arrange in descending (or ascending) order.|இறங்கு (அல்லது ஏறு) வரிசையில் எழுது.}<br>2. {Square root of the first term = first quotient term.|முதல் உறுப்பின் வர்க்கமூலம் = ஈவின் முதல் உறுப்பு.}<br>3. {Subtract its square. Bring down.|அதன் வர்க்கத்தைக் கழி.}<br>4. {Divisor = 2 × quotient; divide next term; add to divisor; multiply; subtract.|வகுப்பான் = 2×ஈவு; அடுத்த உறுப்பை வகு; வகுப்பானுடன் சேர்; பெருக்கி கழி.}<br>5. {Remainder 0 ⇒ perfect square. Answer ∣root∣.|மீதி 0 ⇒ முழு வர்க்கம். விடை ∣மூலம்∣.}</div></div>
+<div class="card"><h2>🧱 {Perfect-square builder|முழு வர்க்க உருவாக்கி}</h2>p=<span id="pv">3</span> <input type="range" id="p" min="1" max="5" value="3" oninput="bld()">q=<span id="qv">2</span> <input type="range" id="q" min="-5" max="5" value="2" oninput="bld()">r=<span id="rv">4</span> <input type="range" id="r" min="-5" max="5" value="4" oninput="bld()"><div class="q" id="bo"></div><div class="st" id="bt"></div><button class="l" onclick="tab=2;bs.cfg={c:bc()};bs.n=0;render()">▶ {Solve by division|வகுத்தல் முறையில் தீர்}</button></div>`}
+function bc(){const p=+document.getElementById('p').value,q=+document.getElementById('q').value,r=+document.getElementById('r').value;return[p*p,2*p*q,q*q+2*p*r,2*q*r,r*r]}
+function bld(){const p=+document.getElementById('p').value,q=+document.getElementById('q').value,r=+document.getElementById('r').value;['p','q','r'].forEach(i=>document.getElementById(i+'v').textContent=document.getElementById(i).value);
+document.getElementById('bo').textContent=P(bc());document.getElementById('bt').innerHTML=`(${P([p,q,r])})² = ${P(bc())}<br>p²=${p*p}, 2pq=${2*p*q}, q²+2pr=${q*q+2*p*r}, 2qr=${2*q*r}, r²=${r*r}`}
+function ex(){return`<h2>📘 {Examples|எடுத்துக்காட்டுகள்}</h2>${card('{Example|எ.கா.} 3.21',[64,-16,17,-2,1])}
+${man('{Example|எ.கா.} 3.22: 9x⁴+12x³+28x²+ax+b','{Division gives quotient|வகுத்தலில் ஈவு} 3x²+2x+4<br>{Last remainder|இறுதி மீதி}: (a−16)x + (b−16)<br>{Perfect square ⇒ remainder 0|முழு வர்க்கம் ⇒ மீதி 0}: a−16=0, b−16=0<br><b>a=16, b=16</b>')}
+<h2>📗 {Exercise 3.8 – Q1|பயிற்சி 3.8 – வினா 1}</h2>${card('1(i)',[1,-12,42,-36,9])}${card('1(ii) {arranged|ஒழுங்குபடுத்தியது}',[4,-28,37,42,9])}${card('1(iii)',[16,0,8,0,1])}${card('1(iv)',[121,-198,-183,216,144])}
+<h2>📙 {Exercise 3.8 – Q2, Q3|பயிற்சி 3.8 – வினா 2, 3}</h2>
+${man('2(i) 4x⁴−12x³+37x²+bx+a','p=2; q=−12/4=−3; r=(37−9)/4=7<br>{Remainder|மீதி}: (b−2qr)x+(a−r²)=(b+42)x+(a−49)=0<br><b>b=−42, a=49</b> ({root|மூலம்} 2x²−3x+7)')}
+${man('2(ii) ax⁴+bx³+361x²+220x+100','{Root|மூலம்} px²+qx+r: r²=100 ⇒ r=10<br>2qr=220 ⇒ q=11<br>q²+2pr=361 ⇒ 121+20p=361 ⇒ p=12<br>a=p²=144, b=2pq=264<br><b>a=144, b=264</b> ({check|சரிபார்}: (12x²+11x+10)²)')}
+${man('3(i) 36x⁴−60x³+61x²−mx+n','p=6; q=−60/12=−5; r=(61−25)/12=3<br>{Remainder|மீதி}: (−m−2qr)x+(n−r²)=(−m+30)x+(n−9)=0<br><b>m=30, n=9</b> ({root|மூலம்} 6x²−5x+3)')}
+${man('3(ii) x⁴−8x³+mx²+nx+16','p=1; q=−8/2=−4; r=(m−16)/2<br>{Remainder|மீதி}: (n−2qr)x+(16−r²)=(n+8r)x+(16−r²)=0<br>r²=16 ⇒ r=4 {or|அல்லது} −4<br>r=4: m=24, n=−32<br>r=−4: m=8, n=32<br><b>(m,n)=(24,−32) {or|அல்லது} (8,32)</b>')}`}
+function simh(){const s=steps(sim.c),n=Math.min(sim.n,s.length),[A,B,C]=sim.c,p=Math.sqrt(A);let q='?';
+if(s.length>1){const qq=B/(2*p),rr=(C-qq*qq)/(2*p);q=n<2?'?':n==2?P([p,0,0]):n==3?P([p,qq,0]):P([p,qq,rr])}
+return`<div class="card"><h2>🎬 {Division simulator|வகுத்தல் சிமுலேட்டர்}</h2>${PRE.map((x,i)=>`<button class="${sim.c==x[1]?'on':''}" onclick="sim.c=PRE[${i}][1];sim.n=0;clearInterval(sim.t);render()">${x[0]}</button>`).join(' ')}
+<div class="st">{Try your own (x⁴ x³ x² x 1):|உங்கள் எண்கள் (x⁴ x³ x² x 1):}<br>${sim.c.map((v,i)=>`<input type="number" value="${v}" onchange="sim.c[${i}]=+this.value||0;sim.n=0;render()">`).join(' ')}</div>
+<div class="q">${P(sim.c)}</div><div class="q" style="color:var(--g)" key="${n}">√ = ${q}</div>
+<div style="text-align:center"><button onclick="go(-1)">◀</button> <button class="l" onclick="play()">▶ {Play|ஓடு}</button> <button onclick="go(1)">⏭</button> <button class="m" onclick="go(-9)">⟲</button></div>
+${s.slice(0,n).map(h=>`<div class="stp">${h}</div>`).join('')}${n==s.length&&s.length>1&&s[4].includes('✔')?'<div class="win">🎉</div>':''}</div>
+<div class="card"><h2>🎚️ {Find a and b (Example 3.22)|a, b காண்க (எ.கா. 3.22)}</h2>9x⁴+12x³+28x²+<b id="av">10</b>x+<b id="bv">30</b><br>a <input type="range" id="a" min="0" max="40" value="10" oninput="ab()">b <input type="range" id="b" min="0" max="40" value="30" oninput="ab()"><div class="st" id="ao"></div></div>`}
+function ab(){const a=+document.getElementById('a').value,b=+document.getElementById('b').value;document.getElementById('av').textContent=a;document.getElementById('bv').textContent=b;
+document.getElementById('ao').innerHTML=T(`{Remainder|மீதி} = (${a}−16)x + (${b}−16) = ${a-16}x + ${b-16}<br>`+(a==16&&b==16?'🎉 {Remainder 0 ⇒ perfect square!|மீதி 0 ⇒ முழு வர்க்கம்!}':'{Not zero yet – move the sliders!|இன்னும் பூஜ்யமில்லை – ஸ்லைடரை நகர்த்துங்கள்!}'))}
+function go(d){clearInterval(sim.t);const m=steps(sim.c).length;sim.n=d==-9?0:Math.max(0,Math.min(m,sim.n+d));render()}
+function play(){clearInterval(sim.t);sim.n=0;render();sim.t=setInterval(()=>{if(sim.n>=steps(sim.c).length)return clearInterval(sim.t);sim.n++;render()},2400)}
+function render(){
+document.getElementById('ti').textContent=T('{Square Root of a Polynomial – Division Method|பல்லுறுப்புக்கோவையின் வர்க்கமூலம் – வகுத்தல் முறை}');
+document.getElementById('id').innerHTML=T('{<b>K. SANKAR</b>, B.T. Assistant (Maths), GHSS Kaniyambadi, Vellore District|<b>கு. சங்கர்</b>, கணித பட்டதாரி ஆசிரியர், அ.மே.நி.பள்ளி, கணியம்பாடி, வேலூர் மாவட்டம்}');
+document.getElementById('mq').textContent=T('{🌟 Maths is fun! Practise every day, learn step by step and shine in your exams! 🌟|🌟 கணிதம் இனிது! தினமும் பயிற்சி செய்; படிப்படியாகக் கற்று; தேர்வில் ஜொலி! 🌟}');
+document.getElementById('ft').innerHTML=T('{Prepared by K. SANKAR, BT Assistant, GHSS Kaniyambadi, Vellore Dist.|தயாரிப்பு: கு. சங்கர், கணித பட்டதாரி ஆசிரியர், அ.மே.நி.பள்ளி, கணியம்பாடி, வேலூர் மா.}');
+const tb=['{Learn|கற்க}','{Solved|தீர்வுகள்}','{Blackboard|கரும்பலகை}'];
+document.getElementById('bar').innerHTML=tb.map((t,i)=>`<button class="${tab==i?'on':''}" onclick="tab=${i};render()">${T(t)}</button>`).join('')+`<button class="l" onclick="L=0;render()">English</button><button class="l" onclick="L=1;render()">தமிழ்</button><button class="m" onclick="mus()">${mt?'🔇':'🎵'}</button>`;
+const fo=document.activeElement&&document.activeElement.type=='range';
+document.getElementById('m').innerHTML=T([learn,ex,boardTab][tab]());
+if(tab==0)bld();if(tab==2){ab();bpaint(0)}}
+const EXPS=[['x⁴','x³','x²','x',''],['','x','x²','x³','x⁴']],QX=[['x²','x',''],['','x','x²']];
+function tm(v,e,first,sp){let sg,s;if(typeof v=='number'){v=+v.toFixed(3);sg=v<0?'−':'+';const a=Math.abs(v);s=(a==1&&e)?'':a}else{if(v=='0')return '0';sg=v[0]=='−'?'−':'+';const t=(v[0]=='−'||v[0]=='+')?v.slice(1):v;s=/[+−]/.test(t)?'('+t+')':t}return(first?(sg=='−'?'−':''):(sp?' '+sg+' ':sg))+s+e}
+function P5(a,ex){let r='';a.forEach((v,i)=>{if(v===''||v===0||v==null)return;r+=tm(v,ex[i],!r,1)});return r||'0'}
+const PROB=[{id:'Ex 3.21',c:[64,-16,17,-2,1]},{id:'Ex 3.22',c:[9,12,28,'a','b'],rm:['','a−16','b−16'],ans:'a = 16, b = 16'},{id:'1(i)',c:[1,-12,42,-36,9]},{id:'1(ii)',c:[4,-28,37,42,9]},{id:'1(iii)',c:[16,0,8,0,1]},{id:'1(iv)',c:[121,-198,-183,216,144]},{id:'2(i)',c:[4,-12,37,'b','a'],rm:['','b+42','a−49'],ans:'b = −42, a = 49'},{id:'2(ii)',asc:1,c:[100,220,361,'b','a'],rm:['','b−264','a−144'],ans:'b = 264, a = 144'},{id:'3(i)',c:[36,-60,61,'−m','n'],rm:['','−m+30','n−9'],ans:'m = 30, n = 9'},{id:'3(ii) r=4',c:[1,-8,'m','n',16],r:4,rem2:['m−16','n',16],rm:['m−24','n+32','0'],ans:'m = 24, n = −32'},{id:'3(ii) r=−4',c:[1,-8,'m','n',16],r:-4,rem2:['m−16','n',16],rm:['m−8','n−32','0'],ans:'m = 8, n = 32'}];
+function mk(cfg){const c=cfg.c,asc=cfg.asc?1:0,ex=EXPS[asc],qx=QX[asc],[A,B,C,D,E]=c,p=Math.sqrt(A);
+if(!(A>0)||!Number.isInteger(p))return null;
+const q=B/(2*p),r=cfg.r!=null?cfg.r:(C-q*q)/(2*p),r2=cfg.rem2||[C-q*q,D,E],z=v=>Math.abs(v)<1e-9?'0':v;
+const rf=cfg.rm?['','',...cfg.rm]:['','','',z(D-2*q*r),z(E-r*r)];
+const ok=cfg.rm?false:(rf[3]==='0'&&rf[4]==='0');
+const f=a=>P5(a,ex),g=a=>P5(a,qx);
+const pt=g([p,0,0]),d1=g([2*p,0,0]),l2=g([2*p,q,0]),l3=g([2*p,2*q,r]),fr=f([A,0,0,0,0]),rt=g([0,0,r]),qt=g([0,q,0]),root=g([p,q,r]),bt=f([0,B,0,0,0]),pr=f([0,2*p*q,q*q,0,0]),pr3=f([0,0,2*p*r,2*q*r,r*r]);
+const eq=cfg.rm?cfg.rm.filter(x=>x&&x!='0').map(x=>x+' = 0').join(', '):'';
+const ans=cfg.ans||(ok?'√ = ∣'+root+'∣':'✘');
+const dv=f([0,0,r2[0],0,0]);
+const nar=[
+[`Children, look at the board. First I write the polynomial in ${asc?'ascending':'descending'} order: ${f(c)}.`,`மாணவர்களே, கரும்பலகையைப் பாருங்கள். முதலில் பல்லுறுப்புக்கோவையை ${asc?'ஏறு':'இறங்கு'} வரிசையில் எழுதுகிறேன்: ${f(c)}.`],
+[`Look at the first term ${fr}. Its square root is ${pt}. I write ${pt} in the quotient and on the left as the first divisor. ${pt} × ${pt} = ${fr}. I write it below and subtract. Then I bring down the remaining terms.`,`முதல் உறுப்பு ${fr}. இதன் வர்க்கமூலம் ${pt}. ${pt} ஐ ஈவிலும், இடப்பக்கம் வகுப்பானாகவும் எழுதுகிறேன். ${pt} × ${pt} = ${fr} ஐக் கீழே எழுதிக் கழிக்கிறேன். மீதி உறுப்புகளை இறக்கி எழுதுகிறேன்.`],
+[`Now double the quotient: 2 × ${pt} = ${d1}. Divide the first term of the remainder, ${bt}, by ${d1}. We get ${qt}. I add it to the quotient and to the divisor: ${l2}. Multiply ${l2} × ${qt} = ${pr}. I write it below and subtract.`,`இப்போது ஈவை இரட்டிப்பாக்குவோம்: 2 × ${pt} = ${d1}. மீதியின் முதல் உறுப்பு ${bt} ஐ ${d1} ஆல் வகுத்தால் ${qt} கிடைக்கும். இதை ஈவிலும் வகுப்பானிலும் சேர்த்து ${l2} என எழுதுகிறேன். ${l2} × ${qt} = ${pr} ஐக் கீழே எழுதிக் கழிக்கிறேன்.`],
+[`Double the quotient again: 2 × (${g([p,q,0])}) = ${g([2*p,2*q,0])}. ${cfg.r!=null?`The last term ${E} = r², so r = ${r}.`:`Divide ${dv} by ${d1}: we get ${rt}.`} I add ${rt} to the quotient and the divisor: ${l3}. Multiply ${l3} × ${rt} = ${pr3}. I write it below and subtract.`,`மீண்டும் ஈவை இரட்டிப்பாக்குவோம்: 2 × (${g([p,q,0])}) = ${g([2*p,2*q,0])}. ${cfg.r!=null?`கடைசி உறுப்பு ${E} = r² என்பதால் r = ${r}.`:`${dv} ஐ ${d1} ஆல் வகுத்தால் ${rt} கிடைக்கும்.`} ${rt} ஐ ஈவிலும் வகுப்பானிலும் சேர்த்து ${l3} என எழுதுகிறேன். ${l3} × ${rt} = ${pr3} ஐக் கீழே எழுதிக் கழிக்கிறேன்.`],
+cfg.rm?[`For a perfect square the remainder must be zero. So ${eq} ⇒ ${cfg.ans}. Understood, children?`,`முழு வர்க்கமாக இருக்க மீதி பூஜ்யமாக இருக்க வேண்டும். எனவே ${eq} ⇒ ${cfg.ans}. புரிந்ததா மாணவர்களே?`]:ok?[`The remainder is 0, so it is a perfect square. The square root is ∣${root}∣. Well done!`,`மீதி 0. எனவே இது முழு வர்க்கம். வர்க்கமூலம் ∣${root}∣. நன்று!`]:[`The remainder is not zero, so it is not a perfect square.`,`மீதி பூஜ்யமில்லை; எனவே இது முழு வர்க்கம் அல்ல.`]];
+const rc=cl=>{let fi=-1;cl.forEach((v,i)=>{if(fi<0&&v!==''&&v!==0)fi=i});return cl.map((v,i)=>`<span class='cl'>${v===''||v===0?'':tm(v,ex[i],i==fi)}</span>`).join('')};
+const rw=(s,d,l,cl,k)=>`<div class='rw ch ${k}' data-s='${s}' style='transition-delay:${d}s'><span class='lf'>${l}</span>${rc(cl)}</div>`;
+const ln=s=>`<div class='rw ch ln' data-s='${s}' style='transition-delay:1.5s'><span class='lf'>(−)</span><span class='bar'></span></div>`;
+const qs=[p,q,r].map((v,i)=>`<span class='cl ch qc' data-s='${i+2}'>${v?tm(v,qx[i],i==0):''}</span>`).join('');
+const html=`<div class='rw qr'><span class='lf'></span>${qs}<span></span><span></span></div>`+rw(1,0,'',[A,B,C,D,E],'d')+rw(2,.8,pt,[A,'','','',''],'s')+ln(2)+rw(2,2.3,'',['',B,C,D,E],'')+rw(3,.8,l2,['',2*p*q,q*q,'',''],'s')+ln(3)+rw(3,2.3,'',['','',r2[0],r2[1],r2[2]],'')+rw(4,.8,l3,['','',2*p*r,2*q*r,r*r],'s')+ln(4)+rw(4,2.3,'',rf,'')+`<div class='fin ch' data-s='5'>${ans}</div>`;
+return{html,nar}}
+const bs={cfg:PROB[0],n:0,t:0,ty:0,sp:0},cu=[1,2,3,2,1];
+function boardTab(){const m=mk(bs.cfg);
+const chips=PROB.map((x,i)=>`<button class='${bs.cfg==x?'on':''}' onclick='pick(${i})'>${x.id}</button>`).join(' ');
+return `<div class='card'><h2>🧑‍🏫 {Blackboard class|கரும்பலகை வகுப்பு}</h2>${chips}${m?`<div class='bdw' id='bdb'>${m.html}</div><div class='tch'><span class='av'>🧑‍🏫</span><div class='bub' id='bub'></div></div><div style='text-align:center'><button onclick='bgo(-1)'>◀</button> <button class='l' onclick='bplay()'>▶ {Play|ஓடு}</button> <button onclick='bgo(1)'>⏭</button> <button class='m' onclick='bgo(-9)'>⟲</button> <button onclick='bsp()'>${bs.sp?'🔊':'🔈'}</button></div>`:'<div class="st">{First term must be a positive perfect square.|முதல் உறுப்பு மிகை முழு வர்க்கமாக இருக்க வேண்டும்.}</div>'}</div>
+<div class='card'><h2>✍️ {Try your own|உங்கள் எண்கள்} (x⁴ x³ x² x 1)</h2>${cu.map((v,i)=>`<input type='number' value='${v}' onchange='cu[${i}]=+this.value||0'>`).join(' ')} <button class='l' onclick='stop();bs.cfg={c:cu.slice()};bs.n=0;render()'>▶ {Teach me|விளக்கு}</button></div>
+<div class='card'><h2>🎚️ {Find a and b (Example 3.22)|a, b காண்க (எ.கா. 3.22)}</h2>9x⁴+12x³+28x²+<b id='av'>10</b>x+<b id='bv'>30</b><br>a <input type='range' id='a' min='0' max='40' value='10' oninput='ab()'>b <input type='range' id='b' min='0' max='40' value='30' oninput='ab()'><div class='st' id='ao'></div></div>`}
+function pick(i){stop();bs.cfg=PROB[i];bs.n=0;render()}
+function stop(){clearTimeout(bs.t);clearInterval(bs.ty);if(window.speechSynthesis)speechSynthesis.cancel()}
+function bpaint(typing){const b=document.getElementById('bdb');if(!b)return 0;b.querySelectorAll('.ch').forEach(e=>e.classList.toggle('on',+e.dataset.s<=bs.n));
+const m=mk(bs.cfg),t=bs.n?m.nar[bs.n-1][L]:T('{Press ▶ Play. I will explain on the board, step by step!|▶ ஓடு அழுத்துங்கள். கரும்பலகையில் படிப்படியாக நான் விளக்குகிறேன்!}'),bub=document.getElementById('bub');clearInterval(bs.ty);
+if(!typing){bub.textContent=t;return t.length}
+let i=0;bub.textContent='';bs.ty=setInterval(()=>{bub.textContent=t.slice(0,++i);if(i>=t.length)clearInterval(bs.ty)},26);
+if(bs.sp&&window.speechSynthesis&&bs.n){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=L?'ta-IN':'en-IN';u.rate=.9;speechSynthesis.speak(u)}return t.length}
+function bgo(d){clearTimeout(bs.t);if(window.speechSynthesis)speechSynthesis.cancel();bs.n=d==-9?0:Math.max(0,Math.min(5,bs.n+d));bpaint(d!=-9&&bs.n>0)}
+function bplay(){stop();bs.n=0;bpaint(0);(function nx(){if(bs.n>=5)return;bs.n++;const len=bpaint(1);bs.t=setTimeout(nx,Math.max(len*26,3900)+1500)})()}
+function bsp(){bs.sp=!bs.sp;if(!bs.sp&&window.speechSynthesis)speechSynthesis.cancel();render()}
+const mel=[392,440,523,659,523,440,392,330,392,440,523,784,659,523,440,523,587,659,784,659,587,523,440,392];
+function note(f,t,v){const o=ac.createOscillator(),g=ac.createGain();o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.32);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.35)}
+function mus(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)()}catch(e){return}
+mt=!mt;clearInterval(mtm);if(mt)mtm=setInterval(()=>{note(mel[k%mel.length],'square',.05);if(k%4==0)note(mel[k%mel.length]/4,'triangle',.18);k++},260);render()}
+render();
+</script></body></html>
