@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9th Maths - Venn Diagram | GHSS Kaniyambadi</title>
+<style>
+:root{--bg:#eef6ff;--card:#fff;--ink:#14213d;--a:#e63971;--b:#1677d2;--c:#d97a00}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1b2d;--card:#182942;--ink:#f1f6ff;--a:#ff78a5;--b:#68b7ff;--c:#ffbd4a;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.6 "Noto Sans Tamil",Latha,system-ui,sans-serif;text-align:center}
+.mq{overflow:hidden;white-space:nowrap;background:#7a1fa2;color:#fff;font-size:24px;font-weight:700;padding:8px 0}
+.mq span{display:inline-block;padding-left:100%;animation:mq 45s linear infinite}
+@keyframes mq{to{transform:translateX(-100%)}}
+header{background:linear-gradient(100deg,#0b6e69,#1455a4);color:#fff;padding:14px 10px}
+h1{margin:0;font-size:28px}
+main{max-width:720px;margin:auto;padding:10px}
+.card{background:var(--card);border-radius:16px;padding:12px;margin:12px 0}
+.q{font-size:clamp(20px,5.4vw,30px);font-weight:700}
+button{font-family:inherit;font-size:20px;font-weight:700;border:0;border-radius:30px;padding:10px 18px;margin:5px;background:#1455a4;color:#fff;cursor:pointer}
+button.on{background:#e8590c}
+button:focus-visible{outline:4px solid #ffbd4a}
+canvas{width:100%;height:auto;display:block;cursor:pointer}
+#title{font-size:26px;font-weight:700}
+#set{font-size:23px;font-weight:700;color:var(--a)}
+#tap{font-size:21px;border:3px dashed var(--b);border-radius:12px;padding:8px}
+#exp{text-align:left;font-size:21px}#exp h2{text-align:center;margin:0 0 8px;font-size:24px}#exp p{margin:14px 0}
+.grid{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.grid button{flex:1 1 40%;max-width:220px;background:var(--card);color:var(--ink);border:3px solid #8aa4c4;border-radius:14px;padding:6px;margin:0;font-size:18px}
+.grid button.on{border-color:#e8590c;background:var(--card)}
+#done{font-size:24px;font-weight:700;background:#137a3b;color:#fff;animation:pop 1s ease infinite alternate}
+@keyframes pop{to{transform:scale(1.03)}}
+footer{padding:16px;font-weight:700}
+@media (prefers-reduced-motion:reduce){#done{animation:none}}
+</style>
+</head>
+<body>
+<div class="mq"><span id="mq"></span></div>
+<header><h1 id="h"></h1><div id="who"></div></header>
+<main>
+<div><button id="ta">தமிழ்</button><button id="en">English</button></div>
+<div><button id="l0">1) A∩(B∪C)</button><button id="l1">2) A∪(B∩C)</button></div>
+<div class="card"><div id="ask"></div><div class="q" id="q"></div>
+<div>A={1,4,5,7}　B={2,4,6,7}　C={3,5,6,7}</div></div>
+<div class="card">
+<div id="title"></div>
+<canvas id="cv" width="600" height="500" aria-label="Venn diagram"></canvas>
+<div id="set"></div>
+<p id="say"></p>
+<button id="prev"></button><button id="play"></button><button id="next"></button>
+<div id="tap"></div>
+</div>
+<div class="grid" id="grid"></div>
+<div class="card" id="exp"></div>
+<div class="card" id="done" hidden></div>
+</main>
+<footer id="foot"></footer>
+<script>
+const $=id=>document.getElementById(id);
+const LAWS=[{q:'A∩(B∪C) = (A∩B)∪(A∩C)',S:[
+{f:(a,b,c)=>b||c,n:"B∪C",col:[255, 170, 0],
+ ta:["படி 1: B∪C","B அல்லது C இல் உள்ள அனைத்துப் பகுதிகளையும் நிழலிடுக. அடைப்புக்குறிக்குள் உள்ளதை முதலில் செய்கிறோம்."],
+ en:["Step 1: B∪C","Shade everything in B or in C. We always do the bracket first."]},
+{f:(a,b,c)=>a&&(b||c),n:"A∩(B∪C)",col:[150, 70, 220],
+ ta:["படி 2: A∩(B∪C)  ...(1)","A இலும் B∪C இலும் பொதுவாக உள்ள பகுதியை மட்டும் எடுக்கவும். இது இடப்பக்கம் (LHS)."],
+ en:["Step 2: A∩(B∪C)  ...(1)","Keep only what is in A and also in B∪C. This is the LHS."]},
+{f:(a,b,c)=>a&&b,n:"A∩B",col:[230, 60, 115],
+ ta:["படி 3: A∩B","A, B இரண்டிலும் பொதுவான பகுதியை நிழலிடுக."],
+ en:["Step 3: A∩B","Shade the part common to A and B."]},
+{f:(a,b,c)=>a&&c,n:"A∩C",col:[25, 130, 215],
+ ta:["படி 4: A∩C","A, C இரண்டிலும் பொதுவான பகுதியை நிழலிடுக."],
+ en:["Step 4: A∩C","Shade the part common to A and C."]},
+{f:(a,b,c)=>(a&&b)||(a&&c),n:"(A∩B)∪(A∩C)",col:[20, 165, 90],
+ ta:["படி 5: (A∩B)∪(A∩C)  ...(2)","A∩B, A∩C ஆகிய இரண்டு பகுதிகளையும் சேர்க்கவும். இது வலப்பக்கம் (RHS)."],
+ en:["Step 5: (A∩B)∪(A∩C)  ...(2)","Join A∩B and A∩C together. This is the RHS."]}],
+ta:'(1), (2) இலிருந்து A∩(B∪C) = (A∩B)∪(A∩C) சரிபார்க்கப்பட்டது ✔<br>இது சேர்ப்பின் மீதான வெட்டின் பங்கீட்டுப் பண்பு.',
+en:'From (1) and (2), A∩(B∪C) = (A∩B)∪(A∩C) is verified ✔<br>This is the distributive property of intersection over union.'},
+{q:'A∪(B∩C) = (A∪B)∩(A∪C)',S:[
+{f:(a,b,c)=>b&&c,n:"B∩C",col:[255,170,0],
+ ta:["படி 1: B∩C","B மற்றும் C இரண்டிலும் பொதுவாக உள்ள பகுதியை நிழலிடுக."],
+ en:["Step 1: B∩C","Shade the part common to both B and C."]},
+{f:(a,b,c)=>a||(b&&c),n:"A∪(B∩C)",col:[150,70,220],
+ ta:["படி 2: A∪(B∩C)  ...(1)","A முழுவதையும் B∩C உடன் சேர்க்கவும். இது இடப்பக்கம் (LHS)."],
+ en:["Step 2: A∪(B∩C)  ...(1)","Join the whole of A with B∩C. This is the LHS."]},
+{f:(a,b,c)=>a||b,n:"A∪B",col:[230,60,115],
+ ta:["படி 3: A∪B","A அல்லது B இல் உள்ள அனைத்துப் பகுதிகளையும் நிழலிடுக."],
+ en:["Step 3: A∪B","Shade everything that is in A or in B."]},
+{f:(a,b,c)=>a||c,n:"A∪C",col:[25,130,215],
+ ta:["படி 4: A∪C","A அல்லது C இல் உள்ள அனைத்துப் பகுதிகளையும் நிழலிடுக."],
+ en:["Step 4: A∪C","Shade everything that is in A or in C."]},
+{f:(a,b,c)=>(a||b)&&(a||c),n:"(A∪B)∩(A∪C)",col:[20,165,90],
+ ta:["படி 5: (A∪B)∩(A∪C)  ...(2)","A∪B, A∪C இரண்டிலும் பொதுவான பகுதியை எடுக்கவும். இது வலப்பக்கம் (RHS)."],
+ en:["Step 5: (A∪B)∩(A∪C)  ...(2)","Keep only the part common to A∪B and A∪C. This is the RHS."]}],
+ta:'(1), (2) இலிருந்து A∪(B∩C) = (A∪B)∩(A∪C) சரிபார்க்கப்பட்டது ✔<br>இது வெட்டின் மீதான சேர்ப்பின் பங்கீட்டுப் பண்பு.',
+en:'From (1) and (2), A∪(B∩C) = (A∪B)∩(A∪C) is verified ✔<br>This is the distributive property of union over intersection.'}];
+let S=LAWS[0].S,W=0;
+const T={
+ta:{h:"9 ஆம் வகுப்பு கணிதம் – கண மொழி",who:"கு.சங்கர், கணித பட்டதாரி ஆசிரியர், அ.மே.நி.பள்ளி, கணியம்பாடி, வேலூர் மாவட்டம்",ask:"வென்படங்களைப் பயன்படுத்தி சரிபார்க்க:",prev:"◀ முந்தைய",play:"▶ இயக்கு",stop:"⏸ நிறுத்து",next:"அடுத்த ▶",tap:"👆 படத்தில் ஏதேனும் ஒரு பகுதியைத் தொட்டுப் பாருங்கள்",yes:"உண்டு ✔",no:"இல்லை ✘",done:"(1), (2) இலிருந்து A∩(B∪C) = (A∩B)∪(A∩C) சரிபார்க்கப்பட்டது ✔<br>இது சேர்ப்பின் மீதான வெட்டின் பங்கீட்டுப் பண்பு."},
+en:{h:"9th Std Maths – Set Language",who:"K.Sankar BT Assistant, GHSS KANIYAMBADI VELLORE DIST",ask:"Verify using Venn diagrams:",prev:"◀ Back",play:"▶ Play",stop:"⏸ Pause",next:"Next ▶",tap:"👆 Touch any region of the diagram to test it",yes:"Yes ✔",no:"No ✘",done:"From (1) and (2), A∩(B∪C) = (A∩B)∪(A∩C) is verified ✔<br>This is the distributive property of intersection over union."}};
+const C=[[230,210],[370,210],[300,330]],R=150;
+const N=[[1,150,170],[2,450,170],[3,300,430],[4,300,150],[5,215,300],[6,385,300],[7,300,252]];
+const inside=(x,y)=>C.map(p=>(x-p[0])**2+(y-p[1])**2<=R*R);
+const member=n=>[[1,4,5,7],[2,4,6,7],[3,5,6,7]].map(s=>s.includes(n));
+const elems=s=>"{"+N.map(p=>p[0]).filter(n=>s.f(...member(n))).join(", ")+"}";
+let L="ta",cur=0,timer=null,raf=0,picked=null;
+
+function draw(cv,i,prog){
+ const g=cv.getContext("2d"),s=S[i];
+ const img=g.createImageData(600,500),d=img.data;
+ for(let y=0;y<500;y++)for(let x=0;x<600;x++){
+  const k=(y*600+x)*4,on=s.f(...inside(x,y))&&x+y<=prog*1100;
+  const col=on?s.col:[255,255,255];
+  d[k]=col[0];d[k+1]=col[1];d[k+2]=col[2];d[k+3]=255;
+ }
+ g.putImageData(img,0,0);
+ g.lineWidth=5;
+ ["#c2185b","#0d5fa8","#a85c00"].forEach((c,j)=>{g.strokeStyle=c;g.beginPath();g.arc(C[j][0],C[j][1],R,0,7);g.stroke()});
+ g.textAlign="center";g.textBaseline="middle";g.font="bold 40px sans-serif";g.fillStyle="#111";
+ [["A",70,110],["B",530,110],["C",455,450]].forEach(t=>g.fillText(...t));
+ N.forEach(([n,x,y])=>{
+  g.fillStyle="#fff";g.beginPath();g.arc(x,y,19,0,7);g.fill();
+  g.fillStyle="#111";g.font="bold 28px sans-serif";g.fillText(n,x,y+2);
+ });
+}
+function animate(){
+ cancelAnimationFrame(raf);
+ const t0=performance.now();
+ const step=t=>{const p=Math.max(0,Math.min(1,(t-t0)/1400));draw($("cv"),cur,p);if(p<1)raf=requestAnimationFrame(step)};
+ raf=requestAnimationFrame(step);
+}
+function tapText(){
+ const t=T[L];
+ if(!picked){$("tap").textContent=t.tap;return}
+ const [a,b,c]=picked,yn=v=>v?t.yes:t.no;
+ $("tap").innerHTML=`A: ${yn(a)}　B: ${yn(b)}　C: ${yn(c)}<br>LHS: ${yn(S[1].f(a,b,c))}　RHS: ${yn(S[4].f(a,b,c))}`;
+}
+function show(){
+ const s=S[cur],t=T[L];
+ $("title").textContent=s[L][0];$("say").textContent=s[L][1];
+ $("set").textContent=s.n+" = "+elems(s);
+ ["h","who","ask","prev","next"].forEach(k=>$(k).textContent=t[k]);
+ $("play").textContent=timer?t.stop:t.play;
+ $("foot").textContent=t.who;
+ $("done").innerHTML=LAWS[W][L];$("q").textContent=LAWS[W].q;$("l0").className=W===0?"on":"";$("l1").className=W===1?"on":"";$("done").hidden=cur!==4;
+ $("ta").className=L==="ta"?"on":"";$("en").className=L==="en"?"on":"";
+ [...$("grid").children].forEach((b,i)=>b.className=i===cur?"on":"");
+ $("exp").innerHTML="<h2>"+(L==="ta"?"முழு விளக்கம்":"Full explanation")+"</h2>"+S.map(x=>`<p><b>${x[L][0]}</b><br>${x[L][1]}<br><b>${x.n} = ${elems(x)}</b></p>`).join("");
+ tapText();animate();
+}
+function go(i){cur=(i+5)%5;show()}
+function stop(){clearInterval(timer);timer=null}
+function thumbs(){
+$("grid").textContent="";
+S.forEach((s,i)=>{
+ const b=document.createElement("button"),cv=document.createElement("canvas");
+ cv.width=600;cv.height=500;draw(cv,i,1);
+ b.append(cv,s.n);b.onclick=()=>{stop();go(i);$("title").scrollIntoView({behavior:"smooth"})};
+ $("grid").append(b);
+});
+}
+[0,1].forEach(n=>$("l"+n).onclick=()=>{stop();W=n;S=LAWS[n].S;cur=0;picked=null;thumbs();show()});
+thumbs();
+$("prev").onclick=()=>{stop();go(cur-1)};
+$("next").onclick=()=>{stop();go(cur+1)};
+$("play").onclick=()=>{
+ if(timer){stop();show();return}
+ timer=setInterval(()=>{if(cur<4)go(cur+1);if(cur===4){stop();show()}},4000);
+ go(0);
+};
+$("cv").onclick=e=>{
+ const r=e.target.getBoundingClientRect();
+ picked=inside((e.clientX-r.left)*600/r.width,(e.clientY-r.top)*500/r.height);
+ tapText();
+};
+["ta","en"].forEach(l=>$(l).onclick=()=>{L=l;document.documentElement.lang=l;show()});
+$("mq").textContent="★ GHSS KANIYAMBADI ★ "+T.en.who+" ★ "+T.ta.who+" ★";
+show();
+</script>
+</body>
+</html>
