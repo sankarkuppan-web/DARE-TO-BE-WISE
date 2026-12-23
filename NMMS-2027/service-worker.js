@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "dare-to-be-wise-nmms-2027-v5";
+const CACHE_NAME = "dare-to-be-wise-nmms-2027-v6";
 
 const APP_SHELL = [
   "./",
