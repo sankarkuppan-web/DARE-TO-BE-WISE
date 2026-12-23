@@ -1,13 +1,16 @@
-const CACHE_NAME = 'dare-to-be-wise-nmms-2027-v4';
+
+const CACHE_NAME = "dare-to-be-wise-nmms-2027-v5";
+
 const APP_SHELL = [
-  './',
-  './index.html',
-  './manifest.webmanifest',
-  './sankar-photo.webp',
-  './icons/icon-192.png',
-  './icons/icon-512.png',
-  './icons/icon-512-maskable.png'
+  "./",
+  "./index.html",
+  "./manifest.webmanifest",
+  "./sankar-photo.jpg",
+  "./icon-192.png",
+  "./icon-512.png",
+  "./icon-512-maskable.png"
 ];
+
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
 });
