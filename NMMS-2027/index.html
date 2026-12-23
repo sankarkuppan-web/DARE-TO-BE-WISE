@@ -45,17 +45,35 @@ function showReview(){const host=$('reviewList');host.innerHTML='';active.forEac
 $('startPractice').onclick=startPractice;$('startMock').onclick=startMock;$('previous').onclick=()=>{if(idx>0){idx--;render();if(mode==='mock')renderOMR();}};$('next').onclick=()=>{if(idx<active.length-1){idx++;render();if(mode==='mock')renderOMR();}};$('submit').onclick=()=>{if(confirm('Submit this test? / தேர்வைச் சமர்ப்பிக்கவா?'))finish();};$('reviewButton').onclick=showReview;$('homeButton').onclick=setHome;$('printReport').onclick=()=>window.print();refreshStats();
 
 // PWA installation and offline support
+// PWA installation and offline support
 let deferredInstallPrompt = null;
 const installButton = document.getElementById('installApp');
-window.addEventListener('beforeinstallprompt', (event) => { event.preventDefault(); deferredInstallPrompt = event; installButton.style.display = 'block'; });
-installButton.addEventListener('click', async () => {
-  if (deferredInstallPrompt) { deferredInstallPrompt.prompt(); await deferredInstallPrompt.userChoice; deferredInstallPrompt = null; }
-  else { alert('Chrome menu (⋮) திறந்து “Install app” அல்லது “Add to Home screen” என்பதைத் தேர்வு செய்யுங்கள்.'); }
+
+// Initially hide install button
+installButton.style.display = 'none';
+
+window.addEventListener('beforeinstallprompt', (event) => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+
+  // Show only when installation is available
+  installButton.style.display = 'block';
 });
+
+installButton.addEventListener('click', async () => {
+  if (deferredInstallPrompt) {
+    deferredInstallPrompt.prompt();
+    await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt = null;
+    installButton.style.display = 'none';
+  }
+});
+
 window.addEventListener('appinstalled', () => {
   installButton.style.display = 'none';
 });
 
+// Hide button inside installed app
 if (
   window.matchMedia('(display-mode: standalone)').matches ||
   window.navigator.standalone === true
