@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Trigo Pop! – 9th Std Trigonometric Ratios & Values</title>
+  <!-- Tailwind CSS for responsive layout -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka (playful display), Nunito (UI), Noto Sans Tamil (crisp Tamil text) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+Tamil:wght@500;600;700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --font-display: 'Fredoka', 'Noto Sans Tamil', system-ui, sans-serif;
+      --font-body: 'Nunito', 'Noto Sans Tamil', system-ui, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: var(--font-body);
+      background: linear-gradient(180deg, #0ea5e9 0%, #38bdf8 34%, #bae6fd 78%, #e0f2fe 100%);
+    }
+
+    .font-display {
+      font-family: var(--font-display);
+    }
+
+    /* =====================================================================
+       TOP MARQUEE BAR
+       ===================================================================== */
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 24s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+    @keyframes marqueeScroll {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* =====================================================================
+       SKY, SUN & DRIFTING CLOUDS
+       ===================================================================== */
+    .sun-glow {
+      position: fixed;
+      top: -30px;
+      right: -30px;
+      width: 240px;
+      height: 240px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(254, 240, 138, 0.96) 0%, rgba(253, 224, 71, 0.52) 45%, rgba(253, 224, 71, 0) 74%);
+      pointer-events: none;
+      z-index: 0;
+      animation: pulseSun 6s ease-in-out infinite;
+    }
+    @keyframes pulseSun {
+      0%, 100% { transform: scale(1); opacity: 0.92; }
+      50%      { transform: scale(1.08); opacity: 1; }
+    }
+
+    .cloud {
+      position: fixed;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 9999px;
+      filter: drop-shadow(0 8px 16px rgba(14, 116, 144, 0.08));
+      pointer-events: none;
+      z-index: 1;
+      animation: driftCloud linear infinite;
+    }
+    .cloud::before, .cloud::after {
+      content: '';
+      position: absolute;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 9999px;
+    }
+    .cloud-lg { width: 156px; height: 50px; }
+    .cloud-lg::before { width: 66px; height: 66px; top: -32px; left: 26px; }
+    .cloud-lg::after  { width: 50px; height: 50px; top: -22px; left: 76px; }
+    .cloud-md { width: 116px; height: 38px; }
+    .cloud-md::before { width: 48px; height: 48px; top: -24px; left: 18px; }
+    .cloud-md::after  { width: 38px; height: 38px; top: -16px; left: 54px; }
+    .cloud-sm { width: 86px; height: 28px; }
+    .cloud-sm::before { width: 36px; height: 36px; top: -18px; left: 14px; }
+    .cloud-sm::after  { width: 28px; height: 28px; top: -12px; left: 40px; }
+
+    @keyframes driftCloud {
+      from { transform: translateX(-220px); }
+      to   { transform: translateX(calc(100vw + 220px)); }
+    }
+
+    .hills-layer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 110px;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    /* =====================================================================
+       PLAYFUL 3D GLASS CARDS & BUTTONS
+       ===================================================================== */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 3px solid rgba(255, 255, 255, 0.96);
+      box-shadow:
+        0 18px 40px -12px rgba(2, 132, 199, 0.25),
+        0 6px 0 rgba(14, 165, 233, 0.14);
+    }
+
+    .btn-bouncy {
+      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease, filter 0.15s ease;
+    }
+    .btn-bouncy:hover { transform: translateY(-2px); filter: brightness(1.04); }
+    .btn-bouncy:active { transform: translateY(3px) scale(0.97); }
+
+    .btn-play {
+      background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
+      box-shadow: 0 6px 0 #15803d, 0 12px 24px rgba(22, 163, 74, 0.35);
+    }
+    .btn-play:active {
+      box-shadow: 0 2px 0 #15803d, 0 4px 10px rgba(22, 163, 74, 0.25);
+    }
+
+    .topic-chip {
+      transition: all 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 3px 0 rgba(148, 163, 184, 0.42);
+    }
+    .topic-chip.selected {
+      background: linear-gradient(180deg, #8b5cf6 0%, #7c3aed 100%);
+      color: #ffffff;
+      border-color: #6d28d9;
+      box-shadow: 0 4px 0 #5b21b6, 0 6px 14px rgba(124, 58, 237, 0.3);
+      transform: translateY(-2px);
+    }
+    .topic-chip.selected .chip-sub {
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    /* =====================================================================
+       BALLOONS, HITBOXES & ANIMATIONS
+       ===================================================================== */
+    #balloon-arena {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .balloon-wrap {
+      position: absolute;
+      left: 0;
+      top: 0;
+      will-change: transform;
+      pointer-events: auto;
+      cursor: pointer;
+      touch-action: manipulation;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 8px; /* Extra generous touch hitbox */
+      transform-origin: center center;
+    }
+
+    .balloon-sway {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: gentleSway var(--sway-dur, 3.2s) ease-in-out infinite alternate;
+      animation-delay: var(--sway-delay, 0s);
+    }
+    @keyframes gentleSway {
+      0%   { transform: translateX(-10px) rotate(-3.5deg); }
+      100% { transform: translateX(10px) rotate(3.5deg); }
+    }
+
+    .balloon-body {
+      position: relative;
+      width: var(--b-w, 128px);
+      height: var(--b-h, 146px);
+      transition: transform 0.14s ease, filter 0.2s ease;
+    }
+    .balloon-wrap:hover .balloon-body {
+      transform: scale(1.06);
+    }
+
+    /* Label inside balloon supports fractions, roots & short Tamil words cleanly */
+    .balloon-label {
+      position: absolute;
+      top: 45%;
+      left: 50%;
+      width: 84%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      color: #ffffff;
+      text-shadow: 0 2px 5px rgba(0, 0, 0, 0.38), 0 0 2px rgba(0, 0, 0, 0.25);
+      pointer-events: none;
+      line-height: 1.15;
+      word-break: break-word;
+    }
+
+    /* Hint glow effect */
+    .balloon-wrap.hint-glow .balloon-body {
+      animation: hintPulse 0.85s ease-in-out infinite alternate;
+    }
+    @keyframes hintPulse {
+      0%   { transform: scale(1.02); filter: drop-shadow(0 0 10px #fde047) drop-shadow(0 0 20px #facc15); }
+      100% { transform: scale(1.12); filter: drop-shadow(0 0 18px #fef08a) drop-shadow(0 0 36px #f59e0b); }
+    }
+
+    /* Pop burst animation */
+    .balloon-wrap.popping {
+      pointer-events: none;
+      animation: popScale 0.22s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    @keyframes popScale {
+      0%   { transform: var(--cur-transform) scale(1); opacity: 1; }
+      55%  { transform: var(--cur-transform) scale(1.32); opacity: 0.9; }
+      100% { transform: var(--cur-transform) scale(1.65); opacity: 0; }
+    }
+
+    /* Wrong answer wobble */
+    .balloon-wrap.wobble .balloon-body {
+      animation: wrongBuzz 0.42s ease-in-out;
+    }
+    @keyframes wrongBuzz {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      18% { transform: translateX(-10px) rotate(-8deg); filter: drop-shadow(0 0 12px rgba(239, 68, 68, 0.9)); }
+      36% { transform: translateX(10px) rotate(8deg);  filter: drop-shadow(0 0 12px rgba(239, 68, 68, 0.9)); }
+      54% { transform: translateX(-7px) rotate(-5deg); }
+      72% { transform: translateX(7px) rotate(5deg); }
+    }
+
+    .floating-feedback {
+      position: fixed;
+      z-index: 45;
+      pointer-events: none;
+      font-family: var(--font-display);
+      font-weight: 700;
+      text-shadow: 0 3px 0 rgba(0, 0, 0, 0.18), 0 6px 14px rgba(0, 0, 0, 0.2);
+      animation: floatUpFade 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes floatUpFade {
+      0%   { opacity: 1; transform: translate(-50%, 0) scale(0.75); }
+      25%  { opacity: 1; transform: translate(-50%, -22px) scale(1.15); }
+      100% { opacity: 0; transform: translate(-50%, -82px) scale(1); }
+    }
+
+    .particle {
+      position: fixed;
+      z-index: 38;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+
+    .question-pop {
+      animation: qPop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes qPop {
+      0%   { transform: scale(0.86); opacity: 0.6; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .mistake-flash {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      pointer-events: none;
+      box-shadow: inset 0 0 85px 24px rgba(239, 68, 68, 0.55);
+      opacity: 0;
+      transition: opacity 0.18s ease;
+    }
+    .mistake-flash.active { opacity: 1; }
+
+    /* Badge toast */
+    .badge-toast {
+      animation: badgeInOut 2.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    @keyframes badgeInOut {
+      0%   { opacity: 0; transform: translate(-50%, -24px) scale(0.7); }
+      14%  { opacity: 1; transform: translate(-50%, 0) scale(1.06); }
+      22%  { opacity: 1; transform: translate(-50%, 0) scale(1); }
+      82%  { opacity: 1; transform: translate(-50%, 0) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -20px) scale(0.85); }
+    }
+
+    .nice-scroll::-webkit-scrollbar { width: 6px; }
+    .nice-scroll::-webkit-scrollbar-track { background: rgba(241, 245, 249, 0.6); border-radius: 999px; }
+    .nice-scroll::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.6); border-radius: 999px; }
+  </style>
+</head>
+<body class="relative h-screen w-screen overflow-hidden select-none">
+
+  <!-- ===================== TOP SCHOOL MARQUEE ===================== -->
+  <div class="fixed top-0 left-0 right-0 z-50 h-8 bg-gradient-to-r from-indigo-700 via-sky-700 to-indigo-700 text-white shadow-md flex items-center overflow-hidden border-b border-white/25">
+    <div class="marquee-track text-xs sm:text-sm font-bold tracking-wide flex items-center gap-10 pr-10">
+      <span>🏫 GHSS Kaniyambadi • Vellore District</span>
+      <span>✨ Trigo Pop! – 9th Std Trigonometric Ratios &amp; Values</span>
+      <span>👨‍🏫 Educator: K. Sankar, BT Assistant (Maths)</span>
+      <span>🎯 Practice • Learn • Master Trigonometry!</span>
+      <span>🏫 GHSS Kaniyambadi • Vellore District</span>
+      <span>✨ Trigo Pop! – 9th Std Trigonometric Ratios &amp; Values</span>
+      <span>👨‍🏫 Educator: K. Sankar, BT Assistant (Maths)</span>
+      <span>🎯 Practice • Learn • Master Trigonometry!</span>
+    </div>
+  </div>
+
+  <!-- ===================== SKY, SUN, CLOUDS & HILLS ===================== -->
+  <div class="sun-glow"></div>
+  <div class="cloud cloud-lg" style="top: 11%; animation-duration: 42s; animation-delay: -6s; opacity: 0.9;"></div>
+  <div class="cloud cloud-md" style="top: 23%; animation-duration: 50s; animation-delay: -24s; opacity: 0.8;"></div>
+  <div class="cloud cloud-sm" style="top: 39%; animation-duration: 34s; animation-delay: -12s; opacity: 0.72;"></div>
+  <div class="cloud cloud-lg" style="top: 56%; animation-duration: 58s; animation-delay: -30s; opacity: 0.6;"></div>
+  <div class="cloud cloud-md" style="top: 72%; animation-duration: 46s; animation-delay: -16s; opacity: 0.52;"></div>
+
+  <div class="hills-layer">
+    <svg viewBox="0 0 1440 160" preserveAspectRatio="none" class="w-full h-full">
+      <path d="M0,90 C240,20 480,150 760,80 C1040,10 1260,120 1440,65 L1440,160 L0,160 Z" fill="#86efac" opacity="0.75"></path>
+      <path d="M0,115 C320,65 620,160 980,95 C1180,60 1320,110 1440,95 L1440,160 L0,160 Z" fill="#4ade80" opacity="0.88"></path>
+      <path d="M0,138 C360,112 720,165 1100,126 C1260,110 1360,132 1440,128 L1440,160 L0,160 Z" fill="#22c55e" opacity="0.92"></path>
+    </svg>
+  </div>
+
+  <!-- Mistake Red Edge Flash -->
+  <div id="mistake-flash" class="mistake-flash"></div>
+
+  <!-- Badge Celebration Toast Container -->
+  <div id="badge-toast-area" class="fixed top-28 left-0 right-0 z-50 pointer-events-none"></div>
+
+  <!-- Floating Balloon Arena -->
+  <div id="balloon-arena"></div>
+
+  <!-- Global Top-Right Controls: Language Toggle & Sound Toggle -->
+  <div class="fixed top-10 right-3 z-50 flex items-center gap-2">
+    <button id="lang-toggle" aria-label="Switch Language"
+      class="btn-bouncy h-10 px-3 rounded-full bg-white/95 hover:bg-white text-indigo-700 font-bold text-xs sm:text-sm shadow-lg border-2 border-white flex items-center gap-1.5">
+      <span>🌐</span>
+      <span id="lang-label">தமிழ்</span>
+    </button>
+    <button id="sound-toggle" aria-label="Toggle Sound"
+      class="btn-bouncy w-10 h-10 rounded-full bg-white/95 hover:bg-white text-sky-600 shadow-lg border-2 border-white flex items-center justify-center">
+      <svg id="icon-sound-on" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" opacity="0.2"></polygon>
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+      <svg id="icon-sound-off" class="w-5 h-5 hidden text-rose-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" opacity="0.15"></polygon>
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+    </button>
+  </div>
+
+  <!-- ===================== 1. HOME / SETUP SCREEN ===================== -->
+  <main id="screen-home" class="relative z-20 flex items-center justify-center w-full h-full pt-12 pb-3 px-3 sm:px-5">
+    <div class="glass-card rounded-3xl w-full max-w-2xl max-h-[86vh] overflow-y-auto nice-scroll p-5 sm:p-6">
+      <!-- Title & Educator Badge -->
+      <div class="text-center mb-4">
+        <div class="inline-flex flex-wrap items-center justify-center gap-2 mb-2">
+          <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 font-bold text-[11px] uppercase tracking-wider border border-amber-200" data-i18n="stdBadge">
+            📐 TN 9th Std Maths
+          </span>
+          <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 font-bold text-[11px] border border-indigo-200">
+            👨‍🏫 K. Sankar, BT Assistant
+          </span>
+        </div>
+        <h1 class="font-display text-3xl sm:text-5xl font-bold text-sky-600 drop-shadow-sm tracking-tight leading-tight">
+          Trigo <span class="text-rose-500">Pop!</span>
+        </h1>
+        <p class="text-slate-600 font-semibold text-xs sm:text-sm mt-1" data-i18n="subtitle">
+          Pop the right trigonometric ratio &amp; angle value balloon!
+        </p>
+      </div>
+
+      <!-- Step 1: Topic Selector -->
+      <section class="mb-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <h2 class="font-display text-base sm:text-lg font-bold text-slate-800 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-violet-100 text-violet-700 text-xs flex items-center justify-center font-bold">1</span>
+            <span data-i18n="stepTopics">Choose Topics</span>
+          </h2>
+          <button id="btn-mix-all" class="btn-bouncy text-xs font-bold px-3 py-1.5 rounded-full bg-amber-400 hover:bg-amber-300 text-amber-950 border border-amber-500/30 shadow-sm" data-i18n="mixAll">
+            ✨ Mix All
+          </button>
+        </div>
+
+        <div id="topic-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <button type="button" data-topic="basic" class="topic-chip selected text-left p-3 rounded-2xl border-2 border-violet-600">
+            <div class="font-display text-sm sm:text-base font-bold flex items-center gap-1.5">
+              <span>📏</span> <span data-i18n="topicBasic">Basic Ratios</span>
+            </div>
+            <div class="chip-sub text-[11px] font-semibold mt-0.5 leading-snug" data-i18n="topicBasicSub">
+              sin, cos, tan, cosec, sec, cot &amp; reciprocals
+            </div>
+          </button>
+          <button type="button" data-topic="values" class="topic-chip selected text-left p-3 rounded-2xl border-2 border-violet-600">
+            <div class="font-display text-sm sm:text-base font-bold flex items-center gap-1.5">
+              <span>📊</span> <span data-i18n="topicValues">Angle Values</span>
+            </div>
+            <div class="chip-sub text-[11px] font-semibold mt-0.5 leading-snug" data-i18n="topicValuesSub">
+              0°, 30°, 45°, 60°, 90° exact values
+            </div>
+          </button>
+          <button type="button" data-topic="comp" class="topic-chip selected text-left p-3 rounded-2xl border-2 border-violet-600">
+            <div class="font-display text-sm sm:text-base font-bold flex items-center gap-1.5">
+              <span>🔄</span> <span data-i18n="topicComp">Complementary</span>
+            </div>
+            <div class="chip-sub text-[11px] font-semibold mt-0.5 leading-snug" data-i18n="topicCompSub">
+              sin(90°−θ), cos(90°−θ), tan(90°−θ)…
+            </div>
+          </button>
+        </div>
+        <p id="topic-hint" class="text-xs font-bold text-rose-500 mt-1.5 text-center hidden" data-i18n="pickOneTopic">
+          Please select at least one topic!
+        </p>
+      </section>
+
+      <!-- Step 2 & 3: Speed & Game Mode -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-5">
+        <!-- Speed -->
+        <section>
+          <h2 class="font-display text-base sm:text-lg font-bold text-slate-800 flex items-center gap-2 mb-2">
+            <span class="w-6 h-6 rounded-full bg-sky-100 text-sky-700 text-xs flex items-center justify-center font-bold">2</span>
+            <span data-i18n="stepSpeed">Balloon Speed</span>
+          </h2>
+          <div class="grid grid-cols-3 gap-2" id="speed-selector">
+            <button data-speed="vslow" class="speed-btn btn-bouncy py-2.5 px-1.5 rounded-2xl border-2 border-sky-500 bg-sky-500 text-white font-bold text-xs flex flex-col items-center gap-0.5 shadow-md">
+              <span>🐌</span><span data-i18n="speedVSlow">Very Slow</span>
+            </button>
+            <button data-speed="slow" class="speed-btn btn-bouncy py-2.5 px-1.5 rounded-2xl border-2 border-slate-200 bg-white text-slate-700 font-bold text-xs flex flex-col items-center gap-0.5">
+              <span>🐢</span><span data-i18n="speedSlow">Slow</span>
+            </button>
+            <button data-speed="medium" class="speed-btn btn-bouncy py-2.5 px-1.5 rounded-2xl border-2 border-slate-200 bg-white text-slate-700 font-bold text-xs flex flex-col items-center gap-0.5">
+              <span>🎈</span><span data-i18n="speedMedium">Medium</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Mode -->
+        <section>
+          <h2 class="font-display text-base sm:text-lg font-bold text-slate-800 flex items-center gap-2 mb-2">
+            <span class="w-6 h-6 rounded-full bg-rose-100 text-rose-700 text-xs flex items-center justify-center font-bold">3</span>
+            <span data-i18n="stepMode">Game Mode</span>
+          </h2>
+          <div class="grid grid-cols-3 gap-2" id="mode-selector">
+            <button data-mode="practice" class="mode-btn btn-bouncy py-2.5 px-1.5 rounded-2xl border-2 border-emerald-500 bg-emerald-500 text-white font-bold text-xs flex flex-col items-center gap-0.5 shadow-md">
+              <span>🧘</span><span data-i18n="modePractice">Practice</span>
+            </button>
+            <button data-mode="timed" class="mode-btn btn-bouncy py-2.5 px-1.5 rounded-2xl border-2 border-slate-200 bg-white text-slate-700 font-bold text-xs flex flex-col items-center gap-0.5">
+              <span>⏱️</span><span data-i18n="modeTimed">60s</span>
+            </button>
+            <button data-mode="lives" class="mode-btn btn-bouncy py-2.5 px-1.5 rounded-2xl border-2 border-slate-200 bg-white text-slate-700 font-bold text-xs flex flex-col items-center gap-0.5">
+              <span>❤️</span><span data-i18n="modeLives">3 Lives</span>
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <!-- High Score + Start Button -->
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-slate-200/80">
+        <div class="flex items-center gap-2.5 bg-amber-50 border border-amber-200 rounded-2xl px-4 py-2 w-full sm:w-auto justify-center sm:justify-start">
+          <span class="text-xl">🏆</span>
+          <div>
+            <div class="text-[10px] font-bold uppercase tracking-wider text-amber-700 leading-none" data-i18n="bestScore">Best Score</div>
+            <div id="home-high-score" class="font-display text-xl font-bold text-amber-900 leading-tight">0</div>
+          </div>
+        </div>
+        <button id="btn-start-game" class="btn-bouncy btn-play w-full sm:w-auto px-9 py-3.5 rounded-2xl text-white font-display text-xl sm:text-2xl font-bold tracking-wide flex items-center justify-center gap-2">
+          <span data-i18n="startBtn">Start Popping!</span>
+          <span>▶</span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===================== 2. GAMEPLAY HUD ===================== -->
+  <header id="screen-hud" class="hidden fixed top-10 left-0 right-0 z-30 px-2.5 sm:px-4 pointer-events-none">
+    <div class="max-w-5xl mx-auto flex flex-col gap-2">
+      <!-- Top Controls Row (space on right for lang + sound buttons) -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pr-28 sm:pr-32">
+        <div class="flex items-center gap-1.5 pointer-events-auto">
+          <button id="btn-pause" class="btn-bouncy h-10 px-3 rounded-2xl bg-white/92 hover:bg-white text-slate-700 font-bold text-xs sm:text-sm shadow-md border-2 border-white flex items-center gap-1">
+            <span>⏸</span><span class="hidden sm:inline" data-i18n="pause">Pause</span>
+          </button>
+          <button id="btn-hint" class="btn-bouncy h-10 px-3 rounded-2xl bg-amber-300 hover:bg-amber-200 text-amber-950 font-bold text-xs sm:text-sm shadow-md border-2 border-white flex items-center gap-1">
+            <span>💡</span><span data-i18n="hint">Hint</span>
+          </button>
+          <button id="btn-hud-menu" class="btn-bouncy h-10 px-3 rounded-2xl bg-white/92 hover:bg-white text-slate-700 font-bold text-xs sm:text-sm shadow-md border-2 border-white flex items-center gap-1">
+            <span>🏠</span><span class="hidden md:inline" data-i18n="topics">Topics</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <!-- Score -->
+          <div class="h-10 px-3 rounded-2xl bg-white/92 shadow-md border-2 border-white flex items-center gap-1">
+            <span class="text-amber-500 text-base">⭐</span>
+            <span id="hud-score" class="font-display text-lg font-bold text-slate-800">0</span>
+          </div>
+          <!-- Streak -->
+          <div class="h-10 px-3 rounded-2xl bg-white/92 shadow-md border-2 border-white flex items-center gap-1">
+            <span class="text-orange-500 text-base">🔥</span>
+            <span id="hud-streak" class="font-display text-lg font-bold text-slate-800">0</span>
+          </div>
+          <!-- Status (Practice / Timer / Lives) -->
+          <div class="h-10 px-3 rounded-2xl bg-white/92 shadow-md border-2 border-white flex items-center gap-1">
+            <span id="hud-status-text" class="font-display text-sm sm:text-base font-bold text-emerald-600">∞</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Center Question Banner -->
+      <div class="flex justify-center">
+        <div id="question-card" class="glass-card rounded-3xl px-5 sm:px-9 py-2 sm:py-2.5 inline-flex flex-wrap items-center justify-center gap-2 sm:gap-3 border-4 border-white shadow-xl max-w-[94vw]">
+          <span id="hud-q-category" class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-700 font-bold text-[11px] uppercase tracking-wider">
+            Ratio
+          </span>
+          <div id="hud-question" class="font-display text-2xl sm:text-4xl font-bold text-slate-800 tracking-wide text-center">
+            sin 30° = ?
+          </div>
+          <span id="streak-multiplier-badge" class="hidden px-2.5 py-0.5 rounded-full bg-orange-500 text-white font-display text-xs sm:text-sm font-bold shadow">
+            2×
+          </span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Bottom-left tiny mode helper strip during gameplay -->
+  <div id="hud-footer-tip" class="hidden fixed bottom-2.5 left-3 z-20 pointer-events-none">
+    <span class="px-3 py-1 rounded-full bg-white/75 backdrop-blur-sm text-slate-700 font-bold text-[11px] shadow-sm border border-white/80" data-i18n="practiceTip">
+      🧘 Practice Mode: Balloons bounce gently — take your time!
+    </span>
+  </div>
+
+  <!-- ===================== 3. PAUSE OVERLAY ===================== -->
+  <div id="screen-pause" class="hidden fixed inset-0 z-40 bg-sky-900/45 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-3xl p-7 w-full max-w-sm text-center">
+      <div class="text-5xl mb-2">⏸️</div>
+      <h2 class="font-display text-3xl font-bold text-slate-800 mb-1" data-i18n="pausedTitle">Game Paused</h2>
+      <p class="text-slate-600 font-semibold text-sm mb-6" data-i18n="pausedSub">Take a breather! Your balloons are waiting.</p>
+      <div class="flex flex-col gap-3">
+        <button id="btn-resume" class="btn-bouncy btn-play py-3 rounded-2xl text-white font-display text-xl font-bold" data-i18n="resumeBtn">
+          Resume Game ▶
+        </button>
+        <button id="btn-pause-restart" class="btn-bouncy py-3 rounded-2xl bg-sky-500 hover:bg-sky-400 text-white font-display text-lg font-bold shadow-md" data-i18n="restartBtn">
+          Restart Round ↻
+        </button>
+        <button id="btn-pause-menu" class="btn-bouncy py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-base" data-i18n="changeTopics">
+          Choose Topics
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== 4. GAME OVER / SUMMARY SCREEN ===================== -->
+  <div id="screen-gameover" class="hidden fixed inset-0 z-40 bg-sky-900/45 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+    <div class="glass-card rounded-3xl w-full max-w-xl max-h-[88vh] overflow-y-auto nice-scroll p-6 text-center">
+      <div id="gameover-emoji" class="text-5xl mb-1">🎉</div>
+      <h2 id="gameover-title" class="font-display text-3xl sm:text-4xl font-bold text-sky-600">Great Job!</h2>
+      <p id="gameover-new-best" class="hidden inline-block mt-1 px-3 py-1 rounded-full bg-amber-400 text-amber-950 font-bold text-xs uppercase tracking-wider shadow-sm" data-i18n="newBest">
+        🏆 New High Score!
+      </p>
+
+      <!-- Stats -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 my-4">
+        <div class="bg-sky-50 border-2 border-sky-100 rounded-2xl p-2.5">
+          <div class="text-[11px] font-bold uppercase text-sky-600" data-i18n="statScore">Score</div>
+          <div id="stat-score" class="font-display text-2xl font-bold text-slate-800">0</div>
+        </div>
+        <div class="bg-emerald-50 border-2 border-emerald-100 rounded-2xl p-2.5">
+          <div class="text-[11px] font-bold uppercase text-emerald-600" data-i18n="statCorrect">Correct</div>
+          <div id="stat-correct" class="font-display text-2xl font-bold text-slate-800">0</div>
+        </div>
+        <div class="bg-violet-50 border-2 border-violet-100 rounded-2xl p-2.5">
+          <div class="text-[11px] font-bold uppercase text-violet-600" data-i18n="statAccuracy">Accuracy</div>
+          <div id="stat-accuracy" class="font-display text-2xl font-bold text-slate-800">0%</div>
+        </div>
+        <div class="bg-orange-50 border-2 border-orange-100 rounded-2xl p-2.5">
+          <div class="text-[11px] font-bold uppercase text-orange-600" data-i18n="statStreak">Best Streak</div>
+          <div id="stat-streak" class="font-display text-2xl font-bold text-slate-800">0</div>
+        </div>
+      </div>
+
+      <!-- Earned Star Badges -->
+      <div id="badges-section" class="hidden mb-4">
+        <h3 class="font-display text-sm font-bold text-amber-700 mb-1.5" data-i18n="badgesEarned">🏅 Badges Earned</h3>
+        <div id="badges-list" class="flex flex-wrap justify-center gap-2"></div>
+      </div>
+
+      <!-- Missed Questions Review Table -->
+      <div id="missed-section" class="hidden text-left mb-4">
+        <h3 class="font-display text-base font-bold text-rose-600 mb-2 flex items-center gap-1.5" data-i18n="reviewMissed">
+          📝 Let's Review Missed Questions
+        </h3>
+        <div id="missed-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-40 overflow-y-auto nice-scroll pr-1"></div>
+      </div>
+
+      <div id="perfect-section" class="hidden mb-4 py-2.5 px-4 rounded-2xl bg-emerald-50 border-2 border-emerald-200 text-emerald-700 font-bold text-sm" data-i18n="perfectMsg">
+        🌟 Perfect round! You didn't miss a single question!
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3 justify-center">
+        <button id="btn-play-again" class="btn-bouncy btn-play flex-1 py-3 px-6 rounded-2xl text-white font-display text-xl font-bold" data-i18n="playAgain">
+          Play Again ↻
+        </button>
+        <button id="btn-choose-topics" class="btn-bouncy flex-1 py-3 px-6 rounded-2xl bg-violet-500 hover:bg-violet-400 text-white font-display text-xl font-bold shadow-md" data-i18n="changeTopics">
+          Choose Topics
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== GAME LOGIC & CURRICULUM DATA ===================== -->
+  <script>
+    (() => {
+      'use strict';
+
+      /* -------------------------------------------------------------------
+         1. BILINGUAL I18N DICTIONARY (English & தமிழ்)
+         ------------------------------------------------------------------- */
+      const I18N = {
+        en: {
+          langSwitch: 'தமிழ்',
+          stdBadge: '📐 TN 9th Std Maths',
+          subtitle: 'Pop the right trigonometric ratio & angle value balloon!',
+          stepTopics: 'Choose Topics',
+          mixAll: '✨ Mix All',
+          topicBasic: 'Basic Ratios',
+          topicBasicSub: 'sin, cos, tan, cosec, sec, cot & reciprocals',
+          topicValues: 'Angle Values',
+          topicValuesSub: '0°, 30°, 45°, 60°, 90° exact values',
+          topicComp: 'Complementary',
+          topicCompSub: 'sin(90°−θ), cos(90°−θ), tan(90°−θ)…',
+          pickOneTopic: 'Please select at least one topic!',
+          stepSpeed: 'Balloon Speed',
+          speedVSlow: 'Very Slow',
+          speedSlow: 'Slow',
+          speedMedium: 'Medium',
+          stepMode: 'Game Mode',
+          modePractice: 'Practice',
+          modeTimed: '60s',
+          modeLives: '3 Lives',
+          bestScore: 'Best Score',
+          startBtn: 'Start Popping!',
+          pause: 'Pause',
+          hint: 'Hint',
+          topics: 'Topics',
+          practiceTip: '🧘 Practice Mode: Balloons bounce gently — take your time!',
+          pausedTitle: 'Game Paused',
+          pausedSub: 'Take a breather! Your balloons are waiting.',
+          resumeBtn: 'Resume Game ▶',
+          restartBtn: 'Restart Round ↻',
+          changeTopics: 'Choose Topics',
+          newBest: '🏆 New High Score!',
+          statScore: 'Score',
+          statCorrect: 'Correct',
+          statAccuracy: 'Accuracy',
+          statStreak: 'Best Streak',
+          badgesEarned: '🏅 Badges Earned',
+          reviewMissed: '📝 Let\'s Review Missed Questions',
+          perfectMsg: '🌟 Perfect round! You didn\'t miss a single question!',
+          playAgain: 'Play Again ↻',
+          roundComplete: 'Round Complete!',
+          greatJob: 'Great Job!',
+          awesomeRecord: 'Awesome Record!',
+          oops: 'Oops!',
+          missedIt: 'Missed it!',
+          catBasic: 'Basic Ratio',
+          catValues: 'Standard Value',
+          catComp: 'Complementary',
+          undefinedVal: 'Undefined',
+          badge5: '⭐ Rising Star (5 Streak)',
+          badge10: '🌟 Trigo Hero (10 Streak)',
+          badge15: '👑 Maths Champion (15 Streak)',
+        },
+        ta: {
+          langSwitch: 'English',
+          stdBadge: '📐 9-ஆம் வகுப்பு கணிதம்',
+          subtitle: 'சரியான முக்கோணவியல் விகிதம் மற்றும் மதிப்பு பலூனைத் தட்டி வெடிக்கவும்!',
+          stepTopics: 'தலைப்புகளைத் தேர்ந்தெடுக்கவும்',
+          mixAll: '✨ அனைத்தும்',
+          topicBasic: 'அடிப்படை விகிதங்கள்',
+          topicBasicSub: 'sin, cos, tan, cosec, sec, cot & தலைகீழிகள்',
+          topicValues: 'கோண மதிப்புகள்',
+          topicValuesSub: '0°, 30°, 45°, 60°, 90° துல்லிய மதிப்புகள்',
+          topicComp: 'நிரப்புக் கோணங்கள்',
+          topicCompSub: 'sin(90°−θ), cos(90°−θ), tan(90°−θ)…',
+          pickOneTopic: 'குறைந்தது ஒரு தலைப்பையாவது தேர்ந்தெடுக்கவும்!',
+          stepSpeed: 'பலூன் வேகம்',
+          speedVSlow: 'மிக மெதுவு',
+          speedSlow: 'மெதுவு',
+          speedMedium: 'மிதமானது',
+          stepMode: 'விளையாட்டு முறை',
+          modePractice: 'பயிற்சி',
+          modeTimed: '60 விநாடி',
+          modeLives: '3 உயிர்கள்',
+          bestScore: 'உயர்ந்த மதிப்பெண்',
+          startBtn: 'விளையாட்டைத் தொடங்கு!',
+          pause: 'நிறுத்து',
+          hint: 'உதவி',
+          topics: 'தலைப்புகள்',
+          practiceTip: '🧘 பயிற்சி முறை: பலூன்கள் மெதுவாக மிதக்கும் — நிதானமாகத் தட்டவும்!',
+          pausedTitle: 'நிறுத்தப்பட்டுள்ளது',
+          pausedSub: 'சிறிது ஓய்வு எடுங்கள்! பலூன்கள் காத்திருக்கின்றன.',
+          resumeBtn: 'தொடரவும் ▶',
+          restartBtn: 'மீண்டும் தொடங்கு ↻',
+          changeTopics: 'தலைப்புகள் தேர்வு',
+          newBest: '🏆 புதிய சாதனை!',
+          statScore: 'மதிப்பெண்',
+          statCorrect: 'சரியானவை',
+          statAccuracy: 'துல்லியம்',
+          statStreak: 'தொடர் வெற்றி',
+          badgesEarned: '🏅 பெற்ற பதக்கங்கள்',
+          reviewMissed: '📝 தவறவிட்ட கேள்விகள் (மறுபார்வை)',
+          perfectMsg: '🌟 மிகச் சிறப்பு! ஒரு கேள்வியைக்கூட தவறவிடவில்லை!',
+          playAgain: 'மீண்டும் விளையாடு ↻',
+          roundComplete: 'சுற்று முடிந்தது!',
+          greatJob: 'மிக நன்று!',
+          awesomeRecord: 'அருமையான சாதனை!',
+          oops: 'தவறு!',
+          missedIt: 'தவறவிட்டீர்கள்!',
+          catBasic: 'அடிப்படை விகிதம்',
+          catValues: 'கோண மதிப்பு',
+          catComp: 'நிரப்புக் கோணம்',
+          undefinedVal: 'வரையறுக்கப்படாதது',
+          badge5: '⭐ வளரும் நட்சத்திரம் (5 தொடர்)',
+          badge10: '🌟 கணித வீரர் (10 தொடர்)',
+          badge15: '👑 கணிதச் சக்கரவர்த்தி (15 தொடர்)',
+        }
+      };
+
+      /* -------------------------------------------------------------------
+         2. TN 9TH STD TRIGONOMETRY QUESTION BANK
+         ------------------------------------------------------------------- */
+      function buildQuestionBank(lang) {
+        const undef = I18N[lang].undefinedVal;
+
+        const basic = [
+          // Side ratios
+          { q: 'sin θ = ?', a: 'Opp / Hyp', pool: ['Opp / Hyp', 'Adj / Hyp', 'Opp / Adj', 'Hyp / Opp', 'Hyp / Adj', 'Adj / Opp'], cat: 'basic' },
+          { q: 'cos θ = ?', a: 'Adj / Hyp', pool: ['Opp / Hyp', 'Adj / Hyp', 'Opp / Adj', 'Hyp / Opp', 'Hyp / Adj', 'Adj / Opp'], cat: 'basic' },
+          { q: 'tan θ = ?', a: 'Opp / Adj', pool: ['Opp / Hyp', 'Adj / Hyp', 'Opp / Adj', 'Hyp / Opp', 'Hyp / Adj', 'Adj / Opp'], cat: 'basic' },
+          { q: 'cosec θ = ?', a: 'Hyp / Opp', pool: ['Opp / Hyp', 'Adj / Hyp', 'Opp / Adj', 'Hyp / Opp', 'Hyp / Adj', 'Adj / Opp'], cat: 'basic' },
+          { q: 'sec θ = ?', a: 'Hyp / Adj', pool: ['Opp / Hyp', 'Adj / Hyp', 'Opp / Adj', 'Hyp / Opp', 'Hyp / Adj', 'Adj / Opp'], cat: 'basic' },
+          { q: 'cot θ = ?', a: 'Adj / Opp', pool: ['Opp / Hyp', 'Adj / Hyp', 'Opp / Adj', 'Hyp / Opp', 'Hyp / Adj', 'Adj / Opp'], cat: 'basic' },
+          // Reciprocal & quotient identities
+          { q: '1 / sin θ = ?', a: 'cosec θ', pool: ['sin θ', 'cos θ', 'tan θ', 'cosec θ', 'sec θ', 'cot θ'], cat: 'basic' },
+          { q: '1 / cos θ = ?', a: 'sec θ', pool: ['sin θ', 'cos θ', 'tan θ', 'cosec θ', 'sec θ', 'cot θ'], cat: 'basic' },
+          { q: '1 / tan θ = ?', a: 'cot θ', pool: ['sin θ', 'cos θ', 'tan θ', 'cosec θ', 'sec θ', 'cot θ'], cat: 'basic' },
+          { q: '1 / cosec θ = ?', a: 'sin θ', pool: ['sin θ', 'cos θ', 'tan θ', 'cosec θ', 'sec θ', 'cot θ'], cat: 'basic' },
+          { q: '1 / sec θ = ?', a: 'cos θ', pool: ['sin θ', 'cos θ', 'tan θ', 'cosec θ', 'sec θ', 'cot θ'], cat: 'basic' },
+          { q: '1 / cot θ = ?', a: 'tan θ', pool: ['sin θ', 'cos θ', 'tan θ', 'cosec θ', 'sec θ', 'cot θ'], cat: 'basic' },
+          { q: 'sin θ / cos θ = ?', a: 'tan θ', pool: ['sin θ', 'cos θ', 'tan θ', 'cosec θ', 'sec θ', 'cot θ'], cat: 'basic' },
+          { q: 'cos θ / sin θ = ?', a: 'cot θ', pool: ['sin θ', 'cos θ', 'tan θ', 'cosec θ', 'sec θ', 'cot θ'], cat: 'basic' },
+        ];
+
+        const valuePool = ['0', '1/2', '1/√2', '√3/2', '1', '1/√3', '√3', '2', '√2', '2/√3', undef];
+        const values = [
+          { q: 'sin 0° = ?', a: '0', pool: valuePool, cat: 'values' },
+          { q: 'sin 30° = ?', a: '1/2', pool: valuePool, cat: 'values' },
+          { q: 'sin 45° = ?', a: '1/√2', pool: valuePool, cat: 'values' },
+          { q: 'sin 60° = ?', a: '√3/2', pool: valuePool, cat: 'values' },
+          { q: 'sin 90° = ?', a: '1', pool: valuePool, cat: 'values' },
+
+          { q: 'cos 0° = ?', a: '1', pool: valuePool, cat: 'values' },
+          { q: 'cos 30° = ?', a: '√3/2', pool: valuePool, cat: 'values' },
+          { q: 'cos 45° = ?', a: '1/√2', pool: valuePool, cat: 'values' },
+          { q: 'cos 60° = ?', a: '1/2', pool: valuePool, cat: 'values' },
+          { q: 'cos 90° = ?', a: '0', pool: valuePool, cat: 'values' },
+
+          { q: 'tan 0° = ?', a: '0', pool: valuePool, cat: 'values' },
+          { q: 'tan 30° = ?', a: '1/√3', pool: valuePool, cat: 'values' },
+          { q: 'tan 45° = ?', a: '1', pool: valuePool, cat: 'values' },
+          { q: 'tan 60° = ?', a: '√3', pool: valuePool, cat: 'values' },
+          { q: 'tan 90° = ?', a: undef, pool: valuePool, cat: 'values' },
+
+          { q: 'cosec 0° = ?', a: undef, pool: valuePool, cat: 'values' },
+          { q: 'cosec 30° = ?', a: '2', pool: valuePool, cat: 'values' },
+          { q: 'cosec 45° = ?', a: '√2', pool: valuePool, cat: 'values' },
+          { q: 'cosec 60° = ?', a: '2/√3', pool: valuePool, cat: 'values' },
+          { q: 'cosec 90° = ?', a: '1', pool: valuePool, cat: 'values' },
+
+          { q: 'sec 0° = ?', a: '1', pool: valuePool, cat: 'values' },
+          { q: 'sec 30° = ?', a: '2/√3', pool: valuePool, cat: 'values' },
+          { q: 'sec 45° = ?', a: '√2', pool: valuePool, cat: 'values' },
+          { q: 'sec 60° = ?', a: '2', pool: valuePool, cat: 'values' },
+          { q: 'sec 90° = ?', a: undef, pool: valuePool, cat: 'values' },
+
+          { q: 'cot 0° = ?', a: undef, pool: valuePool, cat: 'values' },
+          { q: 'cot 30° = ?', a: '√3', pool: valuePool, cat: 'values' },
+          { q: 'cot 45° = ?', a: '1', pool: valuePool, cat: 'values' },
+          { q: 'cot 60° = ?', a: '1/√3', pool: valuePool, cat: 'values' },
+          { q: 'cot 90° = ?', a: '0', pool: valuePool, cat: 'values' },
+        ];
+
+        const compPool = ['sin θ', 'cos θ', 'tan θ', 'cot θ', 'sec θ', 'cosec θ'];
+        const comp = [
+          { q: 'sin(90° − θ) = ?', a: 'cos θ', pool: compPool, cat: 'comp' },
+          { q: 'cos(90° − θ) = ?', a: 'sin θ', pool: compPool, cat: 'comp' },
+          { q: 'tan(90° − θ) = ?', a: 'cot θ', pool: compPool, cat: 'comp' },
+          { q: 'cot(90° − θ) = ?', a: 'tan θ', pool: compPool, cat: 'comp' },
+          { q: 'sec(90° − θ) = ?', a: 'cosec θ', pool: compPool, cat: 'comp' },
+          { q: 'cosec(90° − θ) = ?', a: 'sec θ', pool: compPool, cat: 'comp' },
+        ];
+
+        return { basic, values, comp };
+      }
+
+      /* -------------------------------------------------------------------
+         3. CONSTANTS & GAME STATE
+         ------------------------------------------------------------------- */
+      const HIGH_SCORE_KEY = 'trigo_pop_9th_highscore_v1';
+
+      const BALLOON_PALETTES = [
+        { main: '#f43f5e', light: '#fda4af', dark: '#be123c' },
+        { main: '#3b82f6', light: '#93c5fd', dark: '#1d4ed8' },
+        { main: '#10b981', light: '#6ee7b7', dark: '#047857' },
+        { main: '#f59e0b', light: '#fde68a', dark: '#b45309' },
+        { main: '#8b5cf6', light: '#c4b5fd', dark: '#6d28d9' },
+        { main: '#ec4899', light: '#f9a8d4', dark: '#be185d' },
+        { main: '#06b6d4', light: '#67e8f9', dark: '#0e7490' },
+        { main: '#f97316', light: '#fdba74', dark: '#c2410c' },
+      ];
+
+      const SPEED_CONFIG = {
+        vslow:  { speedPx: 38, balloonCount: 4 },
+        slow:   { speedPx: 62, balloonCount: 4 },
+        medium: { speedPx: 94, balloonCount: 5 },
+      };
+
+      const state = {
+        lang: 'en',
+        selectedTopics: new Set(['basic', 'values', 'comp']),
+        speed: 'vslow',
+        mode: 'practice',
+        soundEnabled: true,
+
+        playing: false,
+        paused: false,
+        score: 0,
+        streak: 0,
+        bestStreak: 0,
+        correctCount: 0,
+        wrongCount: 0,
+        timeLeft: 60,
+        lives: 3,
+        currentQ: null,
+        lastQText: '',
+        missedQuestions: [],
+        earnedBadges: new Set(),
+        balloons: [],
+        rafId: null,
+        lastTimestamp: 0,
+        timerInterval: null,
+        transitionLock: false,
+        highScore: 0,
+      };
+
+      /* -------------------------------------------------------------------
+         4. DOM REFERENCES
+         ------------------------------------------------------------------- */
+      const el = {
+        screenHome: document.getElementById('screen-home'),
+        screenHud: document.getElementById('screen-hud'),
+        screenPause: document.getElementById('screen-pause'),
+        screenGameOver: document.getElementById('screen-gameover'),
+        hudFooterTip: document.getElementById('hud-footer-tip'),
+        arena: document.getElementById('balloon-arena'),
+        mistakeFlash: document.getElementById('mistake-flash'),
+        badgeToastArea: document.getElementById('badge-toast-area'),
+
+        langToggle: document.getElementById('lang-toggle'),
+        langLabel: document.getElementById('lang-label'),
+        soundToggle: document.getElementById('sound-toggle'),
+        iconSoundOn: document.getElementById('icon-sound-on'),
+        iconSoundOff: document.getElementById('icon-sound-off'),
+
+        btnMixAll: document.getElementById('btn-mix-all'),
+        topicHint: document.getElementById('topic-hint'),
+        homeHighScore: document.getElementById('home-high-score'),
+        btnStartGame: document.getElementById('btn-start-game'),
+
+        hudScore: document.getElementById('hud-score'),
+        hudStreak: document.getElementById('hud-streak'),
+        hudStatusText: document.getElementById('hud-status-text'),
+        hudQCategory: document.getElementById('hud-q-category'),
+        hudQuestion: document.getElementById('hud-question'),
+        questionCard: document.getElementById('question-card'),
+        streakBadge: document.getElementById('streak-multiplier-badge'),
+
+        btnPause: document.getElementById('btn-pause'),
+        btnHint: document.getElementById('btn-hint'),
+        btnHudMenu: document.getElementById('btn-hud-menu'),
+        btnResume: document.getElementById('btn-resume'),
+        btnPauseRestart: document.getElementById('btn-pause-restart'),
+        btnPauseMenu: document.getElementById('btn-pause-menu'),
+
+        gameOverEmoji: document.getElementById('gameover-emoji'),
+        gameOverTitle: document.getElementById('gameover-title'),
+        gameOverNewBest: document.getElementById('gameover-new-best'),
+        statScore: document.getElementById('stat-score'),
+        statCorrect: document.getElementById('stat-correct'),
+        statAccuracy: document.getElementById('stat-accuracy'),
+        statStreak: document.getElementById('stat-streak'),
+        badgesSection: document.getElementById('badges-section'),
+        badgesList: document.getElementById('badges-list'),
+        missedSection: document.getElementById('missed-section'),
+        missedList: document.getElementById('missed-list'),
+        perfectSection: document.getElementById('perfect-section'),
+        btnPlayAgain: document.getElementById('btn-play-again'),
+        btnChooseTopics: document.getElementById('btn-choose-topics'),
+      };
+
+      /* -------------------------------------------------------------------
+         5. LANGUAGE SWITCHING
+         ------------------------------------------------------------------- */
+      function applyLanguage() {
+        const dict = I18N[state.lang];
+        document.documentElement.lang = state.lang;
+        el.langLabel.textContent = dict.langSwitch;
+
+        document.querySelectorAll('[data-i18n]').forEach((node) => {
+          const key = node.dataset.i18n;
+          if (dict[key]) node.textContent = dict[key];
+        });
+
+        if (state.playing && state.currentQ) {
+          const catMap = { basic: dict.catBasic, values: dict.catValues, comp: dict.catComp };
+          el.hudQCategory.textContent = catMap[state.currentQ.cat] || dict.catBasic;
+        }
+      }
+
+      /* -------------------------------------------------------------------
+         6. WEB AUDIO API SOUND EFFECTS
+         ------------------------------------------------------------------- */
+      let audioCtx = null;
+
+      function ensureAudio() {
+        if (!state.soundEnabled) return null;
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playPopSound(streakBonus = 0) {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        const base = 260 + Math.min(streakBonus * 22, 220);
+        osc.frequency.setValueAtTime(base, now);
+        osc.frequency.exponentialRampToValueAtTime(base * 2.3, now + 0.06);
+        osc.frequency.exponentialRampToValueAtTime(125, now + 0.14);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.3, now + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(now); osc.stop(now + 0.17);
+
+        const chime = ctx.createOscillator();
+        const cGain = ctx.createGain();
+        chime.type = 'triangle';
+        chime.frequency.setValueAtTime(523.25 + Math.min(streakBonus * 30, 320), now + 0.04);
+        chime.frequency.exponentialRampToValueAtTime(880 + Math.min(streakBonus * 35, 360), now + 0.18);
+        cGain.gain.setValueAtTime(0.001, now + 0.04);
+        cGain.gain.linearRampToValueAtTime(0.14, now + 0.06);
+        cGain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+        chime.connect(cGain); cGain.connect(ctx.destination);
+        chime.start(now + 0.04); chime.stop(now + 0.23);
+      }
+
+      function playWrongSound() {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(185, now);
+        osc.frequency.linearRampToValueAtTime(132, now + 0.22);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.14, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(now); osc.stop(now + 0.25);
+      }
+
+      function playFanfare() {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+          const t = ctx.currentTime + idx * 0.09;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(0.001, t);
+          gain.gain.linearRampToValueAtTime(0.18, t + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(t); osc.stop(t + 0.36);
+        });
+      }
+
+      /* -------------------------------------------------------------------
+         7. HIGH SCORE STORAGE
+         ------------------------------------------------------------------- */
+      function loadHighScore() {
+        try {
+          const s = parseInt(localStorage.getItem(HIGH_SCORE_KEY), 10);
+          state.highScore = Number.isFinite(s) ? s : 0;
+        } catch {
+          state.highScore = 0;
+        }
+        el.homeHighScore.textContent = state.highScore;
+      }
+
+      function saveHighScore(val) {
+        if (val > state.highScore) {
+          state.highScore = val;
+          try { localStorage.setItem(HIGH_SCORE_KEY, String(val)); } catch {}
+          el.homeHighScore.textContent = state.highScore;
+          return true;
+        }
+        return false;
+      }
+
+      /* -------------------------------------------------------------------
+         8. QUESTION & CHOICES GENERATOR
+         ------------------------------------------------------------------- */
+      function generateQuestion() {
+        const bank = buildQuestionBank(state.lang);
+        let pool = [];
+        state.selectedTopics.forEach((t) => {
+          if (bank[t]) pool = pool.concat(bank[t]);
+        });
+        let pick;
+        let tries = 0;
+        do {
+          pick = pool[Math.floor(Math.random() * pool.length)];
+          tries++;
+        } while (pick.q === state.lastQText && tries < 10 && pool.length > 1);
+        state.lastQText = pick.q;
+        return pick;
+      }
+
+      function generateChoices(qObj, count) {
+        const set = new Set([qObj.a]);
+        const shuffled = [...qObj.pool].sort(() => Math.random() - 0.5);
+        for (const item of shuffled) {
+          if (set.size >= count) break;
+          if (item !== qObj.a) set.add(item);
+        }
+        return Array.from(set).sort(() => Math.random() - 0.5);
+      }
+
+      /* -------------------------------------------------------------------
+         9. BALLOONS (GLOSSY SVG, GENEROUS SIZING, PRACTICE BOUNCE)
+         ------------------------------------------------------------------- */
+      function createBalloonSVG(palette, gradId) {
+        return `
+          <svg viewBox="0 0 110 124" class="w-full h-full drop-shadow-lg" aria-hidden="true">
+            <defs>
+              <radialGradient id="${gradId}" cx="32%" cy="28%" r="68%">
+                <stop offset="0%" stop-color="${palette.light}" />
+                <stop offset="45%" stop-color="${palette.main}" />
+                <stop offset="100%" stop-color="${palette.dark}" />
+              </radialGradient>
+            </defs>
+            <path d="M49 104 L61 104 L58 113 L52 113 Z" fill="${palette.dark}" />
+            <path d="M55 4 C86 4 104 26 104 52 C104 79 82 99 55 106 C28 99 6 79 6 52 C6 26 24 4 55 4 Z"
+                  fill="url(#${gradId})" stroke="rgba(255,255,255,0.34)" stroke-width="2"/>
+            <ellipse cx="35" cy="31" rx="11" ry="17" transform="rotate(-24 35 31)" fill="rgba(255,255,255,0.46)"/>
+            <circle cx="27" cy="50" r="3.6" fill="rgba(255,255,255,0.36)"/>
+          </svg>
+        `;
+      }
+
+      function clearBalloons() {
+        state.balloons.forEach((b) => b.el.remove());
+        state.balloons = [];
+      }
+
+      function spawnWave() {
+        clearBalloons();
+        const cfg = SPEED_CONFIG[state.speed];
+        const choices = generateChoices(state.currentQ, cfg.balloonCount);
+
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const bw = vw < 480 ? 106 : vw < 768 ? 124 : 142;
+        const bh = Math.round(bw * 1.12);
+        const padX = 10;
+        const laneSpace = Math.max(180, vw - padX * 2 - bw - 16);
+        const stepX = choices.length > 1 ? laneSpace / (choices.length - 1) : 0;
+
+        const palettes = [...BALLOON_PALETTES].sort(() => Math.random() - 0.5);
+
+        choices.forEach((label, idx) => {
+          const isCorrect = label === state.currentQ.a;
+          const palette = palettes[idx % palettes.length];
+          const gradId = `tg_${Date.now()}_${idx}_${Math.floor(Math.random() * 999)}`;
+
+          // Dynamic font size so longer labels like "வரையறுக்கப்படாதது" or "Opp / Hyp" always fit inside the balloon
+          let fontClass = 'text-xl sm:text-2xl';
+          if (label.length > 12) fontClass = 'text-[10px] sm:text-xs';
+          else if (label.length > 8) fontClass = 'text-xs sm:text-sm';
+          else if (label.length > 5) fontClass = 'text-sm sm:text-base';
+          else if (label.length > 3) fontClass = 'text-base sm:text-lg';
+
+          const wrap = document.createElement('div');
+          wrap.className = 'balloon-wrap';
+          wrap.style.setProperty('--b-w', `${bw}px`);
+          wrap.style.setProperty('--b-h', `${bh}px`);
+          wrap.style.setProperty('--sway-dur', `${(2.8 + Math.random() * 1.2).toFixed(2)}s`);
+          wrap.style.setProperty('--sway-delay', `${(-Math.random() * 2).toFixed(2)}s`);
+
+          const x = choices.length === 1
+            ? (vw - bw) / 2
+            : Math.max(4, Math.min(vw - bw - 16, padX + idx * stepX + (Math.random() - 0.5) * 16));
+
+          // In Practice Mode, spawn right inside the visible lower sky so students see them immediately
+          const startY = state.mode === 'practice'
+            ? vh - bh - 70 - (idx % 2) * 58
+            : vh + 30 + (idx % 2) * 44 + Math.random() * 28;
+
+          wrap.style.transform = `translate3d(${x}px, ${startY}px, 0)`;
+
+          wrap.innerHTML = `
+            <div class="balloon-sway">
+              <div class="balloon-body">
+                ${createBalloonSVG(palette, gradId)}
+                <span class="balloon-label ${fontClass}">${label}</span>
+              </div>
+              <svg width="24" height="48" viewBox="0 0 24 48" class="-mt-1.5 opacity-80 pointer-events-none">
+                <path d="M12 0 Q 20 13, 10 25 T 14 48" fill="none" stroke="rgba(255,255,255,0.88)" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+            </div>
+          `;
+
+          const bObj = {
+            el: wrap,
+            label,
+            isCorrect,
+            palette,
+            x,
+            y: startY,
+            vy: -cfg.speedPx * (0.9 + Math.random() * 0.2),
+            popped: false,
+            wrongLocked: false,
+          };
+
+          wrap.addEventListener('pointerdown', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            if (!state.playing || state.paused || state.transitionLock || bObj.popped) return;
+            onBalloonTapped(bObj);
+          });
+
+          el.arena.appendChild(wrap);
+          state.balloons.push(bObj);
+        });
+      }
+
+      /* -------------------------------------------------------------------
+         10. FX: CONFETTI, FLOATING TEXT, BADGES
+         ------------------------------------------------------------------- */
+      function spawnConfetti(cx, cy, mainColor) {
+        const colors = [mainColor, '#fde047', '#ffffff', '#38bdf8', '#fb7185', '#4ade80'];
+        for (let i = 0; i < 20; i++) {
+          const p = document.createElement('div');
+          p.className = 'particle';
+          const sz = 6 + Math.random() * 7;
+          p.style.width = `${sz}px`;
+          p.style.height = `${sz * (Math.random() < 0.5 ? 1 : 0.6)}px`;
+          p.style.backgroundColor = colors[i % colors.length];
+          p.style.borderRadius = Math.random() < 0.4 ? '9999px' : '2px';
+          p.style.left = `${cx}px`;
+          p.style.top = `${cy}px`;
+          document.body.appendChild(p);
+
+          const angle = (Math.PI * 2 * i) / 20 + (Math.random() - 0.5) * 0.3;
+          const dist = 50 + Math.random() * 90;
+          const dx = Math.cos(angle) * dist;
+          const dy = Math.sin(angle) * dist + 24;
+          const rot = (Math.random() - 0.5) * 520;
+
+          p.animate([
+            { transform: 'translate(-50%, -50%) scale(1) rotate(0deg)', opacity: 1 },
+            { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(0.3) rotate(${rot}deg)`, opacity: 0 },
+          ], {
+            duration: 500 + Math.random() * 220,
+            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+            fill: 'forwards',
+          }).onfinish = () => p.remove();
+        }
+      }
+
+      function showFloatingText(cx, cy, text, colorClass = 'text-white', sizeClass = 'text-2xl sm:text-3xl') {
+        const div = document.createElement('div');
+        div.className = `floating-feedback ${colorClass} ${sizeClass}`;
+        div.textContent = text;
+        div.style.left = `${cx}px`;
+        div.style.top = `${cy}px`;
+        document.body.appendChild(div);
+        setTimeout(() => div.remove(), 960);
+      }
+
+      function flashMistake() {
+        el.mistakeFlash.classList.add('active');
+        setTimeout(() => el.mistakeFlash.classList.remove('active'), 230);
+      }
+
+      function showBadgeToast(label) {
+        const div = document.createElement('div');
+        div.className = 'badge-toast absolute left-1/2 top-0 px-5 py-2 rounded-full bg-gradient-to-r from-amber-400 to-yellow-300 text-amber-950 font-display text-sm sm:text-base font-bold shadow-xl border-2 border-white whitespace-nowrap';
+        div.textContent = label;
+        el.badgeToastArea.appendChild(div);
+        setTimeout(() => div.remove(), 2700);
+      }
+
+      function checkStreakBadges() {
+        const dict = I18N[state.lang];
+        if (state.streak === 5 && !state.earnedBadges.has('b5')) {
+          state.earnedBadges.add('b5');
+          playFanfare();
+          showBadgeToast(dict.badge5);
+        } else if (state.streak === 10 && !state.earnedBadges.has('b10')) {
+          state.earnedBadges.add('b10');
+          playFanfare();
+          showBadgeToast(dict.badge10);
+        } else if (state.streak === 15 && !state.earnedBadges.has('b15')) {
+          state.earnedBadges.add('b15');
+          playFanfare();
+          showBadgeToast(dict.badge15);
+        }
+      }
+
+      function recordMissed(qObj) {
+        if (!state.missedQuestions.some((m) => m.q === qObj.q)) {
+          state.missedQuestions.push({ q: qObj.q, a: qObj.a });
+        }
+      }
+
+      /* -------------------------------------------------------------------
+         11. GAMEPLAY INTERACTIONS
+         ------------------------------------------------------------------- */
+      function onBalloonTapped(bObj) {
+        const rect = bObj.el.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height * 0.42;
+
+        if (bObj.isCorrect) {
+          bObj.popped = true;
+          state.transitionLock = true;
+          bObj.el.style.setProperty('--cur-transform', `translate3d(${bObj.x}px, ${bObj.y}px, 0)`);
+          bObj.el.classList.remove('hint-glow');
+          bObj.el.classList.add('popping');
+
+          state.correctCount++;
+          state.streak++;
+          if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+
+          const mult = state.streak >= 8 ? 3 : state.streak >= 4 ? 2 : 1;
+          const pts = 10 * mult;
+          state.score += pts;
+
+          playPopSound(state.streak);
+          spawnConfetti(cx, cy, bObj.palette.main);
+          showFloatingText(cx, cy, mult > 1 ? `+${pts} (${mult}×)` : `+${pts}`, mult > 1 ? 'text-amber-300' : 'text-white');
+          checkStreakBadges();
+          updateHUD();
+
+          setTimeout(() => {
+            if (state.playing) nextQuestion();
+          }, 260);
+        } else {
+          if (bObj.wrongLocked) return;
+          bObj.wrongLocked = true;
+          state.wrongCount++;
+          state.streak = 0;
+
+          bObj.el.classList.remove('wobble');
+          void bObj.el.offsetWidth;
+          bObj.el.classList.add('wobble');
+
+          recordMissed(state.currentQ);
+          playWrongSound();
+          flashMistake();
+          showFloatingText(cx, cy - 10, I18N[state.lang].oops, 'text-rose-400', 'text-xl sm:text-2xl');
+
+          if (state.mode === 'lives') {
+            state.lives--;
+            updateHUD();
+            if (state.lives <= 0) {
+              setTimeout(() => endGame(), 320);
+              return;
+            }
+          } else if (state.mode === 'timed') {
+            state.timeLeft = Math.max(0, state.timeLeft - 2);
+            updateHUD();
+            if (state.timeLeft <= 0) {
+              setTimeout(() => endGame(), 320);
+              return;
+            }
+          } else {
+            updateHUD();
+          }
+
+          setTimeout(() => { bObj.wrongLocked = false; }, 420);
+        }
+      }
+
+      function nextQuestion() {
+        state.transitionLock = false;
+        state.currentQ = generateQuestion();
+        const dict = I18N[state.lang];
+        const catMap = { basic: dict.catBasic, values: dict.catValues, comp: dict.catComp };
+        el.hudQCategory.textContent = catMap[state.currentQ.cat] || dict.catBasic;
+        el.hudQuestion.textContent = state.currentQ.q;
+        el.questionCard.classList.remove('question-pop');
+        void el.questionCard.offsetWidth;
+        el.questionCard.classList.add('question-pop');
+        spawnWave();
+      }
+
+      function updateHUD() {
+        el.hudScore.textContent = state.score;
+        el.hudStreak.textContent = state.streak;
+
+        const mult = state.streak >= 8 ? 3 : state.streak >= 4 ? 2 : 1;
+        if (mult > 1) {
+          el.streakBadge.textContent = `${mult}×`;
+          el.streakBadge.classList.remove('hidden');
+        } else {
+          el.streakBadge.classList.add('hidden');
+        }
+
+        if (state.mode === 'practice') {
+          el.hudStatusText.textContent = '∞';
+          el.hudStatusText.className = 'font-display text-lg font-bold text-emerald-600';
+        } else if (state.mode === 'timed') {
+          el.hudStatusText.textContent = `${state.timeLeft}s`;
+          el.hudStatusText.className = `font-display text-lg font-bold text-rose-600 ${state.timeLeft <= 10 ? 'animate-pulse' : ''}`;
+        } else {
+          el.hudStatusText.textContent = '❤️'.repeat(Math.max(0, state.lives)) + '🤍'.repeat(Math.max(0, 3 - state.lives));
+          el.hudStatusText.className = 'text-sm sm:text-base tracking-wide';
+        }
+      }
+
+      /* -------------------------------------------------------------------
+         12. ANIMATION LOOP (BOUNCE IN PRACTICE MODE, GENTLE RISE IN OTHERS)
+         ------------------------------------------------------------------- */
+      function gameLoop(timestamp) {
+        if (!state.playing) return;
+        if (!state.lastTimestamp) state.lastTimestamp = timestamp;
+        const dt = Math.min((timestamp - state.lastTimestamp) / 1000, 0.05);
+        state.lastTimestamp = timestamp;
+
+        if (!state.paused) {
+          const vh = window.innerHeight;
+          const topBound = 162; // Stay clear below the question card
+          const bottomBound = vh - 140;
+          let correctEscaped = false;
+
+          for (const b of state.balloons) {
+            if (b.popped) continue;
+            b.y += b.vy * dt;
+
+            if (state.mode === 'practice') {
+              // Gently bounce inside the sky so balloons NEVER disappear!
+              if (b.y < topBound) {
+                b.y = topBound;
+                b.vy = Math.abs(b.vy);
+              } else if (b.y > bottomBound) {
+                b.y = bottomBound;
+                b.vy = -Math.abs(b.vy);
+              }
+            } else {
+              if (b.y < -150 && b.isCorrect && !state.transitionLock) {
+                correctEscaped = true;
+              }
+            }
+
+            b.el.style.transform = `translate3d(${b.x}px, ${b.y}px, 0)`;
+          }
+
+          if (correctEscaped) {
+            state.transitionLock = true;
+            state.streak = 0;
+            recordMissed(state.currentQ);
+            playWrongSound();
+            showFloatingText(window.innerWidth / 2, 190, I18N[state.lang].missedIt, 'text-rose-400', 'text-3xl');
+
+            if (state.mode === 'lives') {
+              state.lives--;
+              flashMistake();
+              updateHUD();
+              if (state.lives <= 0) {
+                setTimeout(() => endGame(), 340);
+                state.rafId = requestAnimationFrame(gameLoop);
+                return;
+              }
+            } else {
+              updateHUD();
+            }
+            setTimeout(() => { if (state.playing) nextQuestion(); }, 340);
+          }
+        }
+
+        state.rafId = requestAnimationFrame(gameLoop);
+      }
+
+      /* -------------------------------------------------------------------
+         13. START / PAUSE / END / MENU
+         ------------------------------------------------------------------- */
+      function startGame() {
+        if (state.selectedTopics.size === 0) {
+          el.topicHint.classList.remove('hidden');
+          return;
+        }
+        el.topicHint.classList.add('hidden');
+
+        ensureAudio();
+        state.playing = true;
+        state.paused = false;
+        state.score = 0;
+        state.streak = 0;
+        state.bestStreak = 0;
+        state.correctCount = 0;
+        state.wrongCount = 0;
+        state.timeLeft = 60;
+        state.lives = 3;
+        state.missedQuestions = [];
+        state.earnedBadges = new Set();
+        state.lastQText = '';
+        state.lastTimestamp = 0;
+        state.transitionLock = false;
+
+        el.screenHome.classList.add('hidden');
+        el.screenPause.classList.add('hidden');
+        el.screenGameOver.classList.add('hidden');
+        el.screenHud.classList.remove('hidden');
+        el.hudFooterTip.classList.toggle('hidden', state.mode !== 'practice');
+
+        updateHUD();
+        nextQuestion();
+
+        clearInterval(state.timerInterval);
+        if (state.mode === 'timed') {
+          state.timerInterval = setInterval(() => {
+            if (!state.playing || state.paused) return;
+            state.timeLeft--;
+            updateHUD();
+            if (state.timeLeft <= 0) endGame();
+          }, 1000);
+        }
+
+        cancelAnimationFrame(state.rafId);
+        state.rafId = requestAnimationFrame(gameLoop);
+      }
+
+      function pauseGame() {
+        if (!state.playing) return;
+        state.paused = true;
+        el.screenPause.classList.remove('hidden');
+      }
+
+      function resumeGame() {
+        if (!state.playing) return;
+        state.paused = false;
+        state.lastTimestamp = performance.now();
+        el.screenPause.classList.add('hidden');
+      }
+
+      function endGame() {
+        const dict = I18N[state.lang];
+        state.playing = false;
+        state.paused = false;
+        clearInterval(state.timerInterval);
+        cancelAnimationFrame(state.rafId);
+        clearBalloons();
+
+        const isNewBest = saveHighScore(state.score);
+        const total = state.correctCount + state.wrongCount;
+        const acc = total > 0 ? Math.round((state.correctCount / total) * 100) : 0;
+
+        el.statScore.textContent = state.score;
+        el.statCorrect.textContent = state.correctCount;
+        el.statAccuracy.textContent = `${acc}%`;
+        el.statStreak.textContent = state.bestStreak;
+
+        if (isNewBest && state.score > 0) {
+          el.gameOverNewBest.classList.remove('hidden');
+          el.gameOverEmoji.textContent = '🏆';
+          el.gameOverTitle.textContent = dict.awesomeRecord;
+          playFanfare();
+        } else if (state.correctCount >= 8) {
+          el.gameOverNewBest.classList.add('hidden');
+          el.gameOverEmoji.textContent = '🎉';
+          el.gameOverTitle.textContent = dict.greatJob;
+          playFanfare();
+        } else {
+          el.gameOverNewBest.classList.add('hidden');
+          el.gameOverEmoji.textContent = '🎈';
+          el.gameOverTitle.textContent = dict.roundComplete;
+        }
+
+        // Badges
+        if (state.earnedBadges.size > 0) {
+          el.badgesSection.classList.remove('hidden');
+          el.badgesList.innerHTML = '';
+          const map = { b5: dict.badge5, b10: dict.badge10, b15: dict.badge15 };
+          state.earnedBadges.forEach((id) => {
+            const span = document.createElement('span');
+            span.className = 'px-3 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-900 font-bold text-xs';
+            span.textContent = map[id];
+            el.badgesList.appendChild(span);
+          });
+        } else {
+          el.badgesSection.classList.add('hidden');
+        }
+
+        // Missed Questions
+        if (state.missedQuestions.length > 0) {
+          el.missedSection.classList.remove('hidden');
+          el.perfectSection.classList.add('hidden');
+          el.missedList.innerHTML = '';
+          state.missedQuestions.forEach((m) => {
+            const card = document.createElement('div');
+            card.className = 'flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-rose-50 border border-rose-200 text-xs sm:text-sm font-bold';
+            card.innerHTML = `<span class="text-slate-700">${m.q.replace(' = ?', '')}</span><span class="text-emerald-700 font-display">= ${m.a}</span>`;
+            el.missedList.appendChild(card);
+          });
+        } else {
+          el.missedSection.classList.add('hidden');
+          el.perfectSection.classList.toggle('hidden', state.correctCount === 0);
+        }
+
+        el.screenHud.classList.add('hidden');
+        el.hudFooterTip.classList.add('hidden');
+        el.screenPause.classList.add('hidden');
+        el.screenGameOver.classList.remove('hidden');
+      }
+
+      function returnToMenu() {
+        state.playing = false;
+        state.paused = false;
+        clearInterval(state.timerInterval);
+        cancelAnimationFrame(state.rafId);
+        clearBalloons();
+
+        el.screenHud.classList.add('hidden');
+        el.hudFooterTip.classList.add('hidden');
+        el.screenPause.classList.add('hidden');
+        el.screenGameOver.classList.add('hidden');
+        el.screenHome.classList.remove('hidden');
+      }
+
+      /* -------------------------------------------------------------------
+         14. EVENT LISTENERS
+         ------------------------------------------------------------------- */
+      // Topic chips
+      document.querySelectorAll('.topic-chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const t = btn.dataset.topic;
+          if (state.selectedTopics.has(t)) state.selectedTopics.delete(t);
+          else state.selectedTopics.add(t);
+          btn.classList.toggle('selected', state.selectedTopics.has(t));
+          btn.classList.toggle('border-violet-600', state.selectedTopics.has(t));
+          btn.classList.toggle('bg-white', !state.selectedTopics.has(t));
+          btn.classList.toggle('border-slate-200', !state.selectedTopics.has(t));
+          el.topicHint.classList.toggle('hidden', state.selectedTopics.size > 0);
+        });
+      });
+
+      el.btnMixAll.addEventListener('click', () => {
+        state.selectedTopics = new Set(['basic', 'values', 'comp']);
+        document.querySelectorAll('.topic-chip').forEach((btn) => {
+          btn.classList.add('selected', 'border-violet-600');
+          btn.classList.remove('bg-white', 'border-slate-200');
+        });
+        el.topicHint.classList.add('hidden');
+      });
+
+      // Speed selector
+      document.querySelectorAll('.speed-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.speed = btn.dataset.speed;
+          document.querySelectorAll('.speed-btn').forEach((b) => {
+            const active = b.dataset.speed === state.speed;
+            b.className = `speed-btn btn-bouncy py-2.5 px-1.5 rounded-2xl border-2 font-bold text-xs flex flex-col items-center gap-0.5 ${
+              active ? 'border-sky-500 bg-sky-500 text-white shadow-md' : 'border-slate-200 bg-white text-slate-700'
+            }`;
+          });
+        });
+      });
+
+      // Mode selector
+      document.querySelectorAll('.mode-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.mode = btn.dataset.mode;
+          document.querySelectorAll('.mode-btn').forEach((b) => {
+            const active = b.dataset.mode === state.mode;
+            let activeColors = 'border-emerald-500 bg-emerald-500 text-white shadow-md';
+            if (b.dataset.mode === 'timed') activeColors = 'border-rose-500 bg-rose-500 text-white shadow-md';
+            if (b.dataset.mode === 'lives') activeColors = 'border-pink-500 bg-pink-500 text-white shadow-md';
+            b.className = `mode-btn btn-bouncy py-2.5 px-1.5 rounded-2xl border-2 font-bold text-xs flex flex-col items-center gap-0.5 ${
+              active ? activeColors : 'border-slate-200 bg-white text-slate-700'
+            }`;
+          });
+        });
+      });
+
+      // Hint button illuminates the correct balloon
+      el.btnHint.addEventListener('click', () => {
+        if (!state.playing || state.paused || state.transitionLock) return;
+        const target = state.balloons.find((b) => b.isCorrect && !b.popped);
+        if (target) {
+          target.el.classList.add('hint-glow');
+          setTimeout(() => target.el.classList.remove('hint-glow'), 2400);
+        }
+      });
+
+      el.langToggle.addEventListener('click', () => {
+        state.lang = state.lang === 'en' ? 'ta' : 'en';
+        applyLanguage();
+      });
+
+      el.soundToggle.addEventListener('click', () => {
+        state.soundEnabled = !state.soundEnabled;
+        el.iconSoundOn.classList.toggle('hidden', !state.soundEnabled);
+        el.iconSoundOff.classList.toggle('hidden', state.soundEnabled);
+        if (state.soundEnabled) playPopSound(1);
+      });
+
+      el.btnStartGame.addEventListener('click', startGame);
+      el.btnPause.addEventListener('click', pauseGame);
+      el.btnResume.addEventListener('click', resumeGame);
+      el.btnPauseRestart.addEventListener('click', startGame);
+      el.btnPauseMenu.addEventListener('click', returnToMenu);
+      el.btnHudMenu.addEventListener('click', returnToMenu);
+      el.btnPlayAgain.addEventListener('click', startGame);
+      el.btnChooseTopics.addEventListener('click', returnToMenu);
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && state.playing) {
+          if (state.paused) resumeGame();
+          else pauseGame();
+        }
+      });
+
+      // Init
+      loadHighScore();
+      applyLanguage();
+    })();
+  </script>
+</body>
+</html>
