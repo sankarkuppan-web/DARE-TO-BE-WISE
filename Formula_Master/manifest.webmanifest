@@ -1,0 +1,11 @@
+{
+  "name": "DARE-TO-BE-WISE Maths Formula Master",
+  "short_name": "Maths Formula",
+  "description": "Tamil and English mathematics formula library for Classes 6 to 10",
+  "lang": "ta",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f7fb",
+  "theme_color": "#123b70"
+}
