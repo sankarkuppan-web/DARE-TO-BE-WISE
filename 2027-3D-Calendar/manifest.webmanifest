@@ -1,0 +1,32 @@
+{
+  "id": "./2027-Calendar.html",
+  "name": "DARE TO BE WISE 2027 Calendar",
+  "short_name": "DTBW 2027",
+  "description": "Tamil Nadu Government and Restricted Holidays with a manual 3D page-flip calendar.",
+  "start_url": "./2027-Calendar.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#dff4ff",
+  "theme_color": "#1769aa",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
